@@ -1,0 +1,55 @@
+id: brevo
+nom: Brevo (ex-Sendinblue)
+categorie: emailing
+editeur: "Brevo SAS (maison mère du groupe Brevo)"
+siege: France
+url: https://www.brevo.com
+noeuds:
+  n8n: ["n8n-nodes-base.sendInBlue", "n8n-nodes-base.sendInBlueTool", "n8n-nodes-base.sendInBlueTrigger"]
+  make: ["sendinblue"]
+  domaines: ["api.brevo.com", "api.sendinblue.com"]
+offres_examinees: ["Plans self-service (Free / Starter / Business / Pro)", "Fonctionnalités d'IA"]
+dpa:
+  disponible: true
+  url: https://www.brevo.com/fr/legal/termsofuse/
+  modalite: "annexé aux Conditions générales (Annexe « Accord sur le traitement des données ») ; accepté avec les CGV/CGU, version du 1er octobre 2025"
+hebergement:
+  regions: ["UE : OVH (France)", "UE : Google Cloud Platform (localisation UE)"]
+  residence_ue_possible: true
+  details: "D'après la liste des sous-traitants annexée au DPA, l'infrastructure principale est OVH (France) et Google Cloud (serveurs UE). Des sous-traitants ont des serveurs ou un accès hors UE : Cloudflare (US/UE), Zendesk (UE/US), Omni (US, tableaux de suivi), et les filiales Brevo Inc. (US) et Brevo CRM Solutions (Inde) pour le support et la maintenance. Les services optionnels (SMS, landing pages, intégrations, IA) ajoutent d'autres flux."
+transferts:
+  dpf_certifie: true        # concerne Brevo, Inc. (filiale US, « Active » le 2026-12-05) ; l'entité contractante Brevo SAS est française
+  dpf_source: https://www.dataprivacyframework.gov/list
+  clauses_contractuelles_types: true   # CCT citées pour Cloudflare, Zendesk, Integry, Convrrt, Vonage, OpenAI, Anthropic, Brevo CRM Solutions (Inde)...
+hds:
+  certifie: false
+  details: "Absent de la liste HDS de l'ANS (consultée le 2026-12-05). Les CGU (§ 10.4) indiquent que les services ne sont pas conçus pour des données des articles 9 et 10 RGPD et interdisent de les y traiter."
+entrainement_sur_donnees_client:
+  par_defaut: true
+  details: "Les CGU prévoient que Brevo peut utiliser le Contenu et les Données d'utilisation pour enrichir et entraîner ses fonctionnalités d'IA, uniquement pour améliorer les services (lutte contre la fraude, le phishing et le spam, sécurité). Les tableaux de bord IA et la détection fraude/spam ne peuvent pas être désactivés. Les fonctionnalités d'IA génératives passent par OpenAI, Google Gemini et Anthropic (sous-traitants optionnels) ; interdiction d'y mettre des données sensibles."
+certifications: ["ISO/IEC 27001:2022"]
+sous_traitants_url: https://www.brevo.com/fr/legal/termsofuse/
+conservation: "Le client fixe et applique ses durées de conservation (purge à sa charge). Brevo s'engage seulement à supprimer ou anonymiser les données à la fin de la relation contractuelle, après export par le client."
+points_attention:
+  - "Éditeur français et hébergement UE, mais pas zéro transfert : support et maintenance depuis les US (Brevo Inc.) et l'Inde (Brevo CRM Solutions), CDN Cloudflare, outils US."
+  - "Pixels d'ouverture et tracking des liens activés par défaut dans les emails : ils relèvent de l'article 82 de la loi Informatique et Libertés (traceurs) et c'est au client d'informer et de recueillir le consentement quand il le faut."
+  - "Fonctions IA : OpenAI (UE/US) et Anthropic (USA) sous CCT, Gemini sous DPF."
+  - "Entraînement de l'IA anti-fraude de Brevo sur vos contenus, sans option de désactivation."
+  - "Le contenu des emails transactionnels est visible dans les logs ; l'aperçu peut être désactivé dans les paramètres."
+recommandations:
+  - "Synchroniser les désinscriptions (n8n/Make : nœud Brevo + trigger) avec le CRM source pour ne pas réimporter des personnes opposées."
+  - "Désactiver l'aperçu des emails transactionnels dans les logs si les messages contiennent des données personnelles détaillées."
+  - "Activer l'anonymisation du tracking ou la mesure agrégée pour les campagnes, sauf consentement explicite au suivi individuel."
+  - "Programmer une purge des contacts inactifs (ex. 3 ans sans interaction, durée recommandée par la CNIL pour la prospection)."
+  - "N'envoyer aucune donnée de santé ou autre donnée sensible via Brevo, ni dans les fonctions IA."
+sources:
+  - titre: "Brevo – Conditions générales (CGV/CGU, DPA et liste des sous-traitants en annexe), version du 1er octobre 2025"
+    url: https://www.brevo.com/fr/legal/termsofuse/
+  - titre: "Brevo – Sécurité et confidentialité des données (serveurs UE, ISO 27001:2022)"
+    url: https://www.brevo.com/fr/features/data-security/
+  - titre: "Data Privacy Framework List (recherche « Brevo »)"
+    url: https://www.dataprivacyframework.gov/list
+  - titre: "ANS – Liste des hébergeurs certifiés HDS"
+    url: https://esante.gouv.fr/produits-services/cybersecurite/hds/liste-des-hebergeurs-certifies
+verifie_le: 2026-12-05
+fiabilite: verifie

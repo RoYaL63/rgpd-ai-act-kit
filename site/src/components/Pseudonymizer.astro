@@ -1,0 +1,88 @@
+---
+---
+<div class="kit-tool" id="pseudo">
+  <div class="drop" data-drop>Déposez un fichier <strong>.txt</strong> ou <strong>.csv</strong>, ou collez du texte. Rien ne quitte votre navigateur.</div>
+  <textarea data-input placeholder="Bonjour, je suis Claire Dupont, joignable au 06 11 22 33 44 ou claire.dupont@mail.fr…"></textarea>
+  <div class="row">
+    <label><input type="radio" name="mode" value="jeton" checked /> Jetons cohérents ([EMAIL_1])</label>
+    <label><input type="radio" name="mode" value="masque" /> Masquage (███)</label>
+    <label><input type="checkbox" data-csv /> Traiter comme un CSV</label>
+  </div>
+  <div class="row" data-types>
+    <span class="muted">Détecter :</span>
+    <label><input type="checkbox" value="email" checked /> e-mails</label>
+    <label><input type="checkbox" value="telephone" checked /> téléphones</label>
+    <label><input type="checkbox" value="nom" checked /> noms</label>
+    <label><input type="checkbox" value="adresse" checked /> adresses</label>
+    <label><input type="checkbox" value="code_postal_ville" checked /> CP + ville</label>
+    <label><input type="checkbox" value="date" checked /> dates</label>
+    <label><input type="checkbox" value="nir" checked /> NIR</label>
+    <label><input type="checkbox" value="iban" checked /> IBAN</label>
+    <label><input type="checkbox" value="carte" checked /> cartes bancaires</label>
+    <label><input type="checkbox" value="ip" checked /> IP</label>
+  </div>
+  <div class="row"><button data-run>Pseudonymiser</button></div>
+  <div data-result hidden>
+    <p data-summary></p>
+    <div class="row">
+      <button data-copy>Copier le résultat</button>
+      <button class="secondary" data-download>Télécharger</button>
+    </div>
+    <textarea data-output readonly></textarea>
+    <div data-columns></div>
+    <details>
+      <summary>Table de correspondance (à conserver en local, jamais avec les données pseudonymisées)</summary>
+      <table><thead><tr><th>Jeton</th><th>Valeur d'origine</th></tr></thead><tbody data-mapping></tbody></table>
+      <button class="secondary" data-mapdl>Télécharger la table (CSV)</button>
+    </details>
+  </div>
+</div>
+
+<script>
+  import { pseudonymize, pseudonymizeCSV } from '../../../tools/src/index.js';
+  const root = document.getElementById('pseudo')!;
+  const $ = (s: string) => root.querySelector(s) as HTMLElement;
+  const input = $('[data-input]') as HTMLTextAreaElement;
+  const output = $('[data-output]') as HTMLTextAreaElement;
+  const csvBox = $('[data-csv]') as HTMLInputElement;
+  let mapping = new Map<string, string>();
+  const esc = (s: unknown) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+  function run() {
+    const mode = (root.querySelector('input[name=mode]:checked') as HTMLInputElement).value;
+    const types = [...root.querySelectorAll<HTMLInputElement>('[data-types] input:checked')].map((c) => c.value);
+    const res: any = csvBox.checked ? pseudonymizeCSV(input.value, { mode, types }) : pseudonymize(input.value, { mode, types });
+    output.value = res.output;
+    mapping = res.mapping;
+    const n = Object.values(res.stats as Record<string, number>).reduce((a, b) => a + b, 0);
+    $('[data-summary]').innerHTML = `${n} remplacement(s) : ${Object.entries(res.stats).map(([k, v]) => `${esc(k)} × ${v}`).join(', ') || 'aucun'}.`;
+    $('[data-columns]').innerHTML = res.columns
+      ? `<table><thead><tr><th>Colonne</th><th>Type reconnu</th><th>Traitement</th></tr></thead><tbody>${res.columns.map((c: any) => `<tr><td>${esc(c.header)}</td><td>${esc(c.detected ?? '—')}</td><td>${c.action === 'supprimer' ? '<span class="kit-badge ko">supprimée (donnée sensible)</span>' : esc(c.action)}</td></tr>`).join('')}</tbody></table>`
+      : '';
+    $('[data-mapping]').innerHTML = [...mapping].map(([k, v]) => `<tr><td><code>${esc(v)}</code></td><td>${esc(k.split(':').slice(1).join(':'))}</td></tr>`).join('');
+    $('[data-result]').hidden = false;
+  }
+  const dl = (name: string, content: string, type = 'text/plain') => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([content], { type }));
+    a.download = name;
+    a.click();
+  };
+  $('[data-run]').addEventListener('click', run);
+  $('[data-copy]').addEventListener('click', () => navigator.clipboard.writeText(output.value));
+  $('[data-download]').addEventListener('click', () => dl(csvBox.checked ? 'pseudonymise.csv' : 'pseudonymise.txt', output.value));
+  $('[data-mapdl]').addEventListener('click', () => dl('table-correspondance.csv', 'jeton;valeur\n' + [...mapping].map(([k, v]) => `${v};"${k.split(':').slice(1).join(':').replace(/"/g, '""')}"`).join('\n'), 'text/csv'));
+  const drop = $('[data-drop]');
+  drop.addEventListener('dragover', (e) => (e.preventDefault(), drop.classList.add('over')));
+  drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+  drop.addEventListener('drop', async (e) => {
+    e.preventDefault();
+    drop.classList.remove('over');
+    const f = (e as DragEvent).dataTransfer?.files?.[0];
+    if (f) {
+      input.value = await f.text();
+      csvBox.checked = f.name.toLowerCase().endsWith('.csv');
+      run();
+    }
+  });
+</script>

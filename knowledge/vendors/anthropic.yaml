@@ -1,0 +1,68 @@
+id: anthropic
+nom: Anthropic
+categorie: llm
+editeur: "Anthropic, PBC (Anthropic Ireland, Limited pour les clients établis dans l'EEE, en Suisse ou au Royaume-Uni)"
+siege: États-Unis
+url: https://www.anthropic.com
+noeuds:
+  n8n: ["@n8n/n8n-nodes-langchain.lmChatAnthropic", "@n8n/n8n-nodes-langchain.anthropic", "@n8n/n8n-nodes-langchain.anthropicTool"]
+  make: ["anthropic-claude"]
+  domaines: ["api.anthropic.com"]
+offres_examinees: ["Claude API (Claude Platform)", "Claude Team / Claude Enterprise (Claude for Work)"]
+dpa:
+  disponible: true
+  url: https://www.anthropic.com/legal/data-processing-addendum
+  modalite: "Intégré par référence aux Commercial Terms of Service (API et offres commerciales) ; CCT UE (modules 2 et 3, droit irlandais) + addenda UK et Suisse."
+hebergement:
+  regions: ["US (stockage au repos)", "Inférence : 'global' (toute géographie) par défaut ou 'us'"]
+  residence_ue_possible: false
+  details: "Claude API : le paramètre inference_geo ne propose que 'global' (par défaut, inférence dans n'importe quelle géographie) ou 'us' ; le 'workspace geo' (stockage au repos) n'existe qu'en 'us'. Pas d'option UE documentée pour l'API directe ni pour Claude Team/Enterprise. Anthropic oriente les besoins de résidence européenne vers Amazon Bedrock, Google Cloud Vertex et Microsoft Foundry (Foundry indiqué « coming soon » pour l'Europe) ; dans ces cas c'est le fournisseur cloud qui est sous-traitant."
+transferts:
+  dpf_certifie: false
+  dpf_source: https://www.dataprivacyframework.gov/list
+  clauses_contractuelles_types: true
+hds:
+  certifie: false
+  details: "Anthropic n'apparaît pas dans la liste des hébergeurs certifiés HDS de l'ANS (consultée le 2026-12-05). Une configuration HIPAA (BAA) existe pour l'API, mais elle relève du droit américain et ne vaut pas certification HDS."
+entrainement_sur_donnees_client:
+  par_defaut: false
+  details: "Commercial Terms : Anthropic ne peut pas entraîner ses modèles sur le contenu client (entrées et sorties) des services commerciaux. Exception : le feedback explicite (pouce haut/bas) ou une autorisation expresse. Les offres grand public (Free, Pro, Max) suivent d'autres règles, non couvertes ici."
+certifications: ["ISO/IEC 27001:2022", "ISO/IEC 42001:2023", "SOC 2 Type I et Type II", "Configuration HIPAA (BAA disponible)"]
+sous_traitants_url: https://trust.anthropic.com/subprocessors
+conservation: "API : entrées/sorties supprimées automatiquement du backend sous 30 jours, sauf rétention que vous contrôlez (Files API), accord ZDR, violation des politiques d'usage ou obligation légale. Certains modèles (« Covered Models ») exigent une rétention de 30 jours. Contenus signalés par les systèmes de sécurité : jusqu'à 2 ans. Feedback : 5 ans. Claude Team/Enterprise : conversations conservées dans le produit selon la politique de rétention de l'organisation ; suppression du backend sous 30 jours après effacement. Zero Data Retention disponible sur demande pour l'API (pas pour Claude Team/Enterprise, hors Claude Code sur Enterprise)."
+points_attention:
+  - "Anthropic n'apparaît pas sur la liste DPF (recherche sans résultat le 2026-12-05) : les transferts reposent sur les CCT du DPA."
+  - "Pas de résidence UE pour l'API Anthropic en direct : avec inference_geo='global' (défaut), l'inférence peut avoir lieu dans n'importe quelle géographie ; le stockage au repos est aux États-Unis."
+  - "Plusieurs fonctionnalités ne sont pas éligibles au ZDR (Files API, Batch, exécution de code, MCP connector, Agent Skills, Managed Agents) et conservent des données selon leur propre politique."
+  - "Claude Team/Enterprise (interface claude.ai) n'est pas éligible au ZDR."
+  - "Pas de certification HDS."
+  - "Via n8n Cloud ou Make, Anthropic peut aussi intervenir comme sous-traitant de l'outil d'automatisation (fonctions IA intégrées) : c'est alors le contrat de l'outil qui s'applique."
+recommandations:
+  - "Vérifier que l'organisation a bien accepté les Commercial Terms (et donc le DPA) ; ne jamais utiliser un compte Claude grand public pour des données professionnelles."
+  - "Si la résidence UE est exigée, passer par Claude sur Amazon Bedrock ou Google Cloud Vertex avec un endpoint européen plutôt que par api.anthropic.com."
+  - "Demander le Zero Data Retention pour l'API si les prompts contiennent des données personnelles, et éviter les fonctionnalités non éligibles (Files API, Batch, code execution)."
+  - "Ne pas envoyer de données de santé ni d'autres catégories particulières ; minimiser et pseudonymiser avant l'appel."
+  - "Pour Claude Team/Enterprise, configurer une durée de rétention des conversations dans les réglages d'organisation (Data and privacy)."
+sources:
+  - titre: "Anthropic – Commercial Terms of Service (entité contractante, DPA, interdiction d'entraînement)"
+    url: https://www.anthropic.com/legal/commercial-terms
+  - titre: "Anthropic – Data Processing Addendum"
+    url: https://www.anthropic.com/legal/data-processing-addendum
+  - titre: "Claude Docs – API and data retention (ZDR, HIPAA, fonctionnalités éligibles)"
+    url: https://platform.claude.com/docs/en/manage-claude/api-and-data-retention
+  - titre: "Claude Docs – Data residency (inference_geo, workspace geo)"
+    url: https://platform.claude.com/docs/en/manage-claude/data-residency
+  - titre: "Anthropic Privacy Center – Durée de conservation des données des organisations"
+    url: https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data
+  - titre: "Anthropic Privacy Center – Utilisation des données pour l'entraînement"
+    url: https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training
+  - titre: "Claude Help Center – Certifications obtenues par Anthropic"
+    url: https://support.claude.com/en/articles/10015870-what-certifications-has-anthropic-obtained
+  - titre: "Claude – Regional compliance (options Europe via Bedrock / Vertex / Foundry)"
+    url: https://claude.com/regional-compliance
+  - titre: "Anthropic Trust Center – Subprocessors"
+    url: https://trust.anthropic.com/subprocessors
+  - titre: "Data Privacy Framework List (recherche « Anthropic » : aucun résultat)"
+    url: https://www.dataprivacyframework.gov/list
+verifie_le: 2026-12-05
+fiabilite: verifie

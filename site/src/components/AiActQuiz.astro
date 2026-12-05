@@ -1,0 +1,157 @@
+---
+// Questionnaire de qualification AI Act (règlement 2024/1689 modifié par le règlement 2026/1744).
+const base = import.meta.env.BASE_URL;
+const art = (n: string) => `${base}textes/ai-act/art-${n}/`;
+---
+<form class="kit-quiz" id="aiq" onsubmit="return false">
+  <fieldset>
+    <legend>1. Est-ce un « système d'IA » ? (art. 3.1)</legend>
+    <label><input type="radio" name="sia" value="oui" /> Oui : un modèle (LLM, apprentissage automatique…) infère, à partir des entrées, des contenus, prédictions, recommandations ou décisions</label>
+    <label><input type="radio" name="sia" value="non" /> Non : uniquement des règles écrites à la main (si… alors…), calculs, filtres classiques</label>
+    <label><input type="radio" name="sia" value="nsp" /> Je ne sais pas</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>2. Votre rôle (art. 3.3, 3.4 et 25)</legend>
+    <label><input type="checkbox" name="role" value="fournisseur" /> Je développe (ou fais développer) le système et je le mets sur le marché ou en service <strong>sous mon nom ou ma marque</strong> (y compris un agent/chatbot construit sur une API d'OpenAI, Anthropic, Mistral… proposé à des clients sous ma marque)</label>
+    <label><input type="checkbox" name="role" value="deployeur" /> J'utilise un système d'IA <strong>sous mon autorité</strong> dans un cadre professionnel (ex. mon entreprise utilise un chatbot ou un outil de tri)</label>
+    <label><input type="checkbox" name="role" value="modif" /> Je modifie substantiellement un système à haut risque existant ou change sa destination pour en faire un système à haut risque</label>
+    <label><input type="checkbox" name="role" value="gpai" /> J'entraîne ou je modifie fortement un <strong>modèle d'IA à usage général</strong> que je mets à disposition d'autres (rare pour un intégrateur)</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>3. Pratiques interdites (art. 5) — le système…</legend>
+    <label><input type="checkbox" name="interdit" value="manip" /> utilise des techniques subliminales, manipulatrices ou trompeuses altérant substantiellement le comportement et causant un préjudice important</label>
+    <label><input type="checkbox" name="interdit" value="vuln" /> exploite les vulnérabilités liées à l'âge, au handicap ou à la situation sociale ou économique</label>
+    <label><input type="checkbox" name="interdit" value="intime" /> génère des images, vidéos ou sons réalistes intimes ou sexuellement explicites d'une personne identifiable sans son consentement, ou du matériel pédocriminel (applicable depuis le 2 déc. 2026)</label>
+    <label><input type="checkbox" name="interdit" value="score" /> réalise une notation sociale entraînant un traitement défavorable injustifié</label>
+    <label><input type="checkbox" name="interdit" value="crime" /> évalue le risque qu'une personne commette une infraction sur la seule base de son profilage ou de traits de personnalité</label>
+    <label><input type="checkbox" name="interdit" value="scrap" /> constitue des bases de reconnaissance faciale par moissonnage non ciblé d'images (internet, vidéosurveillance)</label>
+    <label><input type="checkbox" name="interdit" value="emotion" /> infère les émotions de personnes <strong>sur le lieu de travail ou dans un établissement d'enseignement</strong> (hors raisons médicales ou de sécurité)</label>
+    <label><input type="checkbox" name="interdit" value="biocat" /> catégorise des personnes d'après des données biométriques pour déduire origine, opinions, appartenance syndicale, religion, orientation sexuelle</label>
+    <label><input type="checkbox" name="interdit" value="rbi" /> identifie des personnes à distance en temps réel dans l'espace public à des fins répressives</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>4. Domaines à haut risque (art. 6 et annexe III) — le système sert à…</legend>
+    <label><input type="checkbox" name="hr" value="bio" /> biométrie : identification à distance, catégorisation, reconnaissance des émotions</label>
+    <label><input type="checkbox" name="hr" value="infra" /> composant de sécurité d'infrastructures critiques (énergie, eau, trafic, infrastructures numériques)</label>
+    <label><input type="checkbox" name="hr" value="edu-admission" /> éducation et formation : décider de l'<strong>admission</strong> ou de l'affectation</label>
+    <label><input type="checkbox" name="hr" value="edu-eval" /> éducation et formation : <strong>évaluer les acquis</strong> (correction, notation), orienter le parcours</label>
+    <label><input type="checkbox" name="hr" value="edu-niveau" /> éducation et formation : déterminer le niveau d'enseignement accessible</label>
+    <label><input type="checkbox" name="hr" value="edu-examen" /> éducation et formation : surveiller les examens (détection de triche)</label>
+    <label><input type="checkbox" name="hr" value="rh-recrut" /> emploi : <strong>recrutement</strong> (annonces ciblées, tri ou filtrage de CV, évaluation de candidats)</label>
+    <label><input type="checkbox" name="hr" value="rh-decision" /> emploi : décisions sur les conditions de travail, promotion, licenciement, attribution des tâches, évaluation des performances</label>
+    <label><input type="checkbox" name="hr" value="social" /> services publics essentiels : éligibilité à des prestations ou services d'aide sociale, santé</label>
+    <label><input type="checkbox" name="hr" value="credit" /> évaluer la solvabilité ou établir une note de crédit (hors détection de fraude)</label>
+    <label><input type="checkbox" name="hr" value="assurance" /> évaluer les risques et fixer les prix en assurance vie et santé</label>
+    <label><input type="checkbox" name="hr" value="urgence" /> trier les appels d'urgence ou prioriser les secours</label>
+    <label><input type="checkbox" name="hr" value="autre" /> répression, migration et frontières, justice, processus électoraux</label>
+    <label><input type="checkbox" name="hr" value="produit" /> composant de sécurité d'un produit réglementé (annexe I : jouets, machines, dispositifs médicaux, ascenseurs…)</label>
+  </fieldset>
+
+  <fieldset data-derog>
+    <legend>5. Dérogation (art. 6.3) — si une case de la question 4 est cochée</legend>
+    <label><input type="checkbox" name="profilage" value="1" /> Le système <strong>profile</strong> des personnes (évalue ou prédit leur comportement, leurs préférences, leurs performances…)</label>
+    <label><input type="radio" name="derog" value="procedural" /> Il exécute seulement une tâche procédurale étroite (ex. classer des documents entrants, détecter des doublons)</label>
+    <label><input type="radio" name="derog" value="ameliore" /> Il améliore seulement le résultat d'une activité humaine déjà réalisée (ex. reformuler un texte rédigé par un humain)</label>
+    <label><input type="radio" name="derog" value="schemas" /> Il détecte des schémas de décision ou des écarts, sans remplacer ni influencer l'évaluation humaine faite au préalable</label>
+    <label><input type="radio" name="derog" value="prepa" /> Il exécute une tâche préparatoire à une évaluation pertinente pour le domaine</label>
+    <label><input type="radio" name="derog" value="aucune" checked /> Aucune de ces situations</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>6. Transparence (art. 50) — le système…</legend>
+    <label><input type="checkbox" name="tr" value="interaction" /> interagit directement avec des personnes (chatbot, agent vocal, assistant, e-mails rédigés et envoyés automatiquement en conversation)</label>
+    <label><input type="checkbox" name="tr" value="synthese" /> génère des images, sons, vidéos ou textes de synthèse</label>
+    <label><input type="checkbox" name="tr" value="deepfake" /> produit des hypertrucages (deepfakes) d'une personne, d'un lieu ou d'un événement réels</label>
+    <label><input type="checkbox" name="tr" value="texte-public" /> publie des textes générés pour informer le public sur des sujets d'intérêt public, sans relecture éditoriale humaine</label>
+    <label><input type="checkbox" name="tr" value="emotion" /> fait de la reconnaissance d'émotions ou de la catégorisation biométrique (hors cas interdits)</label>
+  </fieldset>
+
+  <button type="button" data-run>Qualifier</button>
+</form>
+<div id="aiq-result" class="kit-result" hidden></div>
+
+<script define:vars={{ base }}>
+  const form = document.getElementById('aiq');
+  const out = document.getElementById('aiq-result');
+  const val = (n) => form.querySelector(`input[name=${n}]:checked`)?.value;
+  const vals = (n) => [...form.querySelectorAll(`input[name=${n}]:checked`)].map((i) => i.value);
+  const today = new Date();
+  const D = (s) => new Date(s + 'T00:00:00');
+  const when = (s) => (today >= D(s) ? `<span class="kit-badge ko">applicable depuis le ${D(s).toLocaleDateString('fr-FR')}</span>` : `<span class="kit-badge warn">à partir du ${D(s).toLocaleDateString('fr-FR')}</span>`);
+  const a = (n, label) => `<a href="${base}textes/ai-act/art-${n}/">${label || 'art. ' + n.replace(/^0+/, '')}</a>`;
+
+  form.querySelector('[data-run]').addEventListener('click', () => {
+    const L = [];
+    const sia = val('sia');
+    const roles = vals('role');
+    const interdits = vals('interdit');
+    const hr = vals('hr');
+    const tr = vals('tr');
+    const profilage = !!form.querySelector('input[name=profilage]:checked');
+    const derog = val('derog');
+
+    if (sia === 'non') {
+      L.push(`<h3>Probablement hors du champ de l'AI Act</h3><p>Une automatisation fondée uniquement sur des règles définies par des humains n'est en principe pas un système d'IA (${a('003', 'art. 3.1')} et lignes directrices de la Commission sur la définition). <strong>Le RGPD continue de s'appliquer</strong> si des données personnelles sont traitées. Niveau : INTERPRÉTATION.</p>`);
+      out.innerHTML = L.join('');
+      out.hidden = false;
+      return;
+    }
+    if (sia !== 'oui') L.push(`<p>⚠️ Qualification « système d'IA » incertaine : la suite suppose que c'en est un. Voir la fiche <a href="${base}themes/ai-act-qualification/">qualification</a>.</p>`);
+
+    if (interdits.length) {
+      const late = interdits.includes('intime');
+      L.push(`<h3>❌ Pratique interdite</h3><p>Le système relève d'une pratique interdite (${a('005')}). ${late ? 'Interdiction des contenus intimes non consentis et pédocriminels : ' + when('2026-12-02') + '.' : ''} Autres interdictions : ${when('2025-02-02')}. Il ne peut pas être mis sur le marché, mis en service ni utilisé dans l'UE. Amendes jusqu'à 35 M€ ou 7 % du CA mondial (${a('099')}).</p>`);
+    }
+
+    let haut = false;
+    const annexe1 = hr.includes('produit');
+    const annexe3 = hr.filter((h) => h !== 'produit');
+    if (annexe3.length) {
+      if (profilage) {
+        haut = true;
+        L.push(`<h3>🔴 Haut risque (annexe III)</h3><p>Le système profile des personnes : la dérogation de l'${a('006', 'art. 6.3')} est exclue, il est <strong>toujours</strong> à haut risque. Niveau : TEXTE.</p>`);
+      } else if (derog && derog !== 'aucune') {
+        L.push(`<h3>🟠 Haut risque écarté sous conditions (art. 6.3)</h3><p>Le domaine est listé à l'<a href="${base}textes/ai-act/annexe-iii/">annexe III</a> mais la dérogation peut s'appliquer si le système ne présente pas de risque important. Le fournisseur doit <strong>documenter son évaluation</strong> avant la mise sur le marché et la tenir à disposition des autorités (${a('006', 'art. 6.4')}). Niveau : INTERPRÉTATION, à argumenter. Les lignes directrices de la Commission sur l'art. 6 ont été soumises à consultation en 2026 : vérifier la <a href="${base}veille/">veille</a>.</p>`);
+      } else {
+        haut = true;
+        L.push(`<h3>🔴 Haut risque (annexe III)</h3><p>Domaine(s) listé(s) à l'<a href="${base}textes/ai-act/annexe-iii/">annexe III</a>. Obligations : ${when('2027-12-02')} (date reportée par le règlement 2026/1744).</p>`);
+      }
+    }
+    if (annexe1) {
+      haut = true;
+      L.push(`<h3>🔴 Haut risque (annexe I, produits réglementés)</h3><p>Obligations : ${when('2028-08-02')}.</p>`);
+    }
+
+    if (haut) {
+      const ob = [];
+      if (roles.includes('fournisseur') || roles.includes('modif'))
+        ob.push(`<li><strong>Fournisseur</strong> : gestion des risques (${a('009', 'art. 9')}), données et gouvernance (${a('010', 'art. 10')}), documentation technique (${a('011', 'art. 11')}), journalisation (${a('012', 'art. 12')}), notice d'utilisation (${a('013', 'art. 13')}), contrôle humain (${a('014', 'art. 14')}), exactitude et robustesse (${a('015', 'art. 15')}), système qualité (${a('017', 'art. 17')}), évaluation de la conformité, marquage CE, enregistrement dans la base de l'UE (${a('049', 'art. 49')}).</li>`);
+      if (roles.includes('deployeur') || !roles.length)
+        ob.push(`<li><strong>Déployeur</strong> : utiliser le système selon la notice, contrôle humain par des personnes compétentes, surveiller le fonctionnement, conserver les journaux, informer les personnes concernées et les représentants des salariés (${a('026', 'art. 26')}) ; analyse d'impact sur les droits fondamentaux pour certains déployeurs (${a('027', 'art. 27')}) ; droit à l'explication (${a('086', 'art. 86')}). Une <strong>AIPD</strong> RGPD sera très probablement requise.</li>`);
+      if (roles.includes('modif')) ob.push(`<li>En modifiant substantiellement un système à haut risque, vous devenez <strong>fournisseur</strong> (${a('025', 'art. 25')}).</li>`);
+      L.push(`<ul>${ob.join('')}</ul>`);
+    }
+
+    if (tr.length) {
+      const items = [];
+      if (tr.includes('interaction')) items.push(`<li>Informer les personnes qu'elles interagissent avec une IA, au plus tard à la première interaction, sauf si c'est évident (${a('050', 'art. 50.1')}, fournisseur). Ex. : « Vous échangez avec un assistant automatisé (IA). »</li>`);
+      if (tr.includes('synthese')) items.push(`<li>Marquage des contenus générés dans un format lisible par machine (${a('050', 'art. 50.2')}, fournisseur) ; pour les systèmes mis sur le marché avant le 2 août 2026 : ${when('2026-12-02')}.</li>`);
+      if (tr.includes('deepfake')) items.push(`<li>Indiquer que le contenu a été généré ou manipulé par une IA (${a('050', 'art. 50.4')}, déployeur), de façon adaptée pour les œuvres artistiques ou satiriques.</li>`);
+      if (tr.includes('texte-public')) items.push(`<li>Indiquer qu'un texte d'information du public a été généré par IA, sauf relecture humaine avec responsabilité éditoriale (${a('050', 'art. 50.4')}).</li>`);
+      if (tr.includes('emotion')) items.push(`<li>Informer les personnes exposées et respecter le RGPD (${a('050', 'art. 50.3')}, déployeur).</li>`);
+      L.push(`<h3>🟡 Obligations de transparence</h3><p>${when('2026-08-02')}</p><ul>${items.join('')}</ul>`);
+    }
+
+    if (roles.includes('gpai')) L.push(`<h3>Modèle d'IA à usage général</h3><p>Obligations des fournisseurs de modèles GPAI (${a('053', 'art. 53')} à ${a('055', '55')}) : ${when('2025-08-02')}. Si vous ne faites qu'appeler l'API d'un modèle, vous n'êtes en principe pas fournisseur du modèle. Voir la fiche <a href="${base}themes/ai-act-gpai/">GPAI</a>.</p>`);
+
+    if (!interdits.length && !haut && !tr.length && !roles.includes('gpai')) L.push(`<h3>🟢 Risque minimal</h3><p>Pas d'obligation spécifique au-delà de la maîtrise de l'IA. Codes de conduite volontaires possibles (${a('095', 'art. 95')}).</p>`);
+
+    L.push(`<h3>Dans tous les cas</h3><ul><li><strong>Maîtrise de l'IA</strong> (${a('004', 'art. 4')}, ${when('2025-02-02')}) : prendre des mesures pour former les personnes qui utilisent ou font fonctionner le système. Le règlement 2026/1744 a reformulé cette obligation : voir la <a href="${base}themes/ai-act-maitrise-ia/">fiche</a>.</li><li><strong>RGPD</strong> : base légale, information, minimisation, sous-traitance (DPA du fournisseur du modèle), transferts. Voir <a href="${base}themes/llm-et-donnees-personnelles/">LLM et données personnelles</a>.</li></ul><p class="muted">Résultat indicatif fondé sur vos réponses et sur le texte consolidé au 27/07/2026 ; ne constitue pas un avis juridique.</p>`);
+    out.innerHTML = L.join('');
+    out.hidden = false;
+    out.scrollIntoView({ behavior: 'smooth' });
+  });
+</script>

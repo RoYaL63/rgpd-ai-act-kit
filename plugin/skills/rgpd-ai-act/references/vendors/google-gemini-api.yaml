@@ -1,0 +1,60 @@
+id: google-gemini-api
+nom: Google Gemini API / Vertex AI
+categorie: llm
+editeur: "Google LLC"
+siege: États-Unis
+url: https://ai.google.dev
+noeuds:
+  n8n: ["@n8n/n8n-nodes-langchain.googleGemini", "@n8n/n8n-nodes-langchain.lmChatGoogleGemini", "@n8n/n8n-nodes-langchain.lmChatGoogleVertex", "@n8n/n8n-nodes-langchain.embeddingsGoogleVertex"]
+  make: ["gemini-ai", "google-vertex-ai"]
+  domaines: ["generativelanguage.googleapis.com", "aiplatform.googleapis.com", "aiplatform.eu.rep.googleapis.com", "aiplatform.us.rep.googleapis.com"]
+offres_examinees: ["Gemini Developer API / Google AI Studio – niveau gratuit (Unpaid Services)", "Gemini Developer API – niveau payant (Paid Services)", "Vertex AI (Gemini Enterprise Agent Platform) sur Google Cloud"]
+dpa:
+  disponible: true
+  url: https://cloud.google.com/terms/data-processing-addendum
+  modalite: "Gemini API payante : données traitées selon un Data Processing Addendum (conditions additionnelles de la Gemini API). Vertex AI : Cloud Data Processing Addendum de Google Cloud. Niveau gratuit hors EEE/Suisse/Royaume-Uni : pas de DPA, Google utilise les données pour ses produits."
+hebergement:
+  regions: ["Vertex AI : endpoints régionaux, multi-régions 'eu' et 'us', ou 'global'", "Gemini Developer API : pas de choix de région documenté"]
+  residence_ue_possible: true
+  details: "Vertex AI : seul l'endpoint multi-région UE (https://aiplatform.eu.rep.googleapis.com, location 'eu') est décrit comme maintenant le traitement ML dans la frontière UE ; les endpoints régionaux ({region}-aiplatform.googleapis.com) ne garantissent pas à eux seuls le traitement ML en région, et l'endpoint global n'offre aucun contrôle. Gemini Developer API (generativelanguage.googleapis.com) : aucune option de résidence UE ni liste officielle des pays de traitement trouvée sur les pages consultées."
+transferts:
+  dpf_certifie: true
+  dpf_source: https://www.dataprivacyframework.gov/list
+  clauses_contractuelles_types: true
+hds:
+  certifie: inconnu
+  details: "La liste ANS (consultée le 2026-12-05) mentionne « GOOGLE LLC GCP », activités 1 à 5, V2.0 : Vertex AI fait partie de Google Cloud, mais l'inclusion des services d'IA générative de Vertex dans le périmètre HDS n'a pas été vérifiée. La Gemini Developer API / AI Studio n'est pas un service Google Cloud et n'est pas couverte à notre connaissance."
+entrainement_sur_donnees_client:
+  par_defaut: variable
+  details: "Niveau gratuit (AI Studio, quota gratuit de la Gemini API) : Google utilise prompts et réponses pour fournir, améliorer et développer ses produits ; relecture humaine possible ; Google demande de ne pas y soumettre d'informations personnelles ou confidentielles. EXCEPTION : pour les utilisateurs situés dans l'EEE, en Suisse ou au Royaume-Uni, les conditions des services payants s'appliquent à tous les services, y compris AI Studio et le quota gratuit. Niveau payant : pas d'utilisation pour améliorer les produits ; journalisation limitée dans le temps pour détecter les abus. Vertex AI : aucun entraînement ni fine-tuning sur les données client sans autorisation préalable."
+certifications: []   # non vérifiées pour Vertex AI / Gemini API (voir le centre de conformité Google Cloud)
+sous_traitants_url: https://cloud.google.com/terms/subprocessors
+conservation: "Gemini API payante : prompts et réponses journalisés pour une durée limitée (détection des abus, sécurité, obligations légales). Vertex AI : cache implicite supprimé sous 24 h (désactivable par projet) ; journalisation requête/réponse désactivée par défaut ; prompts potentiellement journalisés pour la surveillance des abus ; Zero Data Retention possible (désactiver le cache, store=false sur l'Interactions API, logging désactivé) ; Grounding with Google Search : requêtes dérivées conservées jusqu'à 3 jours, non désactivable."
+points_attention:
+  - "Trois régimes très différents : AI Studio/Gemini API gratuit (utilisation des données par Google hors EEE), Gemini API payante (DPA, pas d'amélioration produit), Vertex AI (CDPA Google Cloud, contrôles de résidence et de rétention)."
+  - "Les conditions interdisent de rendre une application utilisant la Gemini API accessible à des utilisateurs de l'EEE, de Suisse ou du Royaume-Uni avec autre chose que les services payants."
+  - "La Gemini Developer API ne documente pas de résidence UE : pour une exigence de traitement dans l'UE, utiliser Vertex AI avec l'endpoint multi-région 'eu'."
+  - "Grounding with Google Search : journaux de requêtes conservés jusqu'à 3 jours, non désactivables (incompatible avec un ZDR strict)."
+  - "Google LLC est certifiée DPF (statut actif au 2026-12-05)."
+  - "Dans n8n, le nœud Google Gemini Chat Model (clé API AI Studio) et le nœud Google Vertex Chat Model (compte de service GCP) n'ont pas le même régime contractuel."
+recommandations:
+  - "Ne jamais utiliser une clé du niveau gratuit pour des données personnelles en production ; activer la facturation (Paid Services) ou passer par Vertex AI."
+  - "Pour des données de résidents UE, préférer Vertex AI avec location 'eu' et l'endpoint aiplatform.eu.rep.googleapis.com ; éviter l'endpoint global."
+  - "Configurer le Zero Data Retention sur Vertex AI : désactiver le cache implicite, laisser la journalisation requête/réponse désactivée, store=false, et éviter Grounding with Google Search (ou utiliser Web Grounding for Enterprise)."
+  - "Ne pas envoyer de données de santé tant que le périmètre HDS de Vertex AI n'est pas confirmé par le certificat."
+  - "Documenter dans le registre le service exact utilisé (AI Studio, Gemini API payante ou Vertex AI) et le projet Google Cloud associé."
+sources:
+  - titre: "Gemini API – Additional Terms of Service (Unpaid/Paid Services, règles EEE)"
+    url: https://aistudio.google.com/docs/terms
+  - titre: "Vertex AI – Generative AI and data governance"
+    url: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/data-governance
+  - titre: "Vertex AI – Generative AI locations (endpoints régionaux, multi-régions eu/us, global)"
+    url: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/locations
+  - titre: "Google Cloud – Cloud Data Processing Addendum"
+    url: https://cloud.google.com/terms/data-processing-addendum
+  - titre: "ANS – Liste des hébergeurs certifiés HDS (GOOGLE LLC GCP, V2.0)"
+    url: https://esante.gouv.fr/offres-services/hds/liste-des-hebergeurs-certifies
+  - titre: "Data Privacy Framework List (Google LLC : actif)"
+    url: https://www.dataprivacyframework.gov/list
+verifie_le: 2026-12-05
+fiabilite: partiel

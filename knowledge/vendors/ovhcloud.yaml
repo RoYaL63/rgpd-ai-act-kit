@@ -1,0 +1,58 @@
+id: ovhcloud
+nom: OVHcloud
+categorie: autre   # hébergeur IaaS / PaaS (utile pour auto-héberger n8n, bases, LLM)
+editeur: "OVH SAS (2 rue Kellermann, 59100 Roubaix)"
+siege: France
+url: https://www.ovhcloud.com
+noeuds:
+  n8n: []    # pas de nœud natif identifié
+  make: []   # non vérifié
+  domaines: ["eu.api.ovh.com"]
+offres_examinees: ["Public Cloud", "Bare Metal / serveurs dédiés", "Hosted Private Cloud", "Offres SecNumCloud", "Bases de données managées"]
+dpa:
+  disponible: true
+  url: https://contract.eu.ovhapis.com/1.0/pdf/OVH_Data_Protection_Agreement-fr.pdf
+  modalite: "« Annexe Traitement de données à caractère personnel » (DPA), partie intégrante du contrat conclu avec OVH SAS ; version du 3 octobre 2025"
+hebergement:
+  regions: ["France (ex. Gravelines, Roubaix)", "autres pays UE (ex. Pologne, Allemagne)", "hors UE : Royaume-Uni, Canada, Asie-Pacifique (Singapour, Australie), Inde"]
+  residence_ue_possible: true
+  details: "Le client choisit la localisation du datacenter à la commande et OVHcloud s'interdit de la changer sans son accord (DPA § 6.1). Un accès à distance par OVHcloud ou ses sous-traitants reste possible pour la sécurité et la maintenance (§ 6.2). Sous-traitants intra-groupe : entités UE pour tous les services ; OVH Hébergement Inc (Canada) et OVH Limited (Royaume-Uni) pour tous les services sauf SecNumCloud et Trusted Cloud ; entités Asie-Pacifique et Inde seulement pour les datacenters APAC ou si le contrat le prévoit."
+transferts:
+  dpf_certifie: false       # sans objet : éditeur français ; transferts vers pays tiers encadrés par CCT
+  dpf_source: https://www.dataprivacyframework.gov/list
+  clauses_contractuelles_types: true   # DPA § 6.5 et annexe : CCT 2021/914 module 3 (sous-traitant vers sous-traitant)
+hds:
+  certifie: true
+  details: "« OVH GROUPE » : certificat HDS v2.0, activités 1 à 6 (liste ANS consultée le 2026-12-05). D'après le document de garanties HDS d'OVHcloud, les offres certifiées incluent serveurs dédiés, Public Cloud (instances, block, file, object, cold storage), Managed Private Cloud, conteneurs managés et bases de données managées. Pas d'accès aux données depuis un pays tiers, sauf Managed Private Cloud (Canada, pays adéquat). Certains sous-traitants de datacenter ont des liens hors EEE."
+entrainement_sur_donnees_client:
+  par_defaut: false
+  details: "Hébergeur : le DPA prévoit un traitement uniquement sur instruction du client (art. 28 RGPD). Aucune réutilisation pour entraînement n'est prévue. Pour les services IA d'OVHcloud (endpoints LLM), vérifier les conditions particulières, non examinées ici."
+certifications: ["HDS v2.0 (activités 1-6)", "SecNumCloud 3.2 : Hosted Private Cloud powered by VMware (jusqu'au 29/12/2026)", "SecNumCloud 3.2 : Bare Metal Pod (jusqu'au 24/03/2028)", "SecNumCloud 3.2 : SNC Cloud Platform (jusqu'au 31/07/2029)"]
+sous_traitants_url: https://contract.eu.ovhapis.com/1.0/pdf/OVH_Sub_processors-fr.pdf
+conservation: "En fin de service, OVHcloud supprime le Contenu dans les conditions prévues au contrat, de façon irréversible : le client doit sauvegarder et récupérer ses données avant (DPA § 10)."
+points_attention:
+  - "SecNumCloud ne concerne que certaines offres (Bare Metal Pod, SNC Cloud Platform, Hosted Private Cloud VMware) : un VPS ou une instance Public Cloud classique n'est PAS SecNumCloud."
+  - "La qualification SecNumCloud de Hosted Private Cloud powered by VMware expire le 29/12/2026 selon le catalogue ANSSI du 03/12/2026 : vérifier son renouvellement."
+  - "HDS : seuls les services listés dans le document de garanties sont couverts, et l'hébergement de données de santé suppose un contrat ou une souscription HDS adaptés (à vérifier avec OVHcloud)."
+  - "En IaaS, la sécurité de l'OS, de n8n et des bases relève de vous : la certification de l'hébergeur ne couvre pas votre configuration."
+  - "Choisir une région hors UE (Canada, US, APAC) expose aux règles de transfert du chapitre V du RGPD."
+recommandations:
+  - "Pour un n8n auto-hébergé, déployer dans un datacenter France ou UE et le noter dans le registre."
+  - "Pour des données de santé, choisir un service présent dans le tableau des garanties HDS et signer les conditions HDS avant toute mise en production."
+  - "Pour un besoin SecNumCloud (secteur public, OIV/OSE, données sensibles), retenir explicitement une offre qualifiée et vérifier sa date de validité dans le catalogue ANSSI."
+  - "Chiffrer les sauvegardes et organiser leur export avant résiliation (suppression irréversible)."
+sources:
+  - titre: "OVHcloud – Annexe Traitement de données à caractère personnel (DPA), version du 3 octobre 2025"
+    url: https://contract.eu.ovhapis.com/1.0/pdf/OVH_Data_Protection_Agreement-fr.pdf
+  - titre: "OVHcloud – Sous-traitants ultérieurs (version du 16 octobre 2025)"
+    url: https://contract.eu.ovhapis.com/1.0/pdf/OVH_Sub_processors-fr.pdf
+  - titre: "OVHcloud – Contrats"
+    url: https://www.ovhcloud.com/fr/terms-and-conditions/contracts/
+  - titre: "OVHcloud – Garanties HDS"
+    url: https://docs.ovhcloud.com/fr/guides/account-and-service-management/account-information/hds-garanties
+  - titre: "ANS – Liste des hébergeurs certifiés HDS (OVH GROUPE)"
+    url: https://esante.gouv.fr/produits-services/cybersecurite/hds/liste-des-hebergeurs-certifies
+  - titre: "ANSSI – Catalogue des produits et services qualifiés (03/12/2026), section 3.3 SecNumCloud"
+    url: https://messervices.cyber.gouv.fr/visas/catalogue-produits-services-profils-de-protection-sites-certifies-qualifies-agrees-anssi.pdf
+verifie_le: 2026-12-05
+fiabilite: verifie

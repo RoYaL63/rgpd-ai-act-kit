@@ -1,0 +1,20 @@
+---
+title: Pseudonymiseur de texte et CSV
+description: Remplacer noms, e-mails, téléphones, adresses, NIR, IBAN par des jetons cohérents avant d'envoyer un texte ou un fichier à une IA. 100 % local.
+sidebar:
+  order: 2
+---
+
+import Pseudonymizer from '../../../components/Pseudonymizer.astro';
+
+:::caution[Pseudonymisation ≠ anonymisation]
+Remplacer « Claire Dupont » par `[NOM_1]` est une **pseudonymisation** (RGPD, art. 4.5). Les données restent personnelles tant qu'une réidentification est possible : grâce à la table de correspondance, par recoupement, ou par le contexte (« la directrice de l'agence de Clermont »). Le RGPD continue donc de s'appliquer (considérant 26). L'outil **réduit** le risque, il ne le supprime pas. Relisez toujours le résultat : la détection des noms est heuristique.
+:::
+
+<Pseudonymizer />
+
+## Détecteurs
+
+E-mails · téléphones français et internationaux (+33) · noms (civilité, prénoms courants suivis d'un nom) · adresses postales · code postal + ville · dates · **NIR** avec vérification de la clé (y compris Corse 2A/2B) · **IBAN** avec contrôle modulo 97 · cartes bancaires (Luhn) · adresses IP.
+
+En mode CSV, les colonnes sont reconnues par leur en-tête (`nom`, `email`, `téléphone`…). Les colonnes de **santé** ou d'autres **données sensibles** (`handicap`, `RQTH`, `pathologie`, `religion`…) sont **supprimées** par défaut.

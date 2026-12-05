@@ -1,0 +1,10 @@
+{
+  "name": "rgpd-ai-act",
+  "version": "0.1.0",
+  "description": "Conformité RGPD & AI Act pour devs et automatisations françaises : audit de pages, workflows n8n/Make, chatbots et briefs ; textes officiels à jour ; registre des fournisseurs (DPA, HDS, DPF).",
+  "author": { "name": "Otterwise Solutions", "url": "https://github.com/RoYaL63" },
+  "homepage": "https://royal63.github.io/rgpd-ai-act-kit/",
+  "repository": "https://github.com/RoYaL63/rgpd-ai-act-kit",
+  "license": "MIT",
+  "keywords": ["rgpd", "gdpr", "ai-act", "cnil", "n8n", "make"]
+}

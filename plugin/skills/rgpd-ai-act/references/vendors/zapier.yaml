@@ -1,0 +1,59 @@
+id: zapier
+nom: Zapier
+categorie: automatisation
+editeur: "Zapier, Inc. (San Francisco, États-Unis)"
+siege: États-Unis
+url: https://zapier.com
+noeuds:
+  n8n: []
+  make: []
+  domaines: ["hooks.zapier.com"]
+offres_examinees: ["Zapier (toutes offres, dont Team / Enterprise)", "Fonctions IA de Zapier"]
+dpa:
+  disponible: true
+  url: https://zapier.com/legal/data-processing-addendum
+  modalite: "Intégré par référence aux conditions d'utilisation (pas de signature nécessaire) ; copie signée possible via le portail dpa.zapier.app. Zapier ne signe pas les DPA proposés par ses clients."
+hebergement:
+  regions: ["US (AWS)"]
+  residence_ue_possible: false
+  details: "Zapier héberge les données (y compris les données personnelles des clients) sur des serveurs AWS aux États-Unis et indique ne pas proposer de stockage limité à l'UE. Les sous-traitants (AWS, Google, Vercel, Heroku, Redis, Databricks…) sont majoritairement situés aux États-Unis."
+transferts:
+  dpf_certifie: true
+  dpf_source: https://www.dataprivacyframework.gov/list
+  clauses_contractuelles_types: true
+hds:
+  certifie: false
+  details: "Zapier n'apparaît pas dans la liste des hébergeurs certifiés HDS de l'ANS (consultée le 2026-12-05). Le DPA interdit en outre le traitement de « Sensitive Information » (dont les données de santé)."
+entrainement_sur_donnees_client:
+  par_defaut: variable
+  details: "Offres Enterprise : exclues automatiquement de l'utilisation des contenus pour l'entraînement. Autres offres : opt-out possible à tout moment via un formulaire (la formulation implique une utilisation tant que le client ne s'est pas désinscrit). Les sous-traitants IA de Zapier n'ont pas le droit d'entraîner leurs modèles sur les contenus clients ; Zero Data Retention activé chez OpenAI pour les fonctions IA de Zapier. Avec votre propre clé OpenAI, ce sont vos conditions OpenAI qui s'appliquent."
+certifications: ["SOC 2 Type II", "SOC 3"]
+sous_traitants_url: https://zapier.com/legal/subprocessors
+conservation: "Politique standard : un compte conserve entre 29 et 69 jours de contenu et d'historique des Zaps ; les clients Company/Enterprise peuvent fixer une durée personnalisée de 7 à 30 jours."
+points_attention:
+  - "Aucune résidence des données dans l'UE : tout passe par les États-Unis. Transferts encadrés par la certification DPF de Zapier, Inc. (EU-U.S., Swiss-U.S., UK Extension, statut actif au 2026-12-05) et par les CCT du DPA."
+  - "Le DPA déclare le service non conçu pour les données sensibles et interdit d'y faire transiter des catégories particulières (santé, biométrie, opinions, orientation sexuelle, condamnations…)."
+  - "Sur les offres non Enterprise, les contenus peuvent servir à l'entraînement des modèles de Zapier tant que l'opt-out n'a pas été exercé."
+  - "L'historique des Zaps (données d'entrée/sortie de chaque étape) est conservé jusqu'à 69 jours par défaut."
+  - "Liste des sous-traitants mise à jour le 25/11/2026 (effective le 09/12/2026) : nombreux fournisseurs IA (OpenAI, Anthropic, Meta, Microsoft, Fireworks AI, Baseten…)."
+recommandations:
+  - "Exercer l'opt-out d'entraînement IA (formulaire Zapier) si vous n'êtes pas en offre Enterprise, et le documenter."
+  - "Réduire la durée de rétention de l'historique des Zaps (7 à 30 jours) si l'offre le permet."
+  - "Ne jamais faire transiter de données de santé ou d'autres catégories particulières (art. 9 RGPD) par Zapier."
+  - "Mentionner le transfert vers les États-Unis (base DPF) dans l'information des personnes et le registre des traitements."
+  - "Préférer un outil d'automatisation hébergé dans l'UE ou auto-hébergé si la résidence UE est une exigence contractuelle."
+sources:
+  - titre: "Zapier – Data Privacy Overview (hébergement AWS US, pas de résidence UE, DPF, rétention)"
+    url: https://zapier.com/legal/data-privacy
+  - titre: "Zapier – Data Processing Addendum"
+    url: https://zapier.com/legal/data-processing-addendum
+  - titre: "Zapier – Subprocessors"
+    url: https://zapier.com/legal/subprocessors
+  - titre: "Zapier – AI Automation Platform information (entraînement, opt-out)"
+    url: https://zapier.com/legal/automation-platform-information
+  - titre: "Data Privacy Framework List (Zapier, Inc. : actif)"
+    url: https://www.dataprivacyframework.gov/list
+  - titre: "ANS – Liste des hébergeurs certifiés HDS"
+    url: https://esante.gouv.fr/offres-services/hds/liste-des-hebergeurs-certifies
+verifie_le: 2026-12-05
+fiabilite: verifie

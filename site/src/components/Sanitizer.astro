@@ -1,0 +1,156 @@
+---
+// Sanitizer de workflows n8n / Make : tout se passe dans le navigateur.
+---
+<div class="kit-tool" id="sanitizer">
+  <div class="drop" data-drop>
+    Déposez un export <strong>.json</strong> (n8n) ou un blueprint (Make) ici, ou collez-le ci-dessous.
+    <br /><span class="muted">Le fichier n'est jamais envoyé : le traitement a lieu dans votre navigateur.</span>
+  </div>
+  <textarea data-input placeholder='{"nodes": [...], "connections": {...}}' spellcheck="false"></textarea>
+  <div class="row">
+    <label><input type="checkbox" data-opt="secrets" checked /> Secrets (clés, tokens, mots de passe)</label>
+    <label><input type="checkbox" data-opt="credentials" checked /> Credentials / connexions</label>
+    <label><input type="checkbox" data-opt="webhooks" checked /> Webhooks</label>
+    <label><input type="checkbox" data-opt="pinnedData" checked /> Données épinglées (pinData)</label>
+    <label><input type="checkbox" data-opt="instanceIds" checked /> Identifiants d'instance</label>
+    <label><input type="checkbox" data-opt="personalData" checked /> Données personnelles en dur</label>
+    <label><input type="checkbox" data-opt="resourceIds" /> ID de fichiers, bases, tables</label>
+  </div>
+  <div class="row">
+    <button data-run>Nettoyer</button>
+    <button class="secondary" data-example>Charger un exemple</button>
+  </div>
+  <div data-result hidden>
+    <p data-summary></p>
+    <div class="row">
+      <button data-copy>Copier le JSON nettoyé</button>
+      <button class="secondary" data-download>Télécharger</button>
+      <button class="secondary" data-prompt>Copier un prompt d'audit (Claude / ChatGPT)</button>
+    </div>
+    <textarea data-output readonly spellcheck="false"></textarea>
+    <details>
+      <summary>Détail des éléments nettoyés</summary>
+      <table><thead><tr><th>Type</th><th>Emplacement</th><th>Détail</th></tr></thead><tbody data-report></tbody></table>
+    </details>
+    <h3>Inventaire RGPD du workflow</h3>
+    <p class="muted">Services détectés et ce que dit le registre des fournisseurs du kit (à vérifier : les fiches sont datées).</p>
+    <table>
+      <thead><tr><th>Étape</th><th>Service</th><th>IA</th><th>DPA</th><th>UE possible</th><th>DPF</th><th>HDS</th></tr></thead>
+      <tbody data-inventory></tbody>
+    </table>
+    <p data-domains class="muted"></p>
+    <ul data-signals></ul>
+  </div>
+</div>
+
+<script>
+  import { sanitizeWorkflow, inventory } from '../../../tools/src/index.js';
+  import vendors from '../data/vendors.json';
+
+  const root = document.getElementById('sanitizer')!;
+  const $ = (s: string) => root.querySelector(s) as HTMLElement;
+  const input = $('[data-input]') as HTMLTextAreaElement;
+  const output = $('[data-output]') as HTMLTextAreaElement;
+  let lastFormat = 'json';
+
+  const EXAMPLE = {
+    name: 'Exemple : formulaire → OpenAI → Google Sheets',
+    nodes: [
+      { name: 'Webhook', type: 'n8n-nodes-base.webhook', parameters: { path: 'contact-123' }, webhookId: 'f1e2d3c4-0000-1111-2222-333344445555' },
+      { name: 'OpenAI', type: '@n8n/n8n-nodes-langchain.openAi', parameters: { messages: { values: [{ content: '=Résume : {{ $json.body.message }}' }] } }, credentials: { openAiApi: { id: 'abc123', name: 'OpenAI perso' } } },
+      { name: 'Google Sheets', type: 'n8n-nodes-base.googleSheets', parameters: { documentId: { value: '1AbCdEfGhIjKlMnOpQrSt' } }, credentials: { googleSheetsOAuth2Api: { id: 'g1', name: 'moi@agence.fr' } } },
+      { name: 'HTTP', type: 'n8n-nodes-base.httpRequest', parameters: { url: 'https://api.brevo.com/v3/contacts', headerParameters: { parameters: [{ name: 'api-key', value: 'xkeysib-FAKE0000000000000000' }] } } },
+    ],
+    connections: {},
+    pinData: { Webhook: [{ json: { body: { nom: 'Jeanne Martin', email: 'jeanne@example.fr', message: 'Bonjour, je souhaite un rendez-vous' } } }] },
+    meta: { instanceId: 'abcdef0123456789abcdef0123456789' },
+  };
+
+  function badge(v: unknown) {
+    if (v === true) return '<span class="kit-badge ok">oui</span>';
+    if (v === false) return '<span class="kit-badge ko">non</span>';
+    if (v === 'variable') return '<span class="kit-badge warn">variable</span>';
+    return '<span class="kit-badge unk">?</span>';
+  }
+  const esc = (s: unknown) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+  function findVendor(step: any, domains: string[]) {
+    return (vendors as any[]).find((v) => {
+      const n = v.noeuds || {};
+      if ((n.n8n || []).includes(step.type)) return true;
+      if (step.service && (n.make || []).some((p: string) => p === step.service || String(step.type).startsWith(p + ':'))) return true;
+      if (/httpRequest|http:/i.test(step.type)) return false;
+      return false;
+    });
+  }
+  function vendorForDomain(d: string) {
+    return (vendors as any[]).find((v) => (v.noeuds?.domaines || []).some((x: string) => d === x || d.endsWith('.' + x)));
+  }
+
+  function run() {
+    const opts: Record<string, boolean> = {};
+    root.querySelectorAll<HTMLInputElement>('[data-opt]').forEach((c) => (opts[c.dataset.opt!] = c.checked));
+    let res;
+    try {
+      res = sanitizeWorkflow(input.value, opts);
+    } catch (e: any) {
+      alert('JSON invalide : ' + e.message);
+      return;
+    }
+    lastFormat = res.format;
+    output.value = JSON.stringify(res.output, null, 2);
+    const fmt = { n8n: 'n8n', make: 'Make', json: 'JSON générique' }[res.format];
+    $('[data-summary]').innerHTML = `Format détecté : <strong>${fmt}</strong> — ${res.report.length} élément(s) nettoyé(s) : ${Object.entries(res.summary).map(([k, v]) => `${esc(k)} × ${v}`).join(', ') || 'rien à nettoyer'}.` + (res.summary.secret ? ' <br><strong>Des secrets étaient présents : si cet export a déjà circulé, révoquez ces clés.</strong>' : '');
+    $('[data-report]').innerHTML = res.report.map((r: any) => `<tr><td>${esc(r.type)}</td><td><code>${esc(r.path)}</code></td><td>${esc(r.detail)}</td></tr>`).join('');
+    const inv = inventory(input.value);
+    $('[data-inventory]').innerHTML = inv.steps
+      .map((s: any) => {
+        const v = findVendor(s, inv.domains);
+        const internal = /n8n-nodes-base\.(webhook|set|if|switch|merge|code|function\w*|noOp|wait|splitInBatches|\w*Trigger|respondToWebhook|filter|itemLists|aggregate|splitOut|sort|limit|removeDuplicates|dateTime|crypto|executeWorkflow|stickyNote|html|xml|markdown|compression|readWriteFile|extractFromFile|convertToFile|editImage|summarize|renameKeys)$|^(builtin|util|json|regexp|gateway|tools|datastore|csv|text-parser|archive):/.test(s.type);
+        const http = /httpRequest$|^http:/.test(s.type);
+        const label = v ? `<a href="${import.meta.env.BASE_URL}fournisseurs/${v.id}/">${esc(v.nom)}</a>` : internal ? '<span class="muted">nœud interne de la plateforme</span>' : http ? '<span class="muted">requête HTTP (voir domaines ci-dessous)</span>' : esc(s.service) + ' <span class="muted">(non référencé : vérifier DPA et région)</span>';
+        return `<tr><td>${esc(s.nom)}<br><code class="muted">${esc(s.type)}</code></td><td>${label}</td><td>${s.ia ? '🤖' : ''}</td><td>${v ? badge(v.dpa?.disponible) : ''}</td><td>${v ? badge(v.hebergement?.residence_ue_possible) : ''}</td><td>${v ? badge(v.transferts?.dpf_certifie) : ''}</td><td>${v ? badge(v.hds?.certifie) : ''}</td></tr>`;
+      })
+      .join('');
+    const doms = inv.domains.map((d: string) => {
+      const v = vendorForDomain(d);
+      return v ? `${esc(d)} → <a href="${import.meta.env.BASE_URL}fournisseurs/${v.id}/">${esc(v.nom)}</a>` : esc(d);
+    });
+    $('[data-domains]').innerHTML = doms.length ? `Domaines appelés : ${doms.join(' · ')}` : '';
+    $('[data-signals]').innerHTML = inv.signals.map((s: string) => `<li>⚠️ ${esc(s)}</li>`).join('');
+    $('[data-result]').hidden = false;
+  }
+
+  $('[data-run]').addEventListener('click', run);
+  $('[data-example]').addEventListener('click', () => {
+    input.value = JSON.stringify(EXAMPLE, null, 2);
+    run();
+  });
+  $('[data-copy]').addEventListener('click', () => navigator.clipboard.writeText(output.value));
+  $('[data-download]').addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([output.value], { type: 'application/json' }));
+    a.download = `workflow-nettoye-${lastFormat}.json`;
+    a.click();
+  });
+  $('[data-prompt]').addEventListener('click', () => {
+    const p = `Avec le kit RGPD & AI Act (skill « rgpd-ai-act »), audite ce workflow ${lastFormat === 'make' ? 'Make' : 'n8n'} : cartographie des données, contrôles RGPD et AI Act, verdicts avec niveau de certitude et solutions. Contexte : <décris le client, la finalité, les personnes concernées>.\n\n\`\`\`json\n${output.value}\n\`\`\``;
+    navigator.clipboard.writeText(p);
+  });
+
+  const drop = $('[data-drop]');
+  drop.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    drop.classList.add('over');
+  });
+  drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+  drop.addEventListener('drop', async (e) => {
+    e.preventDefault();
+    drop.classList.remove('over');
+    const f = (e as DragEvent).dataTransfer?.files?.[0];
+    if (f) {
+      input.value = await f.text();
+      run();
+    }
+  });
+</script>

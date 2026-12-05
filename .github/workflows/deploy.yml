@@ -1,0 +1,55 @@
+name: Tests, build et déploiement du site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Tests des outils
+        run: npm test
+      - name: Génération (skill, pack ChatGPT, pages)
+        run: node scripts/build.mjs
+      - name: Le skill et le pack versionnés sont-ils à jour ?
+        run: |
+          if ! git diff --quiet -- plugin gpt; then
+            echo "::error::plugin/ ou gpt/ ne correspond pas à knowledge/. Lancez 'npm run build' et commitez."
+            git diff --stat -- plugin gpt
+            exit 1
+          fi
+      - name: Build du site
+        run: npx astro build --root site
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
+        with:
+          path: site/dist
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

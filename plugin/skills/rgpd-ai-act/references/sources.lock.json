@@ -1,0 +1,38 @@
+{
+  "rgpd": {
+    "celex": "32016R0679",
+    "version_consolidee": "02016R0679-20160504",
+    "actes_modificatifs": [
+      "32016R0679R(02)"
+    ],
+    "corrigenda": [
+      "32016R0679R(01)",
+      "32016R0679R(02)",
+      "32016R0679R(03)"
+    ],
+    "sha256_consolidee": "fa7661d464cb4f3f9b4c62ae742c82ec6208b7bd0b8a07b21da2830a13f44a78",
+    "articles": 99,
+    "annexes": 0,
+    "considerants": 173,
+    "genere_le": "2026-12-05"
+  },
+  "ai-act": {
+    "celex": "32024R1689",
+    "version_consolidee": "02024R1689-20260727",
+    "actes_modificatifs": [
+      "32024R1689R(01)",
+      "32026R1744"
+    ],
+    "corrigenda": [
+      "32024R1689R(01)",
+      "32024R1689R(02)",
+      "32024R1689R(03)",
+      "32024R1689R(04)"
+    ],
+    "sha256_consolidee": "248c47ff5dd6583d98711347541047e7a2b83d5122174312558a8a17d90b81f8",
+    "articles": 119,
+    "annexes": 14,
+    "considerants": 180,
+    "genere_le": "2026-12-05"
+  }
+}

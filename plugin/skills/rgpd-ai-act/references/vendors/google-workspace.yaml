@@ -1,0 +1,60 @@
+id: google-workspace
+nom: Google Workspace
+categorie: bureautique
+editeur: "Google LLC (Google Cloud France SARL comme entité contractante pour une partie des clients français, cf. représentation des garanties HDS)"
+siege: États-Unis
+url: https://workspace.google.com
+noeuds:
+  n8n: ["n8n-nodes-base.gmail", "n8n-nodes-base.gmailTrigger", "n8n-nodes-base.gmailTool", "n8n-nodes-base.gmailHitlTool", "n8n-nodes-base.googleSheets", "n8n-nodes-base.googleSheetsTrigger", "n8n-nodes-base.googleDrive", "n8n-nodes-base.googleDriveTrigger", "n8n-nodes-base.googleDocs", "n8n-nodes-base.googleCalendar", "n8n-nodes-base.googleCalendarTrigger", "n8n-nodes-base.googleCalendarTool", "n8n-nodes-base.googleContacts", "n8n-nodes-base.googleContactsTool", "n8n-nodes-base.googleChat"]
+  make: ["google-sheets", "google-email", "google-drive", "google-docs", "google-calendar", "google-forms", "google-meet"]
+  domaines: ["sheets.googleapis.com", "gmail.googleapis.com", "docs.googleapis.com", "people.googleapis.com", "chat.googleapis.com", "www.googleapis.com"]
+offres_examinees: ["Google Workspace (éditions Business, Enterprise, Frontline, Education)", "Gemini dans Google Workspace"]
+dpa:
+  disponible: true
+  url: https://cloud.google.com/terms/data-processing-addendum
+  modalite: "Cloud Data Processing Addendum (CDPA), commun à Google Cloud et Google Workspace, intégré au contrat Google ; CCT (4 modules) et « Alternative Transfer Solution » (DPF)."
+hebergement:
+  regions: ["Mondial (par défaut, « No preference »)", "UE (« Europe », via la politique Data regions)", "US"]
+  residence_ue_possible: true
+  details: "La politique Data regions permet de fixer le stockage au repos dans l'UE pour la plupart des éditions payantes (Business Standard/Plus, Enterprise Standard/Plus, Frontline, Education Standard/Plus, Enterprise Essentials Plus). La localisation du traitement n'est disponible qu'en Frontline Plus, Enterprise Plus et Enterprise Essentials Plus. Les services couverts sont listés sur une page Google distincte (« Data covered by data regions ») non détaillée ici. Gemini : les réglages de région ne s'appliquent pas aux données de Gemini Notebook."
+transferts:
+  dpf_certifie: true
+  dpf_source: https://www.dataprivacyframework.gov/list
+  clauses_contractuelles_types: true
+hds:
+  certifie: true
+  details: "La liste ANS (consultée le 2026-12-05) mentionne « GOOGLE LLC WORKSPACE », activités 1 à 5, référentiel V2.0 (certificateur EY CertifyPoint), en plus de « GOOGLE LLC GCP ». L'activité 6 (sauvegarde) n'est pas couverte. Le référentiel HDS v2 impose le stockage des données de santé dans l'EEE. Les éditions et services Workspace inclus dans le périmètre, ainsi que l'inclusion de Gemini, n'ont pas pu être vérifiés : consulter le certificat et le document de représentation des garanties. Gemini Notebook n'est pas couvert par les certifications ISO/SOC selon le Privacy Hub."
+entrainement_sur_donnees_client:
+  par_defaut: false
+  details: "Gemini dans Workspace : pas d'entraînement des modèles sur les données client sans autorisation ou instruction préalable (Service Specific Terms) ; pas de relecture humaine des conversations Gemini. Le feedback volontaire peut être conservé jusqu'à 18 mois (analyse, pas entraînement)."
+certifications: ["ISO/IEC 27001", "ISO/IEC 27017", "ISO/IEC 27018", "ISO/IEC 27701", "ISO/IEC 42001", "ISO 9001", "SOC 1 / SOC 2 / SOC 3", "HDS V2.0 (activités 1 à 5)"]
+sous_traitants_url: https://workspace.google.com/intl/en/terms/subprocessors.html
+conservation: "Rétention pilotée par le client (paramètres et Google Vault). CDPA : après suppression par le client, ou à la fin du contrat (après une période de récupération jusqu'à 30 jours), suppression au plus tard sous 180 jours."
+points_attention:
+  - "Sans politique Data regions, les données peuvent être stockées dans n'importe quel centre de données Google dans le monde."
+  - "La localisation du traitement (et non du seul stockage) n'est disponible qu'en Enterprise Plus, Frontline Plus et Enterprise Essentials Plus."
+  - "Google LLC est certifiée DPF (EU-U.S., Swiss-U.S., UK Extension, statut actif au 2026-12-05) ; Google utilise le DPF comme mécanisme de transfert alternatif, avec repli sur les CCT."
+  - "La certification HDS existe pour Workspace mais exige un contrat spécifique et une configuration adaptée (responsabilité partagée) ; elle ne couvre pas la sauvegarde (activité 6)."
+  - "Un nœud Gmail/Sheets/Drive authentifié par OAuth donne à l'outil d'automatisation un accès large (scopes) aux données de l'utilisateur : n8n/Make deviennent des sous-traitants qui y accèdent."
+  - "Les comptes Gmail/Google gratuits (non Workspace) ne bénéficient pas du CDPA."
+recommandations:
+  - "Activer la politique Data regions « Europe » pour les unités organisationnelles concernées (et la localisation du traitement si l'édition le permet)."
+  - "Utiliser des comptes Workspace professionnels (pas de comptes Gmail personnels) dans les credentials n8n/Make."
+  - "Restreindre les scopes OAuth au strict nécessaire et utiliser un compte de service dédié par automatisation."
+  - "Pour des données de santé, vérifier l'édition couverte par le certificat HDS, signer les clauses HDS et conserver les données dans l'EEE ; ne pas utiliser Gemini Notebook sur ces données."
+  - "Configurer des règles de conservation (Vault) pour les feuilles/fichiers alimentés automatiquement par des workflows."
+sources:
+  - titre: "Google Workspace Admin – Choisir un emplacement géographique pour les données (Data regions)"
+    url: https://knowledge.workspace.google.com/admin/compliance/choose-a-geographic-location-for-your-data
+  - titre: "Google Workspace – Generative AI in Google Workspace Privacy Hub"
+    url: https://knowledge.workspace.google.com/admin/gemini/generative-ai-in-google-workspace-privacy-hub
+  - titre: "Google Cloud – Cloud Data Processing Addendum"
+    url: https://cloud.google.com/terms/data-processing-addendum
+  - titre: "Google – HDS 2.0 Representation of Guarantees (juin 2025)"
+    url: https://services.google.com/fh/files/misc/hds2_representation_of_guarantees.pdf
+  - titre: "ANS – Liste des hébergeurs certifiés HDS (GOOGLE LLC WORKSPACE, V2.0)"
+    url: https://esante.gouv.fr/offres-services/hds/liste-des-hebergeurs-certifies
+  - titre: "Data Privacy Framework List (Google LLC : actif)"
+    url: https://www.dataprivacyframework.gov/list
+verifie_le: 2026-12-05
+fiabilite: partiel

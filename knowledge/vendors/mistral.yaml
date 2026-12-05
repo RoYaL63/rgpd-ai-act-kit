@@ -1,0 +1,66 @@
+id: mistral
+nom: Mistral AI
+categorie: llm
+editeur: "Mistral AI SAS (15 rue des Halles, 75001 Paris, RCS Paris 952 418 325)"
+siege: France
+url: https://mistral.ai
+noeuds:
+  n8n: ["@n8n/n8n-nodes-langchain.lmChatMistralCloud", "@n8n/n8n-nodes-langchain.embeddingsMistralCloud", "n8n-nodes-base.mistralAi", "n8n-nodes-base.mistralAiTool"]
+  make: ["mistral-ai"]
+  domaines: ["api.mistral.ai", "api.eu.mistral.ai", "api.us.mistral.ai"]
+offres_examinees: ["API (La Plateforme, désormais documentée sous le nom « Studio »)", "Vibe (anciennement Le Chat) – Free, Pro, Team, Enterprise"]
+dpa:
+  disponible: true
+  url: https://legal.mistral.ai/terms/data-processing-addendum
+  modalite: "Intégré par référence au contrat (prévaut en cas de conflit) ; Mistral AI est sous-traitant, le client responsable de traitement."
+hebergement:
+  regions: ["UE / EEE (Azure Suède et Norvège, Google Cloud Pays-Bas et Belgique, Mistral Compute France, CoreWeave EEE)", "US (endpoint api.us.mistral.ai, Google Cloud US)"]
+  residence_ue_possible: true
+  details: "Trois endpoints API : api.eu.mistral.ai (inférence dans des centres de données UE/AELE), api.us.mistral.ai (US) et api.mistral.ai (global, sans engagement de localisation). Les endpoints régionaux sont facturés 1,1× et ne couvrent ni les Agents, ni le Batch, ni la Files API ; les métadonnées (compte, clés, facturation, analytics) peuvent être traitées hors région. Les transferts limités vers des sous-traitants listés dans le Trust Center restent possibles."
+transferts:
+  dpf_certifie: false
+  dpf_source: https://www.dataprivacyframework.gov/list
+  clauses_contractuelles_types: true
+hds:
+  certifie: false
+  details: "Mistral AI n'apparaît pas dans la liste des hébergeurs certifiés HDS de l'ANS (consultée le 2026-12-05). Le DPA indique « None » pour les catégories particulières de données."
+entrainement_sur_donnees_client:
+  par_defaut: variable
+  details: "Vibe (ex-Le Chat) Free, Pro et Teams : entrées/sorties utilisées par défaut pour l'entraînement, opt-out possible (Admin > Manage > Vibe > Privacy ; un admin Teams peut désactiver pour toute l'organisation). Vibe Enterprise : exclu par défaut. Studio/API : gratuit = données pouvant servir à l'entraînement ; pay-as-you-go = « contrôle total » du client via le réglage Admin > Privacy > « Data usage for improving our services » (réglage distinct de celui de Vibe). Les modèles Labs et Public Preview ne sont pas couverts par l'opt-out ; le feedback (pouce) vaut autorisation."
+certifications: ["SOC 2 Type II (conformité au référentiel déclarée)", "ISO/IEC 27001 / 27701 (conformité déclarée ; rapports sur demande via le Trust Center)"]
+sous_traitants_url: https://trust.mistral.ai/subprocessors
+conservation: "DPA : données conservées pendant la durée du contrat, rendues inaccessibles 30 jours après la fin. Zero Data Retention disponible sur demande (pay-as-you-go, appels stateless éligibles : chat completions, FIM, embeddings, modération, OCR, transcription…) ; non couverts : Agents, batch, Conversations, Libraries, /v1/files, Vibe."
+points_attention:
+  - "Éditeur français, donc pas de transfert hors UE par nature ; mais l'endpoint par défaut api.mistral.ai ne garantit pas la localisation de l'inférence, et certains sous-traitants sont hors UE (Google Cloud US, OVH US, fournisseurs mondiaux pour Vibe Code Web)."
+  - "Le Chat a été renommé Vibe (article d'aide du 12/08/2026) ; l'URL chat.mistral.ai et les abonnements restent inchangés."
+  - "Sur Vibe Free/Pro/Teams, l'entraînement est activé par défaut : risque si des collaborateurs y collent des données personnelles."
+  - "Le DPA permet à Mistral d'entraîner ses modèles en tant que responsable de traitement sauf opt-out du client : vérifier le réglage côté API."
+  - "Certifications formulées comme « conformité aux référentiels » SOC 2 Type II et ISO 27001/27701 : demander les rapports/certificats pour en vérifier le périmètre."
+  - "Pas de certification HDS."
+recommandations:
+  - "Configurer l'URL de base sur https://api.eu.mistral.ai dans les credentials n8n/Make pour garantir l'inférence dans l'UE/AELE."
+  - "Désactiver « Data usage for improving our services » dans Admin > Privacy pour l'API, et l'entraînement Vibe pour toute l'organisation (offre Teams) ou passer en Enterprise."
+  - "Demander le Zero Data Retention pour les usages API contenant des données personnelles et n'utiliser que des endpoints éligibles."
+  - "Éviter les modèles Labs / Public Preview pour des données personnelles (opt-out inapplicable)."
+  - "Ne pas envoyer de données de santé (pas de HDS) ni d'autres catégories particulières."
+sources:
+  - titre: "Mistral AI – Data Processing Addendum"
+    url: https://legal.mistral.ai/terms/data-processing-addendum
+  - titre: "Mistral Docs – Regional inference (endpoints EU/US/global)"
+    url: https://docs.mistral.ai/inference/regional-inference
+  - titre: "Mistral Trust Center – Subprocessors"
+    url: https://trust.mistral.ai/subprocessors
+  - titre: "Mistral Help – Utilisez-vous mes données pour entraîner vos modèles ?"
+    url: https://help.mistral.ai/en/articles/323757-do-you-use-my-user-data-to-train-your-artificial-intelligence-models
+  - titre: "Mistral Help – Opt-out de l'entraînement"
+    url: https://help.mistral.ai/en/articles/455207-can-i-opt-out-of-my-input-or-output-data-being-used-for-training
+  - titre: "Mistral Docs – Privacy & data controls (Zero Data Retention)"
+    url: https://docs.mistral.ai/admin/monitor-comply/privacy-data-controls
+  - titre: "Mistral Help – Certifications SOC 2 / ISO 27001"
+    url: https://help.mistral.ai/en/articles/323772-do-you-have-soc2-or-iso27001-certification
+  - titre: "Mistral Help – Le Chat is now Vibe"
+    url: https://help.mistral.ai/en/articles/682992-le-chat-is-now-vibe
+  - titre: "ANS – Liste des hébergeurs certifiés HDS"
+    url: https://esante.gouv.fr/offres-services/hds/liste-des-hebergeurs-certifies
+verifie_le: 2026-12-05
+fiabilite: partiel

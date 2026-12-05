@@ -1,0 +1,57 @@
+id: clever-cloud
+nom: Clever Cloud
+categorie: autre   # PaaS (déploiement d'applications, bases managées ; utile pour auto-héberger n8n)
+editeur: "Clever Cloud SAS"
+siege: France
+url: https://www.clever.cloud
+noeuds:
+  n8n: []    # pas de nœud natif identifié
+  make: []   # non vérifié
+  domaines: ["api.clever-cloud.com"]
+offres_examinees: ["PaaS applications", "Add-ons bases de données", "Région « Gouv » (Cloud Temple)"]
+dpa:
+  disponible: true
+  url: https://www.clever.cloud/general-terms-and-conditions-of-use/clever-cloud-data-processing-agreement/
+  modalite: "intégré au contrat formé par l'acceptation des CGU ; prévaut en cas de conflit ; dernière révision V1.6 du 1er septembre 2026"
+hebergement:
+  regions: ["France – région « Paris Clever Cloud » (Green Data, Telehouse, nLighten, Etix Everywhere)", "France – « Paris Scaleway »", "France – « Gouv » (Cloud Temple, qualifié SecNumCloud, sur demande)", "OVHcloud : France (Nord), Pologne, Canada, Singapour, Australie", "Royaume-Uni (Ionos, Londres)", "Émirats arabes unis (Oracle, Dubaï, sur demande)"]
+  residence_ue_possible: true
+  details: "Le client choisit la région de chaque application au déploiement. Les régions Canada, Singapour, Australie, Londres et Dubaï sont hors UE. Sous-traitants hors hébergement : Crisp (France), Twilio (US, support téléphonique), Brevo (France), Stripe (Irlande), Pipedrive (US, CRM), Lemlist (France)."
+transferts:
+  dpf_certifie: false       # sans objet : éditeur français
+  dpf_source: https://www.dataprivacyframework.gov/list
+  clauses_contractuelles_types: true   # le DPA renvoie aux CCT de la Commission (art. 46.2 RGPD) pour les transferts par sous-traitant
+hds:
+  certifie: true
+  details: "« CLEVER CLOUD » : certificat HDS v2.0, activités 1 à 6 (liste ANS consultée le 2026-12-05). Le périmètre exact par datacenter et par service est à vérifier dans les garanties HDS publiées par Clever Cloud (https://www.clever.cloud/fr/hebergement-donnees-de-sante/)."
+entrainement_sur_donnees_client:
+  par_defaut: false
+  details: "Hébergeur PaaS : traitement sur instruction du client selon le DPA (art. 28 RGPD). Aucune réutilisation pour entraînement trouvée."
+certifications: ["ISO/IEC 27001:2022", "HDS v2.0 (activités 1-6)"]   # SecNumCloud : « en cours » selon Clever Cloud ; Clever Cloud ne figure pas au catalogue ANSSI du 03/12/2026
+sous_traitants_url: https://cdn.clever-cloud.com/uploads/2026/09/clever-clouds-sub-processors.pdf
+conservation: "À la fin du contrat, au choix du responsable de traitement : suppression avec certificat, ou restitution puis suppression des copies, sauf obligation légale de conservation."
+points_attention:
+  - "Clever Cloud lui-même n'est PAS qualifié SecNumCloud : sa page sécurité parle d'une qualification « en cours » ; la zone « Gouv » s'appuie sur Cloud Temple, qualifié."
+  - "Plusieurs régions proposées sont hors UE (Londres, Canada, Singapour, Australie, Dubaï) : vérifier la région de chaque application et de chaque add-on."
+  - "Support téléphonique via Twilio (US) et CRM Pipedrive (US) : flux limités aux échanges avec le client, à garder en tête si l'on transmet des données au support."
+  - "HDS couvre l'hébergeur, pas votre application : journaux, sauvegardes et accès restent sous votre responsabilité."
+recommandations:
+  - "Déployer n8n et ses bases (PostgreSQL, Redis) dans la région « Paris Clever Cloud » et figer la région dans la configuration."
+  - "Pour des données de santé, vérifier que les services utilisés figurent dans les garanties HDS de Clever Cloud et contractualiser en conséquence."
+  - "Pour une exigence SecNumCloud, demander explicitement la zone « Gouv » (Cloud Temple) et vérifier la qualification de Cloud Temple dans le catalogue ANSSI."
+  - "Ne jamais transmettre de données de patients au support (Crisp, Twilio)."
+sources:
+  - titre: "Clever Cloud – Data Processing Agreement (V1.6, 1er septembre 2026)"
+    url: https://www.clever.cloud/general-terms-and-conditions-of-use/clever-cloud-data-processing-agreement/
+  - titre: "Clever Cloud – Sous-traitants (PDF, V1.6)"
+    url: https://cdn.clever-cloud.com/uploads/2026/09/clever-clouds-sub-processors.pdf
+  - titre: "Clever Cloud – Sécurité (certifications, datacenters)"
+    url: https://www.clever.cloud/security/
+  - titre: "Clever Cloud – Compliance"
+    url: https://www.clever.cloud/compliance/
+  - titre: "ANS – Liste des hébergeurs certifiés HDS (CLEVER CLOUD)"
+    url: https://esante.gouv.fr/produits-services/cybersecurite/hds/liste-des-hebergeurs-certifies
+  - titre: "ANSSI – Catalogue des produits et services qualifiés (03/12/2026)"
+    url: https://messervices.cyber.gouv.fr/visas/catalogue-produits-services-profils-de-protection-sites-certifies-qualifies-agrees-anssi.pdf
+verifie_le: 2026-12-05
+fiabilite: verifie

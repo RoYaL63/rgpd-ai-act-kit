@@ -1,0 +1,62 @@
+id: microsoft-365
+nom: Microsoft 365
+categorie: bureautique
+editeur: "Microsoft Corporation (Redmond, États-Unis) – entité contractante selon le canal de licence, à vérifier sur le contrat"
+siege: États-Unis
+url: https://www.microsoft.com/microsoft-365
+noeuds:
+  n8n: ["n8n-nodes-base.microsoftOutlook", "n8n-nodes-base.microsoftOutlookHitlTool", "n8n-nodes-base.microsoftExcel", "n8n-nodes-base.microsoftExcelTool", "n8n-nodes-base.microsoftExcelSharePoint", "n8n-nodes-base.microsoftExcelSharePointTool", "n8n-nodes-base.microsoftOneDrive", "n8n-nodes-base.microsoftOneDriveTool", "n8n-nodes-base.microsoftOneDriveTrigger", "n8n-nodes-base.microsoftTeams", "n8n-nodes-base.microsoftTeamsHitlTool", "n8n-nodes-base.microsoftSharePoint", "n8n-nodes-base.microsoftSharePointTool", "n8n-nodes-base.microsoftSharePointTrigger", "n8n-nodes-base.microsoftToDo"]
+  make: ["microsoft-email", "microsoft-excel", "microsoft-sharepoint", "microsoft-teams", "onedrive", "microsoft-to-do"]
+  domaines: ["graph.microsoft.com", "login.microsoftonline.com", "outlook.office.com", "outlook.office365.com"]
+offres_examinees: ["Microsoft 365 (services en ligne commerciaux)", "Microsoft 365 Copilot / Copilot Chat"]
+dpa:
+  disponible: true
+  url: https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA
+  modalite: "Microsoft Products and Services Data Protection Addendum (DPA), addendum des Product Terms, applicable aux abonnements souscrits sous ces conditions (dernière version : novembre 2026) ; CCT UE mises à disposition des clients cloud."
+hebergement:
+  regions: ["UE / AELE (EU Data Boundary)", "Autres géographies Microsoft selon le pays d'inscription du tenant"]
+  residence_ue_possible: true
+  details: "EU Data Boundary : Microsoft s'engage à stocker et traiter dans l'UE/AELE les Customer Data et les données personnelles pseudonymisées des services en ligne (Microsoft 365, Azure, Dynamics 365, Power Platform), sous réserve de transferts limités documentés. Pour Microsoft 365, sont concernés les tenants dont le pays d'inscription est dans l'UE/AELE ; les clients ayant acheté Multi-Geo n'en bénéficient pas. Copilot est un service EU Data Boundary pour les clients UE, mais les modèles Anthropic proposés comme sous-traitant dans Copilot sont actuellement exclus de l'EU Data Boundary."
+transferts:
+  dpf_certifie: true
+  dpf_source: https://www.dataprivacyframework.gov/list
+  clauses_contractuelles_types: true
+hds:
+  certifie: true
+  details: "Microsoft Corporation figure sur la liste ANS (consultée le 2026-12-05) : activités 1, 2, 3, 4 et 6, référentiel V2.0, certificateur Schellman. Selon Microsoft Learn, le certificat (émis en octobre 2025) couvre les « Core Online Services » de Microsoft 365 provisionnés depuis les géographies France et UE, Azure (régions EEE listées), Dynamics 365, Intune et Power BI ; il exclut les services en préversion. Un avenant contractuel HDS spécifique doit être conclu via le contact licences Microsoft avant d'héberger des données de santé. L'inclusion de Copilot dans le périmètre HDS n'a pas été vérifiée."
+entrainement_sur_donnees_client:
+  par_defaut: false
+  details: "Microsoft 365 Copilot : les prompts, réponses et données accédées via Microsoft Graph ne servent pas à entraîner les LLM de fondation. Le feedback optionnel peut servir à améliorer Copilot (pas les modèles de fondation) ; il est pilotable par l'admin. Copilot ne fait pas l'objet de la surveillance des abus avec relecture humaine d'Azure OpenAI."
+certifications: ["ISO/IEC 27001", "ISO/IEC 27018", "ISO/IEC 42001 (Copilot)", "HDS V2.0", "HIPAA (BAA)"]
+sous_traitants_url: https://servicetrust.microsoft.com
+conservation: "Fin d'abonnement payant : données conservées 90 jours dans un compte à fonctionnalités limitées, puis supprimées ; au plus tard 180 jours après l'expiration. Suppression active pendant l'abonnement : contenu client supprimé sous 30 jours maximum. Historique Copilot (prompts/réponses) stocké avec les autres contenus Microsoft 365, gérable via Microsoft Purview (stratégies de rétention)."
+points_attention:
+  - "L'EU Data Boundary ne s'applique qu'aux tenants dont le pays d'inscription est dans l'UE/AELE et sans Multi-Geo ; des transferts limités hors UE subsistent (documentés par Microsoft)."
+  - "Les modèles Anthropic activables dans Copilot sont exclus de l'EU Data Boundary : leur activation par l'admin entraîne un traitement hors frontière UE."
+  - "La recherche web de Copilot envoie des requêtes générées à Bing Search : régime distinct à vérifier."
+  - "Le certificat HDS ne suffit pas : il faut signer les clauses contractuelles HDS spécifiques avec Microsoft, et seuls les services listés sont couverts."
+  - "Les connecteurs n8n/Make passent par Microsoft Graph avec des permissions OAuth souvent larges (Mail.ReadWrite, Files.ReadWrite.All…) : l'outil d'automatisation accède alors aux données du tenant."
+  - "Azure OpenAI / Microsoft Foundry (nœuds ou modules dédiés) relèvent d'Azure et non de Microsoft 365 : à évaluer séparément."
+recommandations:
+  - "Vérifier dans le centre d'administration que le pays du tenant est dans l'UE (périmètre EU Data Boundary) et éviter Multi-Geo si la résidence UE est requise."
+  - "Laisser désactivés les modèles Anthropic dans Copilot si l'EU Data Boundary est une exigence ; encadrer la recherche web Copilot."
+  - "Pour des données de santé, conclure l'avenant HDS avec Microsoft et n'utiliser que les services du périmètre certifié."
+  - "Créer une inscription d'application (Entra ID) dédiée par automatisation, avec les permissions Graph minimales ; préférer les permissions déléguées aux permissions applicatives globales."
+  - "Définir des stratégies de rétention Purview pour les interactions Copilot et les fichiers alimentés par des workflows."
+sources:
+  - titre: "Microsoft Learn – What is the EU Data Boundary?"
+    url: https://learn.microsoft.com/en-us/privacy/eudb/eu-data-boundary-learn
+  - titre: "Microsoft Learn – Data, Privacy, and Security for Microsoft Copilot"
+    url: https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy
+  - titre: "Microsoft Learn – Health Data Hosting (HDS) France"
+    url: https://learn.microsoft.com/en-us/compliance/regulatory/offering-hds-france
+  - titre: "Microsoft – Products and Services Data Protection Addendum (DPA)"
+    url: https://www.microsoft.com/licensing/docs/view/Microsoft-Products-and-Services-Data-Protection-Addendum-DPA
+  - titre: "Microsoft Learn – Data retention, deletion, and destruction in Microsoft 365"
+    url: https://learn.microsoft.com/en-us/compliance/assurance/assurance-data-retention-deletion-and-destruction-overview
+  - titre: "ANS – Liste des hébergeurs certifiés HDS (MICROSOFT CORPORATION, V2.0)"
+    url: https://esante.gouv.fr/offres-services/hds/liste-des-hebergeurs-certifies
+  - titre: "Data Privacy Framework List (Microsoft Corporation : actif)"
+    url: https://www.dataprivacyframework.gov/list
+verifie_le: 2026-12-05
+fiabilite: partiel

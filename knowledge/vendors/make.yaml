@@ -1,0 +1,60 @@
+id: make
+nom: Make
+categorie: automatisation
+editeur: "Celonis, Inc. (Make) – groupe Celonis (société mère Celonis SE, Allemagne)"
+siege: États-Unis
+url: https://www.make.com
+noeuds:
+  n8n: []
+  make: []
+  domaines: ["hook.eu1.make.com", "hook.eu2.make.com", "hook.us1.make.com", "hook.us2.make.com", "eu1.make.com", "eu2.make.com", "us1.make.com", "us2.make.com"]
+offres_examinees: ["Make (cloud) – zones eu1, eu2, us1, us2", "Fonctions IA de Make (Make AI Provider, Maia, AI Agents, AI Content Extractor)"]
+dpa:
+  disponible: true
+  url: https://www.celonis.com/legal/terms-and-conditions/make-services
+  modalite: "Intégré aux conditions Make : l'usage du service est soumis au DPA (rattaché au DPA de Celonis Inc.), avec liste des sous-traitants, mesures techniques et organisationnelles et clauses contractuelles types publiées."
+hebergement:
+  regions: ["UE (AWS Irlande – Dublin ; Allemagne – Francfort pour les clients Enterprise)", "US (AWS)"]
+  residence_ue_possible: true
+  details: "La zone (eu1, eu2, us1, us2) est fixée au niveau de l'organisation et visible dans l'URL (ex. eu1.make.com). La liste des sous-traitants (effective au 12/12/2025) indique un hébergement AWS au choix du client : États-Unis, ou Allemagne (Enterprise) / Irlande (autres offres) ; MongoDB et Supabase suivent la même logique UE/US. La correspondance exacte zone ↔ région AWS (eu1 vs eu2) n'est pas documentée sur les pages consultées. Attention : choisir eu1/eu2 ne garantit pas que les fonctions IA restent dans l'UE (Maia, recherche web et modèles OpenAI du Make AI Provider sont traités aux États-Unis même en zone UE)."
+transferts:
+  dpf_certifie: true
+  dpf_source: https://www.dataprivacyframework.gov/list
+  clauses_contractuelles_types: true
+hds:
+  certifie: false
+  details: "Ni Make ni Celonis n'apparaissent dans la liste des hébergeurs certifiés HDS de l'ANS (consultée le 2026-12-05)."
+entrainement_sur_donnees_client:
+  par_defaut: inconnu
+  details: "Les pages consultées (aide 'AI providers and data zones', sécurité, confidentialité) ne précisent pas si les données des scénarios servent à entraîner des modèles."
+certifications: ["SOC 2 Type II", "SOC 3", "ISO/IEC 27001 (programme de sécurité, selon la page sécurité Make)"]
+sous_traitants_url: https://www.celonis.com/legal/terms-and-conditions/make-services
+conservation: "Journaux d'exécution conservés 30 jours par défaut (durée étendue possible en offre Enterprise). Suppression des données personnelles possible sur demande, y compris après résiliation."
+points_attention:
+  - "Celonis Inc. (New York) est certifiée DPF (EU-U.S., Swiss-U.S., UK Extension, statut actif au 2026-12-05) ; les transferts vers des sous-traitants hors pays adéquats reposent sur des CCT."
+  - "Même en zone UE, de nombreux sous-traitants sont hébergés aux États-Unis (outils d'engagement client Chameleon, Peaberry, Candu, Rudderstack ; OpenAI, Anthropic, Google, Groq pour l'IA ; E2B pour l'exécution de code) et le support est assuré par des affiliés Celonis dans le monde entier (dont Inde, Japon, Kosovo, Canada)."
+  - "Fonctions IA : en zone UE, Maia, Make AI Web Search et tous les modèles OpenAI du Make AI Provider sont traités aux États-Unis ; certains modèles Claude sont servis depuis le Royaume-Uni ou les États-Unis. Avec votre propre connexion (BYOK) OpenAI/Anthropic/Gemini/Mistral, Make ne garantit plus le traitement UE."
+  - "Les journaux d'exécution (bundles d'entrée/sortie de chaque module) contiennent les données personnelles traitées et sont conservés 30 jours par défaut."
+  - "Make n'est pas certifié HDS : pas de données de santé."
+  - "Les identifiants de modules Make dans les exports sont de la forme 'app:module' (ex. 'google-sheets:addRow') ; chaque app tierce utilisée est un sous-traitant distinct à évaluer."
+recommandations:
+  - "Créer l'organisation dans une zone UE (eu1 ou eu2) dès le départ : vérifier la zone dans l'URL du compte."
+  - "Pour l'IA en zone UE, éviter Maia, la recherche web et les modèles OpenAI du Make AI Provider ; préférer les modèles listés par Make comme traités dans l'UE, ou une connexion Microsoft Foundry configurée en région UE."
+  - "Désactiver ou limiter le stockage des données d'exécution sur les scénarios traitant des données sensibles, et ne pas conserver de données incomplètes inutiles."
+  - "Archiver le DPA, la liste des sous-traitants en vigueur et les TOM dans la documentation de conformité ; surveiller les mises à jour de la liste."
+  - "Ne pas faire transiter de données de santé ou de catégories particulières (art. 9 RGPD) par Make."
+sources:
+  - titre: "Make Help – AI providers and data zones in Make"
+    url: https://help.make.com/ai-providers-and-data-zones-in-make
+  - titre: "Make – Information Security (AWS, SOC 2, ISO 27001, rétention des logs)"
+    url: https://www.make.com/en/security
+  - titre: "Make – Privacy and GDPR (DPF Celonis Inc., CCT)"
+    url: https://www.make.com/en/privacy-and-gdpr
+  - titre: "Celonis – Make Services (DPA, liste des sous-traitants novembre 2025, TOM)"
+    url: https://www.celonis.com/legal/terms-and-conditions/make-services
+  - titre: "Data Privacy Framework List (Celonis Inc : actif)"
+    url: https://www.dataprivacyframework.gov/list
+  - titre: "ANS – Liste des hébergeurs certifiés HDS"
+    url: https://esante.gouv.fr/offres-services/hds/liste-des-hebergeurs-certifies
+verifie_le: 2026-12-05
+fiabilite: partiel

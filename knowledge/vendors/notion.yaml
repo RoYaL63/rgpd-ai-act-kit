@@ -1,0 +1,59 @@
+id: notion
+nom: Notion
+categorie: bureautique
+editeur: "Notion Labs, Inc."
+siege: États-Unis
+url: https://www.notion.com
+noeuds:
+  n8n: ["n8n-nodes-base.notion", "n8n-nodes-base.notionTool", "n8n-nodes-base.notionTrigger", "@n8n/mcp-registry.notion"]
+  make: ["notion"]
+  domaines: ["api.notion.com"]
+offres_examinees: ["Free / Plus / Business", "Enterprise", "Notion AI"]
+dpa:
+  disponible: true
+  url: https://www.notion.so/Data-Processing-Addendum-361b540101274b1fa7e16b90402b0d99
+  modalite: "intégré par référence aux conditions (MSA) ; s'applique dès que Notion traite des données soumises au RGPD pour le client"
+hebergement:
+  regions: ["US (par défaut)", "UE – Francfort (eu-central-1), secours Irlande (eu-west-1)", "Corée", "Japon"]
+  residence_ue_possible: true
+  details: "Résidence des données réservée au plan Enterprise (sans surcoût). Couvre au repos : contenu des pages, fichiers, index de recherche, messages/fichiers générés par bots. Exclus : informations de compte et données d'usage, données traitées par les sous-traitants (dont LLM), Notion Calendar, Notion Mail, fonctions bêta, intégrations. Nouveaux workspaces : région par défaut réglable dans Paramètres d'organisation > Data & Compliance > Data Residency ; workspaces existants : migration via l'équipe compte, copies US supprimées 30 jours après."
+transferts:
+  dpf_certifie: true        # Notion Labs, Inc. : statut « Active – Re-certification under Review » (EU-US, Swiss-US, UK) au 2026-12-05
+  dpf_source: https://www.dataprivacyframework.gov/list
+  clauses_contractuelles_types: true   # le DPA incorpore les CCT UE et UK (page « GDPR at Notion »)
+hds:
+  certifie: false
+  details: "Absent de la liste HDS de l'ANS (consultée le 2026-12-05). Notion propose un BAA HIPAA en Enterprise, ce qui n'équivaut pas à HDS."
+entrainement_sur_donnees_client:
+  par_defaut: false
+  details: "Notion indique ne pas entraîner de modèles sur les données clients et interdire contractuellement l'entraînement à ses fournisseurs IA. Rétention chez les fournisseurs LLM : 30 jours maximum en Free/Plus/Business ; rétention zéro pour la plupart des modèles en Enterprise (les modèles sans rétention zéro sont désactivés par défaut et doivent être activés par l'admin)."
+certifications: ["SOC 2", "ISO/IEC 27001", "ISO/IEC 27701", "ISO/IEC 27018", "BSI C5", "ISMAP"]
+sous_traitants_url: https://notion.notion.site/Notion-s-List-of-Subprocessors-268fa5bcfa0f46b6bc29436b21676734
+conservation: "Workspace supprimé : contenu inaccessible immédiatement puis supprimé des serveurs après 30 jours (page GDPR at Notion)."
+points_attention:
+  - "Notion AI s'appuie sur de nombreux sous-traitants LLM dont la localisation est « Global » ou « USA » : Anthropic, OpenAI, Google, Baseten, Modal (Global) ; Cerebras, X.AI, Parallel (USA/UK). La résidence UE ne couvre pas ces traitements."
+  - "Hors Enterprise, les prompts/réponses peuvent être conservés jusqu'à 30 jours chez le fournisseur LLM."
+  - "Statut DPF « re-certification under review » : surveiller qu'il reste actif."
+  - "Sans plan Enterprise, tout est hébergé aux US."
+  - "Les agents IA de Notion peuvent naviguer sur le web (Browserbase, Exa) et exécuter du code (Vercel) : flux supplémentaires hors UE."
+recommandations:
+  - "Pour des données personnelles clients, viser Enterprise + résidence UE, ou désactiver Notion AI sur le workspace."
+  - "Ne pas utiliser Notion comme base de données de contacts / CRM à partir d'automatisations sans l'inscrire au registre (finalité, durée)."
+  - "S'inscrire aux notifications de sous-traitants (email à team@makenotion.com, objet « Subscribe to New Subprocessors ») : délai d'objection de 10 jours."
+  - "Dans n8n/Make, utiliser un token d'intégration limité aux seules pages nécessaires."
+  - "Ne pas stocker de données de santé (pas HDS)."
+sources:
+  - titre: "Notion – Data residency"
+    url: https://www.notion.com/help/data-residency
+  - titre: "Notion – Notion AI security & privacy practices"
+    url: https://www.notion.com/help/notion-ai-security-practices
+  - titre: "Notion – GDPR at Notion"
+    url: https://notion.com/help/gdpr-at-notion
+  - titre: "Notion – List of Subprocessors"
+    url: https://notion.notion.site/Notion-s-List-of-Subprocessors-268fa5bcfa0f46b6bc29436b21676734
+  - titre: "Notion – Security"
+    url: https://www.notion.com/security
+  - titre: "Data Privacy Framework List (recherche « Notion Labs »)"
+    url: https://www.dataprivacyframework.gov/list
+verifie_le: 2026-12-05
+fiabilite: verifie

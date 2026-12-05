@@ -1,0 +1,58 @@
+id: scaleway
+nom: Scaleway
+categorie: autre   # hébergeur IaaS / PaaS, API d'IA générative
+editeur: "Scaleway SAS (8 rue de la Ville-l'Évêque, 75008 Paris)"
+siege: France
+url: https://www.scaleway.com
+noeuds:
+  n8n: []    # pas de nœud natif identifié
+  make: []   # non vérifié
+  domaines: ["api.scaleway.com", "api.scaleway.ai"]   # api.scaleway.ai = Generative APIs (compatibles OpenAI)
+offres_examinees: ["Instances / Elastic Metal / Dedibox", "Object & Block Storage", "Kapsule (Kubernetes)", "Generative APIs"]
+dpa:
+  disponible: true
+  url: https://www.scaleway.com/en/contracts/
+  modalite: "DPA publié sur la page Contrats et intégré aux conditions contractuelles : il s'applique à tous les clients sans négociation"
+hebergement:
+  regions: ["Paris (fr-par)", "Amsterdam (nl-ams)", "Varsovie (pl-waw)", "Milan"]
+  residence_ue_possible: true
+  details: "Toutes les régions sont dans l'UE. Datacenters en colocation (liste revue en juillet 2025) : Opcore (France), Digital Realty et Iron Mountain (Pays-Bas), Equinix (Italie, Pays-Bas, Pologne), 3S et Atman (Pologne), atNorth (Suède). Plusieurs colocataires ont un siège US. Localisation précise des modèles Generative APIs : non vérifiée."
+transferts:
+  dpf_certifie: false       # sans objet : éditeur français
+  dpf_source: https://www.dataprivacyframework.gov/list
+  clauses_contractuelles_types: inconnu   # le DPA n'a pas été lu en détail
+hds:
+  certifie: true
+  details: "« SCALEWAY » : certificat HDS v2.0, activités 1 à 5 (liste ANS consultée le 2026-12-05). Produits HDS : Instances CPU/GPU, Block et Object Storage, Dedibox, Elastic Metal, VPC, Kapsule, Load Balancer, uniquement dans les datacenters en France. Il faut souscrire un support Business ou Enterprise et signer un contrat HDS spécifique : héberger des données de santé hors de ce processus est interdit."
+entrainement_sur_donnees_client:
+  par_defaut: false
+  details: "Hébergement : traitement sur instruction du client. Generative APIs : selon la documentation, les données ne servent ni à entraîner ni à améliorer les modèles et restent inaccessibles aux créateurs des modèles. Politique « Zero Data Retention » par défaut ; en Serverless, en cas d'erreur ou d'usage abusif, le contenu des requêtes peut être conservé jusqu'à deux semaines pour diagnostic."
+certifications: ["HDS v2.0 (activités 1-5)", "SecNumCloud : en cours de qualification (« Scaleway SecNumCloud » IaaS/PaaS, non qualifié au catalogue ANSSI du 03/12/2026)"]
+sous_traitants_url: https://www.scaleway.com/en/subprocessorlist/
+conservation: "inconnu (le DPA n'a pas été lu en détail)"
+points_attention:
+  - "Scaleway n'est PAS qualifié SecNumCloud à ce jour : il figure seulement parmi les prestataires « en cours de qualification » sur cyber.gouv.fr."
+  - "HDS limité à certains produits, en France, avec contrat HDS et support payant obligatoires."
+  - "Par l'autorisation générale du DPA, Scaleway peut ajouter des sous-traitants : surveiller l'historique des changements."
+  - "Generative APIs est une alternative UE aux API LLM US, mais ce n'est pas un hébergement HDS (non listé dans les produits HDS)."
+recommandations:
+  - "Pour un n8n ou une base auto-hébergés, choisir fr-par (ou une autre région UE) et l'indiquer au registre."
+  - "Pour des données de santé, signer le contrat HDS et n'utiliser que les produits listés sur la page HDS."
+  - "Pour des appels LLM depuis n8n (nœud OpenAI avec base URL personnalisée vers api.scaleway.ai), documenter le choix comme sous-traitant UE et vérifier les conditions particulières IA."
+sources:
+  - titre: "Scaleway – HDS"
+    url: https://www.scaleway.com/en/security-and-compliance/hds/
+  - titre: "Scaleway – List of sub-processors"
+    url: https://www.scaleway.com/en/subprocessorlist/
+  - titre: "Scaleway – Contracts (CGS, DPA, conditions particulières)"
+    url: https://www.scaleway.com/en/contracts/
+  - titre: "Scaleway – Product availability by region"
+    url: https://www.scaleway.com/en/product-availability-by-region/
+  - titre: "Scaleway – Generative APIs data privacy"
+    url: https://www.scaleway.com/en/docs/generative-apis/security/data-privacy/
+  - titre: "ANSSI – Prestataires SecNumCloud (en cours de qualification)"
+    url: https://cyber.gouv.fr/offre-de-service/solutions-certifiees-et-qualifiees/services-de-securite-evalue/solutions-en-cours-de-qualification/prestataires-secnumcloud/
+  - titre: "ANS – Liste des hébergeurs certifiés HDS (SCALEWAY)"
+    url: https://esante.gouv.fr/produits-services/cybersecurite/hds/liste-des-hebergeurs-certifies
+verifie_le: 2026-12-05
+fiabilite: partiel

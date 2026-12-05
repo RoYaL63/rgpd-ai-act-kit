@@ -1,0 +1,59 @@
+id: airtable
+nom: Airtable
+categorie: base-de-donnees
+editeur: "Airtable (siège San Francisco, adresse de l'importateur dans le DPA)"
+siege: États-Unis
+url: https://www.airtable.com
+noeuds:
+  n8n: ["n8n-nodes-base.airtable", "n8n-nodes-base.airtableTool", "n8n-nodes-base.airtableTrigger", "@n8n/mcp-registry.airtable"]
+  make: ["airtable"]
+  domaines: ["api.airtable.com"]
+offres_examinees: ["Free / Team / Business", "Enterprise Scale", "Airtable AI"]
+dpa:
+  disponible: true
+  url: https://www.airtable.com/company/dpa
+  modalite: "incorporé par référence mais non contraignant tant qu'il n'est pas signé : à exécuter via le formulaire https://airtable.com/dpaform (version du 8 septembre 2026)"
+hebergement:
+  regions: ["US (par défaut)", "UE – Francfort (sauvegardes Francfort + Irlande)", "Australie"]
+  residence_ue_possible: true
+  details: "Résidence des données uniquement en Enterprise Scale, réglée par organisation. En région : contenu des bases, pièces jointes, historique, journaux d'audit Enterprise. Restent toujours aux US : métadonnées des bases (noms, descriptions, scripts), noms de workspaces, comptes et authentification (emails, hash, tokens OAuth), métadonnées Enterprise, logs d'analytics/support assainis. Les bases existantes doivent être migrées (avec interruption). Certaines extensions et intégrations tierces ne respectent pas la région."
+transferts:
+  dpf_certifie: false       # aucune entrée « Airtable » ni « Formagrid » trouvée dans la liste DPF le 2026-12-05
+  dpf_source: https://www.dataprivacyframework.gov/list
+  clauses_contractuelles_types: true   # DPA : CCT UE 2021/914 modules 2 et 3, addendum UK, adaptations suisses
+hds:
+  certifie: false
+  details: "Absent de la liste HDS de l'ANS (consultée le 2026-12-05)."
+entrainement_sur_donnees_client:
+  par_defaut: false
+  details: "Conditions IA : ni Airtable ni ses fournisseurs IA n'utilisent les entrées, sorties ou données client pour entraîner des modèles génératifs. En Business et Enterprise Scale, les fournisseurs ne journalisent ni ne conservent entrées/sorties (métadonnées conservées pour facturation, sécurité, conformité). Choix des fournisseurs IA possible dans l'admin pour ces plans."
+certifications: ["SOC 2 Type II", "ISO/IEC 27001:2022", "ISO/IEC 27701:2019", "TX-RAMP Level 2"]
+sous_traitants_url: https://www.airtable.com/company/subprocessors
+conservation: "Sur résiliation et demande écrite : suppression ou anonymisation des données personnelles, sauf obligation légale ; les sauvegardes suivent le cycle de rétention d'Airtable. Journaux d'audit antérieurs à l'activation de la résidence UE : restent aux US puis purgés après 180 jours."
+points_attention:
+  - "Pas de DPF : les transferts vers les US reposent sur les CCT seules, ce qui impose une analyse d'impact des transferts (AIT/TIA) de votre côté."
+  - "Le DPA n'est pas actif tant que vous ne l'avez pas signé via le formulaire."
+  - "Airtable AI : prompts et sorties traités par AWS, Anthropic, Google, OpenAI (Global) et IBM (USA), même avec la résidence UE."
+  - "Hors Enterprise Scale, toutes les données sont aux US."
+  - "Les noms de bases, descriptions et scripts restent aux US : ne pas y mettre de données personnelles."
+recommandations:
+  - "Signer le DPA (airtable.com/dpaform) avant tout traitement de données personnelles et conserver la copie."
+  - "Réaliser et documenter une AIT pour le transfert US (CCT sans DPF)."
+  - "Désactiver Airtable AI sur les bases contenant des données personnelles, ou restreindre les fournisseurs IA dans l'admin."
+  - "Dans n8n/Make, utiliser un Personal Access Token limité aux bases et scopes nécessaires (pas de token global)."
+  - "Mettre en place une purge (automation ou script) des enregistrements arrivés au terme de leur durée de conservation."
+sources:
+  - titre: "Airtable – Data Processing Addendum"
+    url: https://www.airtable.com/company/dpa
+  - titre: "Airtable – Data residency at Airtable"
+    url: https://support.airtable.com/docs/data-residency-at-airtable
+  - titre: "Airtable – Subprocessors (mis à jour le 1er décembre 2026)"
+    url: https://www.airtable.com/company/subprocessors
+  - titre: "Airtable – Trust and security"
+    url: https://www.airtable.com/company/trust-and-security
+  - titre: "Airtable – AI Terms"
+    url: https://www.airtable.com/ai-terms
+  - titre: "Data Privacy Framework List"
+    url: https://www.dataprivacyframework.gov/list
+verifie_le: 2026-12-05
+fiabilite: verifie

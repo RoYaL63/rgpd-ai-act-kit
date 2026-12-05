@@ -1,0 +1,59 @@
+---
+const base = import.meta.env.BASE_URL;
+const cnil = [
+  'Traitements de données de santé mis en œuvre par les établissements de santé ou médico-sociaux pour la prise en charge des personnes',
+  'Traitements portant sur des données génétiques de personnes dites « vulnérables » (patients, employés, enfants…)',
+  'Traitements établissant des profils de personnes physiques à des fins de gestion des ressources humaines',
+  "Traitements ayant pour finalité de surveiller de manière constante l'activité des employés",
+  'Traitements ayant pour finalité la gestion des alertes et des signalements en matière sociale et sanitaire',
+  'Traitements ayant pour finalité la gestion des alertes et des signalements en matière professionnelle',
+  "Traitements des données de santé nécessaires à la constitution d'un entrepôt de données ou d'un registre",
+  "Traitements impliquant le profilage des personnes pouvant aboutir à leur exclusion du bénéfice d'un contrat ou à la suspension, voire à la rupture de celui-ci",
+  "Traitements mutualisés de manquements contractuels constatés, susceptibles d'aboutir à une décision d'exclusion ou de suspension du bénéfice d'un contrat",
+  'Traitements de profilage faisant appel à des données provenant de sources externes',
+  'Traitements de données biométriques aux fins de reconnaissance des personnes parmi lesquelles figurent des personnes dites « vulnérables »',
+  'Instruction des demandes et gestion des logements sociaux',
+  "Traitements ayant pour finalité l'accompagnement social ou médico-social des personnes",
+  'Traitements de données de localisation à large échelle',
+];
+const criteres = [
+  ['Évaluation ou notation (scoring), y compris profilage et prédiction', 'ex. scoring de leads, évaluation de candidats ou d’élèves'],
+  ['Décision automatisée avec effet juridique ou effet similaire significatif', 'art. 22'],
+  ['Surveillance systématique', 'ex. suivi de l’activité, géolocalisation, vidéosurveillance'],
+  ['Données sensibles ou données à caractère hautement personnel', 'art. 9 et 10, santé, données financières, communications privées, localisation'],
+  ['Traitement à grande échelle', 'nombre de personnes, volume, durée, étendue géographique'],
+  ['Croisement ou combinaison de jeux de données', 'enrichissement, fusion de sources aux finalités différentes'],
+  ['Personnes vulnérables', 'enfants, salariés, patients, élèves, personnes âgées, demandeurs d’asile…'],
+  ['Usage innovant ou nouvelle technologie', 'ex. IA générative, biométrie, objets connectés'],
+  "Traitement qui empêche d'exercer un droit ou de bénéficier d'un service ou d'un contrat",
+].map((c) => (Array.isArray(c) ? c : [c, '']));
+---
+<form class="kit-quiz" id="aipd" onsubmit="return false">
+  <fieldset>
+    <legend>1. Le traitement figure-t-il dans la liste de la CNIL des traitements soumis à AIPD ?</legend>
+    {cnil.map((c, i) => <label><input type="checkbox" name="cnil" value={i} /> {c}</label>)}
+    <p class="muted">Liste adoptée par la CNIL (délibération n° 2018-327). <a href="https://www.cnil.fr/fr/liste-des-traitements-pour-lesquels-une-aipd-est-requise">Vérifier la version en vigueur</a>.</p>
+  </fieldset>
+  <fieldset>
+    <legend>2. Critères des lignes directrices européennes (WP248 rév. 01, reprises par l'EDPB)</legend>
+    {criteres.map(([c, d], i) => <label><input type="checkbox" name="crit" value={i} /> <span>{c}{d && <span class="muted"> — {d}</span>}</span></label>)}
+  </fieldset>
+  <button type="button" data-run>Évaluer</button>
+</form>
+<div id="aipd-result" class="kit-result" hidden></div>
+<script define:vars={{ base }}>
+  const f = document.getElementById('aipd');
+  const out = document.getElementById('aipd-result');
+  f.querySelector('[data-run]').addEventListener('click', () => {
+    const c = f.querySelectorAll('input[name=cnil]:checked').length;
+    const n = f.querySelectorAll('input[name=crit]:checked').length;
+    let h;
+    if (c) h = `<h3>🔴 AIPD obligatoire</h3><p>Le traitement relève de la liste de la CNIL (art. 35.4 RGPD). Niveau : TEXTE / DOCTRINE.</p>`;
+    else if (n >= 2) h = `<h3>🔴 AIPD requise en principe</h3><p>${n} critères réunis : selon les lignes directrices européennes, un traitement qui en remplit au moins deux doit, dans la plupart des cas, faire l'objet d'une AIPD (art. 35.1). Si vous concluez autrement, documentez pourquoi. Niveau : DOCTRINE.</p>`;
+    else if (n === 1) h = `<h3>🟠 AIPD probablement non obligatoire</h3><p>Un seul critère : l'AIPD n'est en principe pas exigée, mais elle peut l'être selon le contexte. Documentez votre analyse et réévaluez si le traitement évolue. Niveau : INTERPRÉTATION.</p>`;
+    else h = `<h3>🟢 Pas d'AIPD a priori</h3><p>Aucun critère coché. Restez attentif aux évolutions du traitement et tenez le registre (art. 30).</p>`;
+    h += `<p>Outils : <a href="https://www.cnil.fr/fr/outil-pia-telechargez-et-installez-le-logiciel-de-la-cnil">logiciel PIA de la CNIL</a> · fiche <a href="${base}themes/aipd/">AIPD</a>. Un système d'IA à haut risque (AI Act) déclenche en pratique une AIPD, et parfois une analyse d'impact sur les droits fondamentaux (art. 27 AI Act).</p><p class="muted">Résultat indicatif, ne constitue pas un avis juridique.</p>`;
+    out.innerHTML = h;
+    out.hidden = false;
+  });
+</script>

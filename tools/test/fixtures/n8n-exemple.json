@@ -1,0 +1,41 @@
+{
+  "name": "Formulaire de contact → CRM + résumé IA",
+  "nodes": [
+    {
+      "parameters": { "httpMethod": "POST", "path": "a1b2c3d4-contact-form", "options": {} },
+      "id": "1", "name": "Webhook", "type": "n8n-nodes-base.webhook", "typeVersion": 2,
+      "position": [0, 0], "webhookId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.example-enrich.com/v1/person?api_key=FAKEKEY123456789",
+        "sendHeaders": true,
+        "headerParameters": { "parameters": [ { "name": "Authorization", "value": "Bearer FAKEtokenFAKEtokenFAKEtoken12" }, { "name": "Accept", "value": "application/json" } ] },
+        "jsonBody": "={\"email\": \"{{ $json.body.email }}\", \"debug_contact\": \"jeanne.martin@example.fr\"}"
+      },
+      "id": "2", "name": "Enrichissement", "type": "n8n-nodes-base.httpRequest", "typeVersion": 4.2, "position": [200, 0]
+    },
+    {
+      "parameters": { "modelId": "gpt-4o", "messages": { "values": [ { "content": "=Résume la demande de {{ $json.body.nom }} : {{ $json.body.message }}" } ] } },
+      "id": "3", "name": "OpenAI", "type": "@n8n/n8n-nodes-langchain.openAi", "typeVersion": 1.8, "position": [400, 0],
+      "credentials": { "openAiApi": { "id": "XyZ123abc", "name": "OpenAI compte perso" } }
+    },
+    {
+      "parameters": { "operation": "append", "documentId": { "__rl": true, "value": "1AbCdEfGhIjKlMnOpQrStUvWxYz0123456789", "mode": "list", "cachedResultName": "Leads 2026" }, "sheetName": "Feuille1" },
+      "id": "4", "name": "Google Sheets", "type": "n8n-nodes-base.googleSheets", "typeVersion": 4.5, "position": [600, 0],
+      "credentials": { "googleSheetsOAuth2Api": { "id": "AbC987", "name": "jeanne@agence.fr" } }
+    },
+    {
+      "parameters": { "text": "Nouveau lead ! Appeler Mme Durand au 06 12 34 56 78", "otherOptions": {} },
+      "id": "5", "name": "Slack", "type": "n8n-nodes-base.slack", "typeVersion": 2.2, "position": [800, 0],
+      "credentials": { "slackApi": { "id": "SlK1", "name": "Slack bot" } }
+    }
+  ],
+  "connections": { "Webhook": { "main": [[ { "node": "Enrichissement", "type": "main", "index": 0 } ]] } },
+  "pinData": { "Webhook": [ { "json": { "body": { "nom": "Jeanne Martin", "email": "jeanne.martin@example.fr", "message": "Je souhaite un RDV, je suis enceinte de 3 mois", "nir": "1 85 05 78 006 084 91" } } } ] },
+  "settings": { "executionOrder": "v1" },
+  "staticData": { "lastId": 42 },
+  "meta": { "instanceId": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef" },
+  "shared": [ { "role": "workflow:owner", "projectId": "pj1" } ]
+}

@@ -1,0 +1,59 @@
+id: stripe
+nom: Stripe
+categorie: paiement
+editeur: "Stripe, LLC (US) ; en Europe : Stripe Technology Company Ltd (établissement principal RGPD), Stripe Payment Europe, Limited (contractant), Stripe Technology Europe Ltd (services de paiement régulés) – Irlande"
+siege: États-Unis
+url: https://stripe.com
+noeuds:
+  n8n: ["n8n-nodes-base.stripe", "n8n-nodes-base.stripeTool", "n8n-nodes-base.stripeTrigger", "@n8n/mcp-registry.stripe"]
+  make: ["stripe"]
+  domaines: ["api.stripe.com"]
+offres_examinees: ["Payments / Checkout / Billing (compte Stripe standard)"]
+dpa:
+  disponible: true
+  url: https://stripe.com/legal/dpa
+  modalite: "intégré par référence au Stripe Services Agreement, pas de signature séparée (version du 28 septembre 2026) ; transferts régis par le Data Transfer Addendum (https://stripe.com/legal/dta)"
+hebergement:
+  regions: ["US (AWS, Microsoft Azure, Snowflake)", "Inde (localisation imposée par la réglementation indienne)"]
+  residence_ue_possible: false
+  details: "La liste des prestataires (27 septembre 2026) indique AWS, Azure et Snowflake aux États-Unis pour les données des clients professionnels et des clients finaux. Aucune option de résidence UE n'a été trouvée dans les documents consultés. Le centre de confidentialité précise que les données d'authentification sont stockées globalement."
+transferts:
+  dpf_certifie: true        # Stripe, LLC : EU-US, Swiss-US, UK Extension « Active » le 2026-12-05 ; le DTA donne priorité au DPF sur les CCT
+  dpf_source: https://www.dataprivacyframework.gov/list
+  clauses_contractuelles_types: true   # CCT EEE modules 1, 2 et 3 + addendum UK (DPA / DTA)
+hds:
+  certifie: false
+  details: "Absent de la liste HDS de l'ANS (consultée le 2026-12-05). Sans objet pour un PSP, mais ne pas faire transiter de données de santé dans les metadata ou descriptions de paiement."
+entrainement_sur_donnees_client:
+  par_defaut: true
+  details: "En tant que responsable de traitement, Stripe entraîne des modèles sur les données de paiement : Radar (fraude), Issuing, modèles de risque, Smart Retries, Adaptive Acceptance, prédiction SEPA, Stripe Identity (avec consentement), et utilise ces données pour identifier des utilisateurs éligibles à d'autres services (ex. Capital), « lorsque la loi le permet »."
+certifications: ["PCI DSS Service Provider Level 1", "SOC 1", "SOC 2 Type II", "SOC 3", "APEC CBPR", "APEC PRP"]
+sous_traitants_url: https://stripe.com/legal/service-providers
+conservation: "Données des utilisateurs professionnels conservées en général 5 ans ou plus après la fin de la relation ou la dernière transaction (obligations LCB-FT/KYC) ; enregistrements d'appels support : 5 ans ; données biométriques : 1 an maximum ou jusqu'au retrait du consentement."
+points_attention:
+  - "Double casquette : Stripe est sous-traitant pour traiter vos paiements, mais responsable de traitement (parfois conjoint entre entités Stripe) pour la fraude, le KYC/LCB-FT, la conformité, la facturation et l'amélioration de ses produits."
+  - "Vous ne pouvez pas obtenir la suppression immédiate des données de transaction : les obligations légales de Stripe priment."
+  - "Les metadata, descriptions et champs libres envoyés depuis n8n/Make sont stockés par Stripe aux US : n'y mettez pas de données inutiles ou sensibles."
+  - "Le Trigger n8n/Make reçoit des webhooks contenant email, adresse et parfois des éléments de carte (4 derniers chiffres) : les journaux d'exécution deviennent une copie de ces données."
+  - "Le statut DPF de Stripe, LLC conditionne le schéma de transfert : en cas de chute du DPF, les CCT prennent le relais (le DTA le prévoit)."
+recommandations:
+  - "Dans la politique de confidentialité, présenter Stripe à la fois comme prestataire de paiement et comme responsable de traitement indépendant pour la fraude et la conformité, avec un lien vers https://stripe.com/privacy."
+  - "Ne jamais faire transiter de numéro de carte complet par n8n/Make : utiliser Checkout, Elements ou Payment Links."
+  - "Limiter les metadata Stripe à des identifiants techniques (ex. ID client interne) plutôt qu'à des données nominatives."
+  - "Vérifier la signature des webhooks (Stripe-Signature) dans le workflow et purger l'historique d'exécution."
+  - "Utiliser des clés API restreintes (restricted keys) dans les credentials n8n/Make."
+sources:
+  - titre: "Stripe – Data Processing Agreement"
+    url: https://stripe.com/legal/dpa
+  - titre: "Stripe – Privacy Center"
+    url: https://stripe.com/legal/privacy-center
+  - titre: "Stripe – Service providers, sub-processors and affiliates"
+    url: https://stripe.com/legal/service-providers
+  - titre: "Stripe – Data Transfer Addendum"
+    url: https://stripe.com/legal/dta
+  - titre: "Stripe – Sécurité chez Stripe (certifications)"
+    url: https://docs.stripe.com/security
+  - titre: "Data Privacy Framework List (recherche « Stripe »)"
+    url: https://www.dataprivacyframework.gov/list
+verifie_le: 2026-12-05
+fiabilite: verifie

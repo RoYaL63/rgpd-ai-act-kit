@@ -1,0 +1,73 @@
+name: Veille hebdomadaire (RGPD, AI Act, CNIL, EDPB)
+
+on:
+  schedule:
+    - cron: '0 6 * * 1' # chaque lundi à 6 h UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  veille:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Textes officiels (Cellar / EUR-Lex)
+        id: textes
+        run: |
+          set +e
+          python3 scripts/legal_texts.py check > textes.txt
+          code=$?
+          cat textes.txt
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+
+      - name: Actualités CNIL et EDPB
+        id: news
+        run: python3 scripts/news.py > news.md; cat news.md
+
+      - name: Régénérer si un texte a changé
+        if: steps.textes.outputs.code == '10'
+        run: |
+          python3 scripts/legal_texts.py update
+          node scripts/build.mjs
+
+      - name: Mettre à jour veille.json
+        run: |
+          node scripts/veille_json.mjs textes.txt news.md
+          node scripts/build.mjs
+
+      - name: Pull request si les textes ont changé
+        if: steps.textes.outputs.code == '10'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: veille/textes
+          title: 'Veille : nouvelle version des textes officiels'
+          body-path: textes.txt
+          commit-message: 'veille: mise à jour des textes officiels'
+          labels: veille
+
+      - name: Commit de la date de vérification
+        if: steps.textes.outputs.code != '10'
+        run: |
+          git config user.name "veille-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/public/veille.json knowledge/news-state.json
+          git diff --cached --quiet || (git commit -m "veille: vérification du $(date -u +%F)" && git push)
+
+      - name: Issue récapitulative si nouvelles publications
+        if: hashFiles('news.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if grep -q '^- ' news.md; then
+            gh issue create --title "Veille du $(date -u +%F) : nouvelles publications à examiner" --body-file news.md --label veille || true
+          fi

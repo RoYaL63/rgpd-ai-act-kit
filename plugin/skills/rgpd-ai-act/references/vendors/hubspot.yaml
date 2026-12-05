@@ -1,0 +1,63 @@
+id: hubspot
+nom: HubSpot
+categorie: crm
+editeur: "HubSpot, Inc."
+siege: États-Unis
+url: https://www.hubspot.com
+noeuds:
+  n8n: ["n8n-nodes-base.hubspot", "n8n-nodes-base.hubspotTool", "n8n-nodes-base.hubspotTrigger"]
+  make: ["hubspotcrm"]
+  domaines: ["api.hubapi.com"]
+offres_examinees: ["Plateforme CRM (Starter / Professional / Enterprise)", "HubSpot AI (Breeze)"]
+dpa:
+  disponible: true
+  url: https://legal.hubspot.com/dpa
+  modalite: "intégré aux Customer Terms of Service (pas de signature séparée) ; version du 16 septembre 2026"
+hebergement:
+  regions: ["US East (Virginie)", "US West (Oregon)", "Canada (Montréal)", "Australie (Sydney)", "UE (Allemagne)"]
+  residence_ue_possible: true
+  details: "Infrastructure AWS. Les comptes UE sont hébergés en Allemagne, avec réplication de secours dans la même région. Le datacenter est attribué selon la géolocalisation IP à l'inscription ; migration possible pour les comptes payants (Starter, Pro, Enterprise), pas pour les outils gratuits. Exceptions documentées par HubSpot : données d'analytics/usage transférées aux US, apps tierces et marketplace, partenaires, enrichissement, sous-traitants (dont fournisseurs IA), accès support depuis d'autres pays. Région visible dans Paramètres > Confidentialité et consentement > Hébergement des données."
+transferts:
+  dpf_certifie: true        # HubSpot, Inc. : EU-US DPF, Swiss-US DPF et UK Extension « Active » (liste DPF consultée le 2026-12-05)
+  dpf_source: https://www.dataprivacyframework.gov/list
+  clauses_contractuelles_types: true   # DPA section 11 : DPF + CCT 2021/914 (modules 1, 2, 3) + addendum UK
+hds:
+  certifie: false
+  details: "HubSpot n'apparaît pas dans la liste des hébergeurs certifiés HDS de l'ANS (413 entrées, consultée le 2026-12-05). La page sécurité ne mentionne ni HIPAA ni données de santé."
+entrainement_sur_donnees_client:
+  par_defaut: true
+  details: "Le réglage « AI Model Training » est activé par défaut : les données client servent à entraîner les modèles propres à HubSpot (certains modèles inter-comptes, ex. détection de spam, prédiction de closing). Désactivation par un Super Admin (Paramètres > IA > Accès), effet uniquement pour l'avenir. Les comptes avec « Sensitive Data » activé sont exclus d'office. Les fournisseurs IA tiers (OpenAI, Google, AWS, Baseten) n'ont pas le droit d'entraîner sur les données ; rétention zéro « lorsque c'est possible »."
+certifications: ["SOC 2 Type 2", "SOC 3"]   # HubSpot indique ne pas être lui-même certifié ISO 27001 (seul AWS l'est)
+sous_traitants_url: https://legal.hubspot.com/sub-processors-page
+conservation: "À la fin du contrat, suppression ou restitution des Customer Data selon les Product Specific Terms ; les sauvegardes sont isolées puis supprimées selon les pratiques de HubSpot ; conservation légale possible (DPA § 3.6)."
+points_attention:
+  - "Hébergement UE ≠ zéro transfert : analytics/usage partent aux US, et les fonctions IA passent par OpenAI, Google, AWS et Baseten (traitement annoncé en EEE pour les comptes UE, à revérifier sur la page sous-traitants)."
+  - "Entraînement des modèles HubSpot sur vos données CRM activé par défaut : à documenter dans le registre ou à désactiver."
+  - "Un compte créé depuis une IP hors UE est hébergé aux US ; les comptes gratuits ne peuvent pas migrer."
+  - "Les intégrations n8n / Make lisent les contacts via l'API : la donnée transite alors par votre outil d'automatisation, qui devient un sous-traitant de plus."
+  - "Pas de certification HDS : ne pas stocker de données de santé (y compris dans des propriétés personnalisées ou des notes)."
+recommandations:
+  - "Vérifier la région dans Paramètres > Confidentialité et consentement > Hébergement des données avant toute mise en production."
+  - "Désactiver « AI Model Training » si les contacts n'ont pas été informés de cette réutilisation, et tracer la décision."
+  - "S'abonner aux notifications de changement de sous-traitants (https://legal.hubspot.com/subscribe-subprocessor-updates)."
+  - "Dans les workflows n8n/Make, ne récupérer que les propriétés nécessaires (pas de getAll complet) et purger les données d'exécution."
+  - "Mentionner HubSpot (et le transfert US encadré par le DPF + CCT) dans la politique de confidentialité et le registre."
+sources:
+  - titre: "HubSpot – Data Processing Agreement"
+    url: https://legal.hubspot.com/dpa
+  - titre: "HubSpot – Cloud infrastructure and data hosting FAQ"
+    url: https://knowledge.hubspot.com/account-security/hubspot-cloud-infrastructure-and-data-hosting-frequently-asked-questions
+  - titre: "HubSpot – AI model training (opt-out)"
+    url: https://knowledge.hubspot.com/account-management/hubspot-ai-mode-training
+  - titre: "HubSpot – AI cloud infrastructure FAQ"
+    url: https://knowledge.hubspot.com/account-security/hubspot-ai-cloud-infrastructure-frequently-asked-questions
+  - titre: "HubSpot – Sub-processors"
+    url: https://legal.hubspot.com/sub-processors-page
+  - titre: "HubSpot – Security"
+    url: https://legal.hubspot.com/security
+  - titre: "Data Privacy Framework List (recherche « HubSpot »)"
+    url: https://www.dataprivacyframework.gov/list
+  - titre: "ANS – Liste des hébergeurs certifiés HDS"
+    url: https://esante.gouv.fr/produits-services/cybersecurite/hds/liste-des-hebergeurs-certifies
+verifie_le: 2026-12-05
+fiabilite: verifie

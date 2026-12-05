@@ -1,0 +1,62 @@
+id: openai
+nom: OpenAI
+categorie: llm
+editeur: "OpenAI OpCo, LLC (OpenAI Ireland Ltd. pour les clients établis dans l'EEE ou en Suisse)"
+siege: États-Unis
+url: https://openai.com
+noeuds:
+  n8n: ["@n8n/n8n-nodes-langchain.openAi", "@n8n/n8n-nodes-langchain.lmChatOpenAi", "@n8n/n8n-nodes-langchain.embeddingsOpenAi", "n8n-nodes-base.openAi"]
+  make: ["openai-gpt-3"]
+  domaines: ["api.openai.com", "eu.api.openai.com"]
+offres_examinees: ["API Platform", "ChatGPT Business", "ChatGPT Enterprise / Edu"]
+dpa:
+  disponible: true
+  url: https://openai.com/policies/data-processing-addendum/
+  modalite: "DPA à conclure en ligne via le formulaire OpenAI (Ironclad) pour l'API, ChatGPT Business et ChatGPT Enterprise ; contractant OpenAI Ireland Ltd. pour les clients EEE/Suisse."
+hebergement:
+  regions: ["US (par défaut)", "UE – EEE + Suisse (data residency, projets API et espaces ChatGPT Enterprise/Edu éligibles)", "Autres régions : Royaume-Uni, Japon, Inde, Australie, Canada, Singapour, Corée du Sud, EAU"]
+  residence_ue_possible: true
+  details: "API : la résidence européenne se choisit à la création d'un projet (« Data and inference residency » = Europe), non modifiable ensuite ; appels via eu.api.openai.com ; éligibilité via l'équipe commerciale. Le contenu est stocké au repos et l'inférence traitée en Europe pour les endpoints éligibles ; /v1/files, /v1/vector_stores et les uploads de fichiers sont stockés mais pas traités dans la région ; les données système (compte, facturation, usage, schémas de structured outputs) peuvent être traitées hors région. ChatGPT Enterprise/Edu : stockage au repos en Europe pour les nouveaux espaces de travail, et inférence en région (US ou Europe) pour les clients éligibles depuis janvier 2026. Pas d'information vérifiée sur une résidence UE pour ChatGPT Business."
+transferts:
+  dpf_certifie: false
+  dpf_source: https://www.dataprivacyframework.gov/list
+  clauses_contractuelles_types: true
+hds:
+  certifie: false
+  details: "OpenAI n'apparaît pas dans la liste des hébergeurs certifiés HDS de l'ANS (consultée le 2026-12-05). Le DPA indique qu'aucune donnée sensible n'est censée être transmise."
+entrainement_sur_donnees_client:
+  par_defaut: false
+  details: "API, ChatGPT Business, Enterprise et Edu : pas d'entraînement sur les données par défaut (opt-in explicite uniquement, ex. retour de feedback). Les offres grand public (ChatGPT Free/Plus/Pro) relèvent d'autres règles, non couvertes par cette fiche."
+certifications: ["SOC 2 Type 2 (API, ChatGPT Business, Enterprise, Edu)"]
+sous_traitants_url: https://platform.openai.com/subprocessors
+conservation: "API : journaux de surveillance des abus conservés jusqu'à 30 jours (plus si obligation légale). Zero Data Retention (ZDR) et Modified Abuse Monitoring sur approbation d'OpenAI, endpoints éligibles uniquement (ZDR force store=false sur /v1/responses et /v1/chat/completions). L'état applicatif de la Responses API est conservé au moins 30 jours si store=true. Durées de conservation de ChatGPT Business/Enterprise : non vérifiées."
+points_attention:
+  - "OpenAI OpCo, LLC n'apparaît pas sur la liste DPF (recherche « OpenAI » sans résultat le 2026-12-05) : les transferts hors EEE reposent sur les clauses contractuelles types du DPA."
+  - "Par défaut, les données API sont traitées aux États-Unis : la résidence UE n'est pas automatique, elle exige un projet créé en région Europe et l'éligibilité accordée par l'équipe commerciale."
+  - "Plusieurs endpoints ne sont pas éligibles au ZDR (Assistants, Threads, Files, Vector stores, Batches, fine-tuning, evals, conversations…) : leurs données sont stockées jusqu'à suppression."
+  - "Une clé API utilisée dans n8n/Make relève de l'organisation OpenAI du client : les réglages de résidence et de rétention se font côté OpenAI, pas dans l'outil d'automatisation."
+  - "Pas de certification HDS : pas de données de santé françaises soumises à l'obligation HDS."
+recommandations:
+  - "Conclure le DPA OpenAI (formulaire en ligne) et l'archiver."
+  - "Pour des données de résidents UE, créer un projet API en région Europe et appeler eu.api.openai.com (configurer l'URL de base dans le credential n8n/Make)."
+  - "Demander le Zero Data Retention si les prompts contiennent des données personnelles, et n'utiliser que des endpoints éligibles (/v1/responses avec store=false, /v1/chat/completions)."
+  - "Ne pas envoyer de données de santé ni d'autres catégories particulières ; pseudonymiser ou minimiser les données avant l'appel au modèle."
+  - "Ne pas utiliser de compte ChatGPT personnel (Free/Plus) pour des données professionnelles ; réserver ces usages à ChatGPT Business/Enterprise."
+  - "Ne pas cliquer sur les boutons de feedback avec des données personnelles : le feedback peut valoir opt-in à l'entraînement."
+sources:
+  - titre: "OpenAI – Enterprise privacy"
+    url: https://openai.com/enterprise-privacy/
+  - titre: "OpenAI – Data Processing Addendum"
+    url: https://openai.com/policies/data-processing-addendum/
+  - titre: "OpenAI API – Data controls in the OpenAI platform (rétention, ZDR)"
+    url: https://developers.openai.com/api/docs/guides/your-data
+  - titre: "OpenAI API – Data residency"
+    url: https://developers.openai.com/api/docs/guides/data-residency
+  - titre: "OpenAI – Introducing data residency in Europe (mise à jour janvier 2026)"
+    url: https://openai.com/index/introducing-data-residency-in-europe/
+  - titre: "Data Privacy Framework List (recherche « OpenAI » : aucun résultat)"
+    url: https://www.dataprivacyframework.gov/list
+  - titre: "ANS – Liste des hébergeurs certifiés HDS"
+    url: https://esante.gouv.fr/offres-services/hds/liste-des-hebergeurs-certifies
+verifie_le: 2026-12-05
+fiabilite: partiel

@@ -1,0 +1,48 @@
+---
+title: Kit RGPD & AI Act
+description: Vérifier, contredire et construire des applications et automatisations conformes au RGPD et à l'AI Act. Pour les devs et intégrateurs français.
+template: splash
+hero:
+  tagline: "Une base de connaissance sourcée et des outils 100 % locaux pour auditer une page, un workflow n8n ou Make, un chatbot ou un brief, au regard du RGPD et de l'AI Act. Par Otterwise Solutions."
+  actions:
+    - text: Installer le skill Claude
+      link: /rgpd-ai-act-kit/demarrer/claude/
+      icon: right-arrow
+    - text: Nettoyer un workflow
+      link: /rgpd-ai-act-kit/outils/sanitizer/
+      variant: minimal
+    - text: Voir sur GitHub
+      link: https://github.com/RoYaL63/rgpd-ai-act-kit
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+<CardGrid stagger>
+  <Card title="Brief, build, audit" icon="approve-check">
+    Dans Claude ou ChatGPT : cadrez un projet avant de le construire, faites-vous guider pendant la construction, ou auditez une page, une capture, un export JSON ou un prompt. Chaque verdict cite l'article et indique son niveau de certitude.
+  </Card>
+  <Card title="Textes officiels à jour" icon="document">
+    RGPD et AI Act article par article (version consolidée intégrant le règlement 2026/1744), considérants, droit français. Vérification automatique chaque semaine.
+  </Card>
+  <Card title="Registre des outils" icon="list-format">
+    DPA, résidence UE, Data Privacy Framework, HDS, entraînement sur vos données : n8n, Make, OpenAI, Anthropic, Mistral, HubSpot, Notion…
+  </Card>
+  <Card title="Outils locaux" icon="setting">
+    Sanitizer de workflows, pseudonymiseur, questionnaire AI Act, test AIPD, générateurs de documents. Rien ne quitte votre navigateur.
+  </Card>
+</CardGrid>
+
+## Commencer
+
+<CardGrid>
+  <LinkCard title="Claude (Code, Desktop, claude.ai)" href="/rgpd-ai-act-kit/demarrer/claude/" description="Installer le skill en une commande ou en important un zip." />
+  <LinkCard title="ChatGPT" href="/rgpd-ai-act-kit/demarrer/chatgpt/" description="Créer un GPT ou un projet avec le pack fourni." />
+  <LinkCard title="n8n, Make et autres agents" href="/rgpd-ai-act-kit/demarrer/n8n-make/" description="Un prompt système autonome et les bonnes pratiques." />
+  <LinkCard title="Fiches thématiques" href="/rgpd-ai-act-kit/themes/consentement/" description="Consentement, santé et HDS, cookies, prospection, LLM, AI Act…" />
+</CardGrid>
+
+:::caution[Ce kit n'est pas un avis juridique]
+Il aide à repérer les problèmes, à comprendre les textes et à proposer des solutions. Le droit s'interprète : chaque fiche distingue ce que dit le texte (TEXTE), la position des autorités (DOCTRINE), une lecture argumentée (INTERPRÉTATION) et les zones grises. Pour un enjeu important, consultez un DPO ou un avocat.
+:::

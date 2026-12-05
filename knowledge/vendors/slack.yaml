@@ -1,0 +1,61 @@
+id: slack
+nom: Slack
+categorie: autre   # messagerie collaborative
+editeur: "Slack Technologies, LLC (groupe Salesforce) ; Slack Technologies Limited (Dublin) pour les workspaces hors États-Unis et Canada"
+siege: États-Unis
+url: https://slack.com
+noeuds:
+  n8n: ["n8n-nodes-base.slack", "n8n-nodes-base.slackTool", "n8n-nodes-base.slackTrigger", "n8n-nodes-base.slackHitlTool"]
+  make: ["slack"]
+  domaines: ["slack.com", "hooks.slack.com"]   # API Web sur https://slack.com/api/... ; webhooks entrants sur hooks.slack.com
+offres_examinees: ["Free / Pro", "Business+", "Enterprise Grid", "Slack AI"]
+dpa:
+  disponible: true
+  url: https://slack.com/terms-of-service/data-processing
+  modalite: "formulaire à faire signer par une personne habilitée (complète le contrat client) ; la politique de confidentialité renvoie à ce DPA, qui contient les CCT"
+hebergement:
+  regions: ["US (par défaut)", "UE : Francfort (secours Paris), Paris (secours Francfort), Stockholm (secours Francfort)", "Zurich (secours Francfort)", "autres régions hors Europe"]
+  residence_ue_possible: true
+  details: "Résidence des données en Business+ et Enterprise, mise en place via l'équipe commerciale. Couvre au repos : messages, canvases, snippets, fichiers, index de recherche, contenus d'apps et de bots, données des apps hébergées sur l'infrastructure Slack. Exclus : profils des membres, appartenance aux workspaces et canaux, données de facturation et d'usage, analytics et logs, identifiants générés. Les données signalées peuvent être stockées aux US. Pour un client existant, seules les nouvelles données vont dans la région ; la migration de l'historique se demande au commercial."
+transferts:
+  dpf_certifie: true        # Slack Technologies, LLC est une « covered entity » de la certification Salesforce (EU-US, Swiss-US, UK : Active) au 2026-12-05
+  dpf_source: https://www.dataprivacyframework.gov/list
+  clauses_contractuelles_types: true   # la politique de confidentialité cite les CCT de la Commission pour les transferts vers les US et d'autres pays
+hds:
+  certifie: inconnu
+  details: "Slack n'apparaît pas en nom propre dans la liste HDS de l'ANS (consultée le 2026-12-05). Salesforce, Inc. y figure (« entity-wide », activités 1 à 5), mais le document de garanties HDS de Salesforce ne mentionne pas Slack. À considérer comme non HDS sans confirmation écrite."
+entrainement_sur_donnees_client:
+  par_defaut: true
+  details: "IA générative : pas d'entraînement sur les données client sans opt-in. ML prédictif (suggestions d'emojis, de canaux, etc.) : les données client (messages, fichiers) alimentent les modèles globaux par défaut. Opt-out par email d'un Owner à feedback@slack.com, objet « Slack Global model opt-out request ». Slack AI utilise des LLM tiers hébergés chez AWS ou appelés par API, sans rétention ni entraînement selon Slack."
+certifications: ["ISO/IEC 27001", "ISO/IEC 27017", "ISO/IEC 27018", "ISO/IEC 27701", "ISO/IEC 42001", "SOC 2 Type II", "SOC 3", "CSA STAR", "BSI C5", "FedRAMP Moderate (offres éligibles)"]
+sous_traitants_url: https://www.salesforce.com/content/dam/web/en_us/www/documents/legal/misc/salesforce-infrastructure-and-subprocessors.pdf
+conservation: "Rétention paramétrable par le client (workspace, canal, messages et fichiers séparément selon le plan). Sans paramétrage, l'historique est conservé. Slack garde certaines « Other Information » après désactivation pour audit, conformité et litiges."
+points_attention:
+  - "Les modèles prédictifs globaux s'entraînent sur les messages par défaut : il faut un opt-out explicite par email."
+  - "Les automatisations qui postent dans Slack (alertes n8n/Make) copient souvent des données personnelles de clients (emails, commandes, tickets) dans un outil hébergé aux US sans résidence UE."
+  - "Résidence UE : seulement en Business+ et plus, et les profils membres restent hors région."
+  - "Rétention illimitée par défaut : les données des alertes restent indéfiniment."
+  - "Le nœud slackHitlTool (validation humaine d'un agent IA) envoie dans Slack les paramètres des actions de l'agent : attention aux données incluses."
+recommandations:
+  - "Envoyer l'opt-out des modèles globaux (feedback@slack.com) et l'inscrire dans le registre."
+  - "Configurer une rétention limitée (ex. 90 jours) sur les canaux qui reçoivent des alertes automatiques."
+  - "Dans les messages automatiques, mettre un lien vers l'outil source (CRM, back-office) plutôt que la donnée personnelle elle-même."
+  - "Faire signer le DPA (formulaire) et conserver l'exemplaire."
+  - "Ne jamais poster de données de santé ou de pièces d'identité dans Slack."
+sources:
+  - titre: "Slack – Data residency for Slack"
+    url: https://slack.com/help/articles/360035633934
+  - titre: "Slack – Privacy principles (search, learning and AI)"
+    url: https://slack.com/trust/data-management/privacy-principles
+  - titre: "Slack – Data Processing Addendum"
+    url: https://slack.com/terms-of-service/data-processing
+  - titre: "Slack – Privacy policy"
+    url: https://slack.com/trust/privacy/privacy-policy
+  - titre: "Slack – Compliance certifications"
+    url: https://slack.com/trust/compliance
+  - titre: "Salesforce – HDS Representation of guarantees"
+    url: https://www.salesforce.com/en-us/wp-content/uploads/sites/4/documents/legal/Agreements/hds-representation-of-guarantees.pdf
+  - titre: "Data Privacy Framework List (Salesforce, covered entities)"
+    url: https://www.dataprivacyframework.gov/list
+verifie_le: 2026-12-05
+fiabilite: partiel

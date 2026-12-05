@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.DS_Store
+site/dist/
+site/.astro/
+# pages générées par scripts/build.mjs
+site/src/content/docs/themes/
+site/src/content/docs/textes/
+site/src/content/docs/fournisseurs/
+site/src/content/docs/checklists/
+site/src/content/docs/veille.md
+site/src/data/
+site/public/downloads/
+.env

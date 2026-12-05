@@ -1,0 +1,35 @@
+{
+  "projet": "rgpd-ai-act-kit",
+  "url": "https://royal63.github.io/rgpd-ai-act-kit",
+  "base_du": "2026-12-05",
+  "derniere_verification": "2026-12-05",
+  "alertes": [],
+  "textes": {
+    "rgpd": {
+      "celex": "32016R0679",
+      "version_consolidee": "02016R0679-20160504",
+      "actes_modificatifs": [
+        "32016R0679R(02)"
+      ],
+      "corrigenda": [
+        "32016R0679R(01)",
+        "32016R0679R(02)",
+        "32016R0679R(03)"
+      ]
+    },
+    "ai-act": {
+      "celex": "32024R1689",
+      "version_consolidee": "02024R1689-20260727",
+      "actes_modificatifs": [
+        "32024R1689R(01)",
+        "32026R1744"
+      ],
+      "corrigenda": [
+        "32024R1689R(01)",
+        "32024R1689R(02)",
+        "32024R1689R(03)",
+        "32024R1689R(04)"
+      ]
+    }
+  }
+}

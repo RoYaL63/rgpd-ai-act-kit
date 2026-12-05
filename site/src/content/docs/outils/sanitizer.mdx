@@ -1,0 +1,38 @@
+---
+title: Sanitizer de workflows n8n / Make
+description: Retirer secrets, credentials, webhooks et données réelles d'un export n8n ou d'un blueprint Make avant de le partager. 100 % local.
+sidebar:
+  order: 1
+---
+
+import Sanitizer from '../../../components/Sanitizer.astro';
+
+Avant de partager un workflow avec un collègue, un client ou une IA (Claude, ChatGPT), retirez ce qui ne doit pas circuler. Les exports n8n contiennent souvent des **données réelles** (`pinData`), et les deux plateformes y laissent des identifiants de connexion, des URL de webhook et parfois des clés en clair dans les nœuds HTTP.
+
+:::tip[Confidentialité]
+Le traitement a lieu dans votre navigateur. Aucune donnée n'est envoyée à un serveur. Vous pouvez le vérifier dans l'onglet Réseau des outils de développement.
+:::
+
+<Sanitizer />
+
+## Ce qui est nettoyé
+
+| Élément | n8n | Make |
+|---|---|---|
+| Clés API, tokens, mots de passe, en-têtes `Authorization` | paramètres des nœuds | `mapper`, `parameters` |
+| Références de credentials / connexions | `nodes[].credentials` | `__IMTCONN__`, `__IMTKEY__` |
+| Webhooks | `webhookId`, `path`, URL de hooks Slack/Discord/Make/Zapier | `__IMTHOOK__`, URL de hooks |
+| Données réelles | `pinData`, `staticData` | libellés dans `metadata.restore` |
+| Identifiants d'instance | `meta.instanceId`, propriétaires | — |
+| Données personnelles en dur | e-mails, téléphones, IBAN, NIR, noms… | idem |
+| ID de ressources (option) | `documentId`, `base`, `table`… | `datastore` |
+
+Les **expressions** (`{{ $json.email }}`, `{{1.email}}`) sont conservées : elles ne contiennent pas de données, et elles sont utiles à l'audit.
+
+En ligne de commande :
+
+```bash
+npx github:RoYaL63/rgpd-ai-act-kit sanitize workflow.json > workflow-propre.json
+```
+
+Ou depuis un clone du dépôt : `node tools/src/cli.js sanitize workflow.json --report`.

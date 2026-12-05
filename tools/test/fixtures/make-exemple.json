@@ -1,0 +1,10 @@
+{
+  "name": "Typeform → HubSpot → Claude",
+  "flow": [
+    { "id": 1, "module": "gateway:CustomWebHook", "version": 1, "parameters": { "hook": 123456, "maxResults": 1, "__IMTHOOK__": 123456 }, "mapper": {}, "metadata": { "designer": { "x": 0, "y": 0 }, "restore": { "parameters": { "hook": { "label": "Webhook formulaire inscription" } } } } },
+    { "id": 2, "module": "hubspotcrm:createContact", "version": 2, "parameters": { "__IMTCONN__": 987654 }, "mapper": { "email": "{{1.email}}", "phone": "+33 6 98 76 54 32" }, "metadata": { "restore": { "parameters": { "__IMTCONN__": { "label": "HubSpot (paul.dupont@agence.fr)" } } } } },
+    { "id": 3, "module": "anthropic-claude:createAMessage", "version": 1, "parameters": { "__IMTCONN__": 555 }, "mapper": { "model": "claude-sonnet-4-5", "messages": [ { "role": "user", "content": "Qualifie ce lead : {{1.message}}" } ] } },
+    { "id": 4, "module": "builtin:BasicRouter", "routes": [ { "flow": [ { "id": 5, "module": "http:ActionSendData", "mapper": { "url": "https://hooks.slack.com/services/T000/B000/XXXXXXXXXXXXXXXX", "method": "post" } } ] } ] }
+  ],
+  "metadata": { "instant": true, "version": 1, "scenario": { "roundtrips": 1, "maxErrors": 3, "autoCommit": true, "sequential": false, "confidential": false, "dataloss": false, "dlq": true }, "designer": { "orphans": [] }, "zone": "eu1.make.com" }
+}

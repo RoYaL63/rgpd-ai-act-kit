@@ -1,0 +1,59 @@
+id: supabase
+nom: Supabase
+categorie: base-de-donnees
+editeur: "Supabase, Inc."
+siege: États-Unis
+url: https://supabase.com
+noeuds:
+  n8n: ["n8n-nodes-base.supabase", "n8n-nodes-base.supabaseTool", "@n8n/n8n-nodes-langchain.vectorStoreSupabase", "@n8n/mcp-registry.supabase"]
+  make: ["supabase"]
+  domaines: ["supabase.co", "api.supabase.com"]   # chaque projet expose <ref>.supabase.co ; api.supabase.com = Management API
+offres_examinees: ["Supabase Cloud (Free / Pro / Team / Enterprise)", "Supabase AI Assistant (dashboard)"]
+dpa:
+  disponible: true
+  url: https://supabase.com/legal/dpa
+  modalite: "fait partie des conditions d'utilisation : l'acceptation des conditions vaut signature des CCT (§ 12.2) ; pas de date de version affichée sur la page"
+hebergement:
+  regions: ["UE : Francfort (eu-central-1), Irlande (eu-west-1), Paris (eu-west-3), Stockholm (eu-north-1)", "Hors UE en Europe : Londres (eu-west-2), Zurich (eu-central-2)", "Amériques, Asie, Océanie"]
+  residence_ue_possible: true
+  details: "Région choisie à la création du projet (infrastructure AWS) et non modifiable ensuite : il faut migrer vers un nouveau projet. Le choix générique « Europe » peut déployer à Londres ou Zurich (hors UE) : choisir une région UE précise. La base est dans la région, mais le support, la supervision, l'analytics et l'assistant IA passent par des sous-traitants US (liste du 12 octobre 2026)."
+transferts:
+  dpf_certifie: false       # aucune entrée « Supabase » dans la liste DPF le 2026-12-05 ; le DPA ne mentionne pas le DPF
+  dpf_source: https://www.dataprivacyframework.gov/list
+  clauses_contractuelles_types: true   # CCT UE 2021/914 modules 2 ou 3, addenda UK, suisse et turc
+hds:
+  certifie: false
+  details: "Absent de la liste HDS de l'ANS (consultée le 2026-12-05). Supabase propose un BAA HIPAA (Team/Enterprise), ce qui ne vaut pas certification HDS : inutilisable pour héberger des données de santé de patients français."
+entrainement_sur_donnees_client:
+  par_defaut: inconnu
+  details: "Pas de déclaration officielle trouvée sur l'entraînement. OpenAI figure parmi les sous-traitants (« natural language processing and generation »), pour l'assistant IA du dashboard. Selon un billet officiel, seul le schéma de la base est envoyé par défaut ; des niveaux de partage plus larges (logs, données) existeraient mais n'ont été vus que dans une copie non officielle du code."
+certifications: ["SOC 2 Type 2", "ISO/IEC 27001", "HIPAA (BAA disponible)"]
+sous_traitants_url: https://supabase.com/legal/customer-resources/subprocessor-list
+conservation: "Après un événement de suppression : données supprimées sous 30 jours, y compris chez les sous-traitants ; sauvegardes et journaux système conservés jusqu'à 365 jours (DPA § 11.2). Export en libre-service uniquement tant que le compte est actif."
+points_attention:
+  - "Pas de DPF : transferts US sur CCT seules, AIT à documenter."
+  - "Région non modifiable après création : une erreur (ex. « Europe » générique déployée à Londres) oblige à migrer."
+  - "Sous-traitants US qui peuvent voir des données : support (HubSpot, Slack, Notion, Front), supervision (Sentry, Braintrust), OpenAI pour l'IA."
+  - "Les clés service_role contournent la RLS : dans n8n/Make, une fuite de credentials expose toute la base."
+  - "Le nœud Vector Store Supabase stocke des embeddings issus de documents : ce sont aussi des données personnelles s'ils en dérivent."
+recommandations:
+  - "Créer le projet dans une région UE explicite (eu-west-3 Paris ou eu-central-1 Francfort)."
+  - "Activer la RLS sur toutes les tables exposées et utiliser des rôles restreints plutôt que service_role dans les automatisations."
+  - "Ne pas coller de données réelles dans l'assistant IA du dashboard ; vérifier son paramètre de partage dans l'organisation."
+  - "Documenter l'AIT (transfert US vers Supabase Inc. et ses sous-traitants) et s'abonner aux mises à jour de la liste des sous-traitants."
+  - "Pour des données de santé, choisir un hébergeur HDS (voir ovhcloud, scaleway, clever-cloud) et auto-héberger Supabase si besoin."
+sources:
+  - titre: "Supabase – Data Processing Addendum"
+    url: https://supabase.com/legal/dpa
+  - titre: "Supabase – Available regions"
+    url: https://supabase.com/docs/guides/platform/regions
+  - titre: "Supabase – Security"
+    url: https://supabase.com/security
+  - titre: "Supabase – Subprocessor List (PDF, 12 octobre 2026)"
+    url: https://supabase.com/legal/subprocessor-list/October-12-2026.pdf
+  - titre: "Supabase – AI Assistant v2 (blog)"
+    url: https://supabase.com/blog/supabase-ai-assistant-v2
+  - titre: "ANS – Liste des hébergeurs certifiés HDS"
+    url: https://esante.gouv.fr/produits-services/cybersecurite/hds/liste-des-hebergeurs-certifies
+verifie_le: 2026-12-05
+fiabilite: partiel

@@ -1,0 +1,65 @@
+id: n8n
+nom: n8n
+categorie: automatisation
+editeur: "n8n GmbH (Berlin, Allemagne) ; affiliés n8n US Inc. et n8n UK Ltd. (support)"
+siege: Allemagne
+url: https://n8n.io
+noeuds:
+  n8n: ["n8n-nodes-base.n8n", "n8n-nodes-base.n8nTrigger"]
+  make: []
+  domaines: ["app.n8n.cloud"]
+offres_examinees: ["n8n Cloud (hébergé par n8n)", "n8n auto-hébergé (Community / Enterprise)"]
+dpa:
+  disponible: true
+  url: https://n8n.io/legal/data-processing-agreement/
+  modalite: "n8n Cloud : DPA intégré aux conditions de service standard (inclut les clauses contractuelles types) ; version pré-signée à contresigner via DocuSign. Auto-hébergé : pas de DPA nécessaire, n8n n'est ni responsable ni sous-traitant des données des workflows."
+hebergement:
+  regions: ["UE (Microsoft Azure, Allemagne – Francfort ; Suède listée parmi les lieux de traitement Azure)"]
+  residence_ue_possible: true
+  details: "n8n Cloud : la page tarifs indique que les données des offres hébergées sont stockées dans l'UE, sur des serveurs à Francfort (Allemagne) ; la page sécurité indique Microsoft Azure dans l'UE ; la liste des sous-traitants mentionne Azure 'EU (e.g., Germany, Sweden)'. Sauvegardes quotidiennes chiffrées répliquées dans une autre région du même pays. Auto-hébergé : la localisation dépend entièrement de l'infrastructure choisie par le client (n8n ne reçoit pas les données des workflows)."
+transferts:
+  dpf_certifie: false
+  dpf_source: https://www.dataprivacyframework.gov/list
+  clauses_contractuelles_types: true
+hds:
+  certifie: false
+  details: "n8n n'apparaît pas dans la liste des hébergeurs certifiés HDS de l'ANS (consultée le 2026-12-05). En auto-hébergé, c'est l'hébergeur de l'infrastructure (et non n8n) qui doit être certifié HDS si des données de santé sont traitées."
+entrainement_sur_donnees_client:
+  par_defaut: inconnu
+  details: "Non documenté pour les données des workflows sur les pages consultées. Les fonctions IA de n8n Cloud (AI Assistant, etc.) font appel à des sous-traitants IA situés aux États-Unis (OpenAI, Anthropic, LangChain, Daytona, Modal Labs) ; les conditions 'AI Terms' de n8n n'ont pas été analysées."
+certifications: ["SOC 2 (audit annuel indépendant, rapport réservé aux clients Enterprise)", "SOC 3 (rapport public)"]
+sous_traitants_url: https://n8n.io/legal/sub-processors/
+conservation: "n8n Cloud : données d'exécution supprimées automatiquement selon la durée de rétention du plan ; journaux d'audit conservés au moins 12 mois. Auto-hébergé : à configurer par le client (EXECUTIONS_DATA_MAX_AGE / élagage des exécutions recommandé tous les quelques jours)."
+points_attention:
+  - "Distinguer les deux modes : en auto-hébergé, n8n GmbH n'est pas sous-traitant des données des workflows (c'est l'exploitant de l'instance qui porte la responsabilité, et son hébergeur qui est sous-traitant) ; sur n8n Cloud, n8n est sous-traitant."
+  - "Hébergement UE (Azure Allemagne) pour n8n Cloud, mais plusieurs sous-traitants sont situés aux États-Unis (OpenAI, Anthropic, LangChain, Modal Labs, Daytona, n8n US Inc. pour le support) : transferts hors UE possibles, notamment via les fonctions IA et n8n Gateway."
+  - "En auto-hébergé, la télémétrie est activée par défaut : elle envoie à n8n des données d'usage pseudonymisées (IP tronquée, domaines appelés par les nœuds HTTP Request, messages d'erreur pouvant contenir du texte issu du workflow)."
+  - "Les données d'exécution (entrées/sorties de chaque nœud) contiennent souvent des données personnelles en clair et sont conservées par défaut : c'est une base de données à part entière à inclure dans le registre."
+  - "n8n n'est pas certifié HDS : ne pas faire transiter de données de santé par n8n Cloud."
+  - "Chaque nœud tiers (OpenAI, Google, Slack…) est un sous-traitant distinct à évaluer : n8n ne couvre pas la conformité des services appelés."
+recommandations:
+  - "Pour des données sensibles ou de santé, préférer l'auto-hébergement sur un hébergeur UE (certifié HDS si nécessaire) plutôt que n8n Cloud."
+  - "Configurer l'élagage des exécutions (EXECUTIONS_DATA_MAX_AGE, EXECUTIONS_DATA_PRUNE) et désactiver la sauvegarde des exécutions réussies quand elle n'est pas utile."
+  - "En auto-hébergé, désactiver la télémétrie : N8N_DIAGNOSTICS_ENABLED=false, N8N_VERSION_NOTIFICATIONS_ENABLED=false, N8N_TEMPLATES_ENABLED=false."
+  - "Sur n8n Cloud, signer/archiver le DPA et s'abonner aux changements de la liste des sous-traitants."
+  - "Éviter les fonctions IA intégrées de n8n Cloud (AI Assistant) sur des workflows contenant des données personnelles, ou vérifier leurs conditions (AI Terms)."
+  - "Utiliser OAuth et la gestion des utilisateurs ; désactiver les nœuds Execute Command / SSH et les community nodes non nécessaires."
+sources:
+  - titre: "n8n – Security (hébergement Azure UE, SOC 2, chiffrement, rétention)"
+    url: https://n8n.io/legal/security/
+  - titre: "n8n – Sub-processors"
+    url: https://n8n.io/legal/sub-processors/
+  - titre: "n8n – Data Processing Agreement"
+    url: https://n8n.io/legal/data-processing-agreement/
+  - titre: "n8n – Pricing (stockage des données des offres hébergées à Francfort)"
+    url: https://n8n.io/pricing/
+  - titre: "n8n Docs – Privacy (DPA, rôle en auto-hébergé, télémétrie)"
+    url: https://docs.n8n.io/privacy-and-security/privacy.md
+  - titre: "n8n Docs – Control telemetry"
+    url: https://docs.n8n.io/deploy/host-n8n/configure-n8n/security/control-telemetry.md
+  - titre: "Data Privacy Framework List (recherche « n8n » : aucun résultat)"
+    url: https://www.dataprivacyframework.gov/list
+  - titre: "ANS – Liste des hébergeurs certifiés HDS"
+    url: https://esante.gouv.fr/offres-services/hds/liste-des-hebergeurs-certifies
+verifie_le: 2026-12-05
+fiabilite: partiel

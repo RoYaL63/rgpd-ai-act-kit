@@ -1,0 +1,118 @@
+---
+// Générateurs : fiche registre (art. 30), mention d'information (art. 13), checklist DPA (art. 28), mention IA (art. 50).
+---
+<div class="kit-tool" id="gen">
+  <div class="row" role="tablist">
+    <button type="button" data-tab="registre">Fiche registre (art. 30)</button>
+    <button type="button" class="secondary" data-tab="mention">Mention d'information (art. 13)</button>
+    <button type="button" class="secondary" data-tab="dpa">Checklist DPA (art. 28)</button>
+    <button type="button" class="secondary" data-tab="ia">Mention IA (AI Act art. 50)</button>
+  </div>
+
+  <form class="kit-form" data-panel="registre" onsubmit="return false">
+    <label>Nom du traitement<input name="nom" placeholder="Gestion des demandes de contact" /></label>
+    <label>Responsable du traitement (nom, adresse, contact)<input name="rt" /></label>
+    <label>DPO ou référent (si désigné)<input name="dpo" /></label>
+    <label>Finalité(s)<textarea name="finalites" placeholder="Répondre aux demandes ; relancer les prospects…"></textarea></label>
+    <label>Base légale (art. 6)<select name="base"><option>Consentement (6.1.a)</option><option>Contrat ou mesures précontractuelles (6.1.b)</option><option>Obligation légale (6.1.c)</option><option>Intérêts vitaux (6.1.d)</option><option>Mission d'intérêt public (6.1.e)</option><option selected>Intérêt légitime (6.1.f)</option></select></label>
+    <label>Personnes concernées<input name="personnes" placeholder="Prospects, clients, apprenants…" /></label>
+    <label>Catégories de données<textarea name="donnees" placeholder="Identité, coordonnées, message libre…"></textarea></label>
+    <label>Données sensibles (art. 9) ? Lesquelles et exception de l'art. 9.2<input name="sensibles" placeholder="Non" /></label>
+    <label>Destinataires internes et externes<textarea name="destinataires"></textarea></label>
+    <label>Sous-traitants et outils (avec pays d'hébergement)<textarea name="soustraitants" placeholder="n8n Cloud (UE), OpenAI (États-Unis, DPF + CCT), Google Workspace (UE)…"></textarea></label>
+    <label>Transferts hors UE et garanties<input name="transferts" /></label>
+    <label>Durées de conservation<input name="duree" placeholder="3 ans après le dernier contact" /></label>
+    <label>Mesures de sécurité<textarea name="securite" placeholder="Accès restreints, MFA, chiffrement, purge des exécutions, journalisation…"></textarea></label>
+    <label>Système d'IA utilisé ? Rôle et catégorie AI Act<input name="ia" /></label>
+    <button type="button" data-make="registre">Générer</button>
+  </form>
+
+  <form class="kit-form" data-panel="mention" onsubmit="return false" hidden>
+    <label>Responsable du traitement<input name="rt" placeholder="Otterwise Solutions, 1 rue …, contact@…" /></label>
+    <label>Finalité<input name="finalite" placeholder="traiter votre demande de contact et vous recontacter" /></label>
+    <label>Base légale<select name="base"><option value="votre consentement">Consentement</option><option value="l'exécution de mesures précontractuelles prises à votre demande">Mesures précontractuelles / contrat</option><option value="notre intérêt légitime à répondre aux demandes reçues">Intérêt légitime</option><option value="une obligation légale">Obligation légale</option></select></label>
+    <label>Destinataires<input name="dest" placeholder="notre équipe commerciale et nos prestataires techniques (hébergement, CRM)" /></label>
+    <label>Transferts hors UE (laisser vide si aucun)<input name="transferts" placeholder="vers les États-Unis (OpenAI), encadrés par le Data Privacy Framework et des clauses contractuelles types" /></label>
+    <label>Durée de conservation<input name="duree" placeholder="3 ans à compter de notre dernier échange" /></label>
+    <label>Contact pour exercer vos droits<input name="contact" placeholder="dpo@exemple.fr" /></label>
+    <label>Lien vers la politique de confidentialité<input name="lien" placeholder="https://…/confidentialite" /></label>
+    <label><span><input type="checkbox" name="ia" /> Le traitement fait appel à une IA (préciser son rôle)</span><input name="iarole" placeholder="une IA aide à catégoriser votre demande ; la réponse est faite par un humain" /></label>
+    <button type="button" data-make="mention">Générer</button>
+  </form>
+
+  <div data-panel="dpa" hidden>
+    <p>Clauses que l'art. 28.3 RGPD impose dans le contrat avec un sous-traitant. À vérifier dans le DPA de chaque outil (et dans vos propres contrats d'agence).</p>
+    <ul data-checklist>
+      <li><label><input type="checkbox" /> Objet, durée, nature et finalité du traitement, type de données, catégories de personnes</label></li>
+      <li><label><input type="checkbox" /> Traitement uniquement sur instruction documentée du responsable, y compris pour les transferts hors UE (28.3.a)</label></li>
+      <li><label><input type="checkbox" /> Confidentialité des personnes autorisées à traiter les données (28.3.b)</label></li>
+      <li><label><input type="checkbox" /> Mesures de sécurité de l'art. 32 (28.3.c)</label></li>
+      <li><label><input type="checkbox" /> Sous-traitance ultérieure : autorisation préalable (générale ou spécifique), information des changements, mêmes obligations répercutées (28.2, 28.4, 28.3.d)</label></li>
+      <li><label><input type="checkbox" /> Aide au responsable pour répondre aux demandes d'exercice des droits (28.3.e)</label></li>
+      <li><label><input type="checkbox" /> Aide pour la sécurité, la notification des violations, l'AIPD et la consultation préalable (28.3.f)</label></li>
+      <li><label><input type="checkbox" /> Suppression ou restitution des données en fin de prestation (28.3.g)</label></li>
+      <li><label><input type="checkbox" /> Mise à disposition des informations et possibilité d'audits (28.3.h)</label></li>
+      <li><label><input type="checkbox" /> Obligation d'alerter si une instruction semble contraire au RGPD (28.3, dernier alinéa)</label></li>
+      <li><label><input type="checkbox" /> Bonus : délai de notification des violations, localisation des données, liste des sous-traitants ultérieurs, mécanisme de transfert (CCT 2021/914, DPF), interdiction d'utiliser les données pour entraîner des modèles</label></li>
+    </ul>
+    <p class="muted">Modèle de clauses : <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32021D0915">clauses contractuelles types responsable/sous-traitant (décision 2021/915)</a>.</p>
+  </div>
+
+  <form class="kit-form" data-panel="ia" onsubmit="return false" hidden>
+    <label>Type<select name="type"><option value="chat">Chatbot / assistant sur un site</option><option value="mail">Réponses e-mail rédigées par IA</option><option value="voix">Agent vocal</option><option value="image">Image ou vidéo générée</option></select></label>
+    <label>Nom de l'assistant (facultatif)<input name="nom" placeholder="Otto" /></label>
+    <label>Un humain peut-il reprendre la main ?<select name="humain"><option value="oui">Oui</option><option value="non">Non</option></select></label>
+    <button type="button" data-make="ia">Générer</button>
+  </form>
+
+  <div data-output-wrap hidden>
+    <div class="row"><button type="button" data-copy>Copier</button></div>
+    <textarea data-output readonly></textarea>
+  </div>
+</div>
+
+<script>
+  const root = document.getElementById('gen')!;
+  const outWrap = root.querySelector('[data-output-wrap]') as HTMLElement;
+  const out = root.querySelector('[data-output]') as HTMLTextAreaElement;
+  root.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((b) =>
+    b.addEventListener('click', () => {
+      root.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((x) => x.classList.toggle('secondary', x !== b));
+      root.querySelectorAll<HTMLElement>('[data-panel]').forEach((p) => (p.hidden = p.dataset.panel !== b.dataset.tab));
+      outWrap.hidden = true;
+    }),
+  );
+  const form = (n: string) => Object.fromEntries(new FormData(root.querySelector(`[data-panel=${n}]`) as HTMLFormElement)) as Record<string, string>;
+  const v = (s: string, d = 'à compléter') => (s && s.trim()) || `[${d}]`;
+
+  const makers: Record<string, () => string> = {
+    registre: () => {
+      const f = form('registre');
+      return `# Fiche de registre — ${v(f.nom, 'nom du traitement')}\n\nDate de création : ${new Date().toLocaleDateString('fr-FR')}\n\n| Rubrique (art. 30.1 RGPD) | Contenu |\n|---|---|\n| Responsable du traitement | ${v(f.rt)} |\n| DPO / référent | ${v(f.dpo, 'non désigné')} |\n| Finalité(s) | ${v(f.finalites)} |\n| Base légale | ${f.base} |\n| Personnes concernées | ${v(f.personnes)} |\n| Catégories de données | ${v(f.donnees)} |\n| Données sensibles | ${v(f.sensibles, 'aucune')} |\n| Destinataires | ${v(f.destinataires)} |\n| Sous-traitants / outils | ${v(f.soustraitants)} |\n| Transferts hors UE | ${v(f.transferts, 'aucun')} |\n| Durées de conservation | ${v(f.duree)} |\n| Mesures de sécurité | ${v(f.securite)} |\n| Système d'IA (AI Act) | ${v(f.ia, 'aucun')} |\n\nÀ vérifier : AIPD nécessaire ? Information des personnes à jour ? DPA signés avec chaque sous-traitant ?\n`.replace(/\n(?=[^|#\n])/g, '\n');
+    },
+    mention: () => {
+      const f = form('mention');
+      return `Les informations recueillies dans ce formulaire sont traitées par ${v(f.rt, 'responsable du traitement')} afin de ${v(f.finalite, 'finalité')}. Ce traitement repose sur ${f.base}. Les données sont destinées à ${v(f.dest, 'destinataires')}${f.transferts ? ` et peuvent être transférées ${f.transferts}` : ''}. Elles sont conservées ${v(f.duree, 'durée')}.${f.ia ? ` ${f.iarole ? f.iarole.charAt(0).toUpperCase() + f.iarole.slice(1) : "Une intelligence artificielle intervient dans le traitement de votre demande"}.` : ''}\n\nVous pouvez accéder à vos données, les rectifier, les effacer, demander la limitation du traitement${f.base.includes('intérêt') ? ', vous y opposer' : ''}${f.base.includes('consentement') ? ', retirer votre consentement à tout moment' : ''} et exercer votre droit à la portabilité en écrivant à ${v(f.contact, 'contact')}. Vous pouvez introduire une réclamation auprès de la CNIL (www.cnil.fr).${f.lien ? ` En savoir plus : ${f.lien}` : ''}`;
+    },
+    ia: () => {
+      const f = form('ia');
+      const n = f.nom ? `${f.nom}, ` : '';
+      const h = f.humain === 'oui';
+      return (
+        {
+          chat: `Bonjour, je suis ${n}un assistant automatisé fonctionnant grâce à l'intelligence artificielle. Mes réponses peuvent contenir des erreurs.${h ? ' Vous pouvez à tout moment demander à parler à un membre de l’équipe.' : ''} Merci de ne pas partager d'informations sensibles (santé, coordonnées bancaires…).`,
+          mail: `Ce message a été rédigé avec l'aide d'une intelligence artificielle${h ? " et relu par un membre de l'équipe" : ''}.`,
+          voix: `Bonjour, vous êtes en ligne avec ${n}un assistant vocal automatisé (intelligence artificielle).${h ? ' Dites « conseiller » pour être mis en relation avec une personne.' : ''}`,
+          image: `Image générée par intelligence artificielle.`,
+        } as Record<string, string>
+      )[f.type] + '\n\n(AI Act art. 50 : l’information doit être donnée de façon claire et reconnaissable, au plus tard lors de la première interaction ou exposition. Pour les contenus générés, prévoir aussi le marquage technique lisible par machine côté fournisseur.)';
+    },
+  };
+  root.querySelectorAll<HTMLButtonElement>('[data-make]').forEach((b) =>
+    b.addEventListener('click', () => {
+      out.value = makers[b.dataset.make!]();
+      outWrap.hidden = false;
+    }),
+  );
+  root.querySelector('[data-copy]')!.addEventListener('click', () => navigator.clipboard.writeText(out.value));
+</script>

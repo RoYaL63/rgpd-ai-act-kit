@@ -1,0 +1,14 @@
+{
+  "name": "otterwise",
+  "owner": { "name": "Otterwise Solutions", "url": "https://github.com/RoYaL63" },
+  "metadata": { "description": "Skills Otterwise Solutions pour devs et intégrateurs" },
+  "plugins": [
+    {
+      "name": "rgpd-ai-act",
+      "source": "./plugin",
+      "description": "Conformité RGPD & AI Act pour applications et automatisations (n8n, Make, LLM) : audit, brief, build, registre des fournisseurs.",
+      "category": "compliance",
+      "keywords": ["rgpd", "gdpr", "ai-act", "cnil", "n8n", "make", "conformité"]
+    }
+  ]
+}

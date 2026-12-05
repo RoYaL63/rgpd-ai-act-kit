@@ -1,0 +1,39 @@
+---
+import vendors from '../data/vendors.json';
+const base = import.meta.env.BASE_URL;
+const b = (v: unknown) => (v === true ? ['ok', 'oui'] : v === false ? ['ko', 'non'] : v === 'variable' ? ['warn', 'variable'] : ['unk', '?']);
+const sorted = [...(vendors as any[])].sort((x, y) => String(x.categorie).localeCompare(String(y.categorie)) || x.nom.localeCompare(y.nom));
+---
+<div class="kit-tool">
+  <input id="vendor-filter" type="search" placeholder="Filtrer (nom, catégorie)…" style="padding:.4rem .6rem;border-radius:.4rem;border:1px solid var(--sl-color-gray-5);background:var(--sl-color-black);color:var(--sl-color-white)" />
+  <table id="vendor-table">
+    <thead>
+      <tr><th>Outil</th><th>Catégorie</th><th>DPA</th><th>UE possible</th><th>DPF</th><th>HDS</th><th>Entraîne sur vos données</th><th>Vérifié le</th></tr>
+    </thead>
+    <tbody>
+      {sorted.map((v) => {
+        const cells = [v.dpa?.disponible, v.hebergement?.residence_ue_possible, v.transferts?.dpf_certifie, v.hds?.certifie];
+        const t = b(v.entrainement_sur_donnees_client?.par_defaut);
+        // pour l'entraînement, « oui » est un signal négatif
+        const train = t[1] === 'oui' ? ['ko', 'oui'] : t[1] === 'non' ? ['ok', 'non'] : t;
+        return (
+          <tr data-search={`${v.nom} ${v.categorie} ${v.id}`.toLowerCase()}>
+            <td><a href={`${base}fournisseurs/${v.id}/`}>{v.nom}</a></td>
+            <td>{v.categorie}</td>
+            {cells.map((c) => { const [k, l] = b(c); return <td><span class={`kit-badge ${k}`}>{l}</span></td>; })}
+            <td><span class={`kit-badge ${train[0]}`}>{train[1]}</span></td>
+            <td>{String(v.verifie_le)}{v.fiabilite !== 'verifie' && <span class="muted"> ({v.fiabilite})</span>}</td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+  <p class="muted">DPF : EU-US Data Privacy Framework (transferts vers les États-Unis). HDS : certification Hébergeur de Données de Santé (France). « ? » : information non confirmée sur une source officielle.</p>
+</div>
+<script>
+  const f = document.getElementById('vendor-filter') as HTMLInputElement;
+  f?.addEventListener('input', () => {
+    const q = f.value.toLowerCase();
+    document.querySelectorAll<HTMLTableRowElement>('#vendor-table tbody tr').forEach((r) => (r.hidden = !r.dataset.search!.includes(q)));
+  });
+</script>

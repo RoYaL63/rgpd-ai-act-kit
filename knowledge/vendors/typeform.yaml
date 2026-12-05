@@ -1,0 +1,60 @@
+id: typeform
+nom: Typeform
+categorie: autre   # formulaires / enquêtes
+editeur: "Typeform SL"
+siege: Espagne (Barcelone)
+url: https://www.typeform.com
+noeuds:
+  n8n: ["n8n-nodes-base.typeformTrigger"]
+  make: ["typeform"]
+  domaines: ["api.typeform.com"]
+offres_examinees: ["Plans self-service", "Enterprise / Growth Custom (hébergement UE)", "Fonctions IA"]
+dpa:
+  disponible: true
+  url: https://www.typeform.com/legal/enterprise-dpa
+  modalite: "DPA Enterprise = annexe 10.1 du MEA, signé avec le contrat (mis à jour le 17 juillet 2026). Pour les plans self-service, le centre d'aide indique qu'aucun DPA séparé n'est à signer : les obligations RGPD figurent à la section 4 de la Privacy Policy. Un DPA sur mesure n'est possible qu'en Enterprise ou Growth Custom."
+hebergement:
+  regions: ["US – Virginie (par défaut)", "UE (option « EU data hosting »)"]
+  residence_ue_possible: true
+  details: "Hébergement AWS. Serveurs principaux en Virginie (US). L'hébergement UE n'existe qu'en Enterprise et Growth Custom. Plusieurs sous-traitants optionnels traitent les réponses aux US : OpenAI Ireland (IA, serveurs US), Google Cloud (IA de Research Flow), Alloy (intégrations), FullContact et ScaleStack (enrichissement), Mux (vidéo), LiveKit."
+transferts:
+  dpf_certifie: false       # aucune entrée « Typeform » dans la liste DPF le 2026-12-05 (éditeur européen) ; transferts vers sous-traitants US sous CCT
+  dpf_source: https://www.dataprivacyframework.gov/list
+  clauses_contractuelles_types: true
+hds:
+  certifie: false
+  details: "Absent de la liste HDS de l'ANS (consultée le 2026-12-05). Typeform indique être audité HIPAA, ce qui ne vaut pas HDS."
+entrainement_sur_donnees_client:
+  par_defaut: inconnu
+  details: "La FAQ IA indique que les données client et répondants ne servent pas à entraîner les modèles généralistes des fournisseurs IA tiers. Elle ne dit rien d'éventuels modèles propres à Typeform. Les conditions détaillées sont dans les « AI Services Terms » (non lues)."
+certifications: ["SOC 2 Type II", "ISO/IEC 27001:2022", "ISO/IEC 27017:2015", "ISO/IEC 27018:2019", "ISO/IEC 42001", "HIPAA (audit)"]
+sous_traitants_url: https://help.typeform.com/hc/en-us/articles/360029617191-What-other-companies-do-we-share-data-with
+conservation: "DPA Enterprise : à l'échéance, le client choisit suppression ou restitution ; supprimer le compte entraîne la suppression des données personnelles (§ 8)."
+points_attention:
+  - "Éditeur européen, mais par défaut les réponses sont hébergées aux US (Virginie) : l'hébergement UE est réservé aux offres Enterprise et Growth Custom."
+  - "Les fonctions optionnelles (IA, enrichissement de réponses, vidéo, SMS, intégrations natives) ajoutent des transferts US sous CCT."
+  - "L'enrichissement (FullContact, ScaleStack) complète l'email du répondant avec des données démographiques et professionnelles : c'est une collecte indirecte à justifier (base légale, information art. 14)."
+  - "Les formulaires collectent souvent plus que nécessaire (champs libres) : risque de données sensibles non prévues."
+recommandations:
+  - "Pour des formulaires grand public en France, viser l'hébergement UE ou réduire au minimum les données collectées."
+  - "Désactiver l'enrichissement et les fonctions IA si elles ne sont pas indispensables."
+  - "Ajouter la mention d'information RGPD (finalité, durée, droits, destinataires dont Typeform) directement dans le formulaire."
+  - "Dans le webhook n8n/Make (typeformTrigger), ne transmettre que les champs utiles et supprimer les réponses dans Typeform une fois traitées."
+  - "Ne pas créer de questionnaires de santé sur Typeform pour des patients français (pas HDS)."
+sources:
+  - titre: "Typeform – Enterprise Data Processing Agreement"
+    url: https://www.typeform.com/legal/enterprise-dpa
+  - titre: "Typeform – Do I have to sign a Data Processing Agreement (DPA)?"
+    url: https://help.typeform.com/hc/en-us/articles/360060666952
+  - titre: "Typeform – What happens to my data?"
+    url: https://help.typeform.com/hc/en-us/articles/360029581691
+  - titre: "Typeform – What other companies do we share data with? (sous-traitants)"
+    url: https://help.typeform.com/hc/en-us/articles/360029617191-What-other-companies-do-we-share-data-with
+  - titre: "Typeform – Security at Typeform"
+    url: https://help.typeform.com/hc/en-us/articles/360029259552-Security-at-Typeform
+  - titre: "Typeform – AI with Typeform FAQ"
+    url: https://help.typeform.com/hc/en-us/articles/33777155298708-AI-with-Typeform-FAQ
+  - titre: "ANS – Liste des hébergeurs certifiés HDS"
+    url: https://esante.gouv.fr/produits-services/cybersecurite/hds/liste-des-hebergeurs-certifies
+verifie_le: 2026-12-05
+fiabilite: partiel

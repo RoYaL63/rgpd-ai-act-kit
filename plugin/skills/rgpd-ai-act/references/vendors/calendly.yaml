@@ -1,0 +1,55 @@
+id: calendly
+nom: Calendly
+categorie: prise-de-rdv
+editeur: "Calendly LLC"
+siege: États-Unis
+url: https://calendly.com
+noeuds:
+  n8n: ["n8n-nodes-base.calendlyTrigger"]
+  make: ["calendly"]
+  domaines: ["api.calendly.com"]
+offres_examinees: ["Calendly (tous plans)", "Fonctions IA (assistant Callie, Notetaker)"]
+dpa:
+  disponible: true
+  url: https://calendly.com/legal/data-processing-addendum
+  modalite: "intégré aux Customer Terms ; le client est réputé avoir signé l'annexe I en acceptant les conditions (DPA en vigueur au 1er juin 2026)"
+hebergement:
+  regions: ["US"]
+  residence_ue_possible: false
+  details: "Le DPA indique un traitement aux États-Unis et dans d'autres juridictions. Les sous-traitants d'infrastructure (AWS, Google, Aiven, Cloudflare) sont listés aux US, Redis aux US et en Israël. Aucune option de résidence UE n'apparaît dans les documents consultés."
+transferts:
+  dpf_certifie: true        # Calendly LLC : EU-US, Swiss-US, UK Extension « Active » le 2026-12-05
+  dpf_source: https://www.dataprivacyframework.gov/list
+  clauses_contractuelles_types: true   # en secours si le DPF est invalidé : CCT module 2 + addendum UK
+hds:
+  certifie: false
+  details: "Absent de la liste HDS de l'ANS (consultée le 2026-12-05). La page sécurité ne mentionne pas HIPAA."
+entrainement_sur_donnees_client:
+  par_defaut: false
+  details: "Calendly déclare ne pas utiliser les données clients pour entraîner des modèles d'IA et interdire cet usage aux fournisseurs IA tiers. OpenAI (US) est sous-traitant pour les fonctions IA, les résumés du Notetaker et la conformité SMS ; Recall.ai (US) traite l'audio et la vidéo du Notetaker."
+certifications: ["SOC 2 Type 2", "SOC 3", "ISO/IEC 27001", "CSA STAR (auto-évaluation)", "PCI"]
+sous_traitants_url: https://calendly.com/help/calendly-sub-processors-gdpr-ccpa
+conservation: "Restitution ou destruction sécurisée à la résiliation ou sur demande, sauf obligation légale ; sinon conservation « aussi longtemps que raisonnablement nécessaire » aux finalités (annexe I du DPA). Pas de durée chiffrée pour les enregistrements du Notetaker."
+points_attention:
+  - "Hébergement 100 % US : les données des invités (nom, email, réponses aux questions de réservation) partent aux États-Unis sous DPF."
+  - "Les questions personnalisées du formulaire de réservation peuvent collecter des données sensibles (motif de consultation médicale, par exemple) : c'est interdit sans base article 9 et un hébergeur adapté."
+  - "Le Notetaker enregistre et transcrit des réunions via Recall.ai et OpenAI : il faut informer tous les participants, et souvent obtenir leur accord, avant d'enregistrer."
+  - "Le trigger n8n/Make reçoit l'invitee complet (email, réponses) : les logs d'exécution deviennent une copie."
+recommandations:
+  - "Limiter les questions du formulaire de réservation au strict nécessaire ; pas de champ « motif médical » pour un professionnel de santé."
+  - "Mentionner Calendly et le transfert US (DPF) dans l'information des personnes qui réservent."
+  - "Désactiver le Notetaker par défaut et prévoir un message d'information aux participants s'il est utilisé."
+  - "Dans le workflow n8n/Make, ne transmettre au CRM que les champs utiles et purger l'historique d'exécution."
+sources:
+  - titre: "Calendly – Data Processing Addendum"
+    url: https://calendly.com/legal/data-processing-addendum
+  - titre: "Calendly – Sub-processors (mis à jour le 20 août 2026)"
+    url: https://calendly.com/help/calendly-sub-processors-gdpr-ccpa
+  - titre: "Calendly – Security"
+    url: https://calendly.com/security
+  - titre: "Data Privacy Framework List (recherche « Calendly »)"
+    url: https://www.dataprivacyframework.gov/list
+  - titre: "ANS – Liste des hébergeurs certifiés HDS"
+    url: https://esante.gouv.fr/produits-services/cybersecurite/hds/liste-des-hebergeurs-certifies
+verifie_le: 2026-12-05
+fiabilite: verifie

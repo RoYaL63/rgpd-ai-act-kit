@@ -1,0 +1,25 @@
+{
+  "name": "rgpd-ai-act-kit",
+  "private": true,
+  "type": "module",
+  "description": "Kit de conformité RGPD & AI Act pour devs et automatisations — Otterwise Solutions",
+  "workspaces": [
+    "tools"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "npm test -w tools",
+    "site:dev": "npm run build && astro dev --root site",
+    "site:build": "npm run build && astro build --root site",
+    "veille": "python3 scripts/legal_texts.py check"
+  },
+  "devDependencies": {
+    "@astrojs/starlight": "^0.43.2",
+    "astro": "^7.4.14",
+    "yaml": "^2.9.1"
+  },
+  "bin": {
+    "rgpd-kit": "tools/src/cli.js"
+  },
+  "license": "MIT"
+}
