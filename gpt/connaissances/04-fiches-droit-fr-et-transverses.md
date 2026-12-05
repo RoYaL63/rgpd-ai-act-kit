@@ -262,6 +262,17 @@ Tri rapide d'un export de workflow ou d'un brief. La liste complète est dans «
   - l'ANS a publié la **procédure de certification des hébergeurs le 26 octobre 2026**, après deux webinaires (13 et 28 octobre 2026) ([DPO Partage](https://www.dpo-partage.fr/fiche-10-referentiel-cnil-ce-qui-change-hds-2-1-acces-pays-tiers/)) ;
   - numérotation des exigences dans le projet issu de la concertation : accès à distance depuis un pays tiers qualifié de transfert, soumis au chapitre V du RGPD (**exigence 29**) ; liste des lois extra-européennes pouvant contraindre un accès, avec mesures et risques résiduels, ou déclaration qu'il n'y en a pas (**exigences 23-2 et 23-3**) ; cartographie publiée des transferts et accès distants (**exigence 31**) ([Phinasoft, guide mis à jour le 4 novembre 2026](https://phinasoft.com/fr/guides/hds/referentiel-hds/) ; [DPO Partage](https://www.dpo-partage.fr/fiche-10-referentiel-cnil-ce-qui-change-hds-2-1-acces-pays-tiers/)) ;
   - la v2.1 exige la **transparence** sur les lois extra-européennes, pas l'**immunité** à la manière de SecNumCloud.
+  - tableau des changements v2.0 → v2.1 selon [BYCYB](https://bycyb.com/blog/news/hds-v2-1-ce-qui-change-pour-les-hebergeurs-de-donnees-de-sante/) (organisme de certification, article du 16 novembre 2026, non neutre) : sept exigences touchées, dont deux nouvelles, et l'activité 6 renommée :
+    - **activité 6** (sauvegarde) : ajoute la conservation « dans le cadre d'un archivage électronique », à reporter sur le certificat ;
+    - **EXI 19** : la clause sur les droits des personnes liste les droits des art. 15 à 21 RGPD (rédactionnel) ;
+    - **EXI 23-1** (ex-23) : le contrat informe de tout transfert hors UE/EEE, **accès à distance compris** ;
+    - **EXI 23-2** (nouvelle, reprend les ex-29 et 30) : le contrat cite les **lois extra-européennes** applicables, la décision d'adéquation ou, à défaut, les mesures et risques résiduels ; la liste des lois reste due même avec une décision d'adéquation ;
+    - **EXI 23-3** (nouvelle, reprend l'ex-31) : mention **expresse dans le contrat** de l'absence de soumission à une loi tierce imposant un transfert (avant : simple information sur le site) ;
+    - **EXI 28** : stockage dans l'EEE, renvoi à R.1111-9-1 (sans changement de fond) ;
+    - **EXI 29** : l'accès à distance hors EEE est un **transfert**, à indiquer au client dans le contrat ;
+    - **EXI 31** : cartographie publique des transferts, renvoi à R.1111-11 III.
+
+    BYCYB ne donne ni arrêté ni date de publication : au 16 novembre 2026, il rappelait seulement que l'ANS « l'annonçait pour octobre 2026 », et que la bascule des certificats v2.0 « dépendr[a] de l'arrêté d'approbation ».
 
   État au 5 décembre 2026 : **aucun arrêté d'approbation de la v2.1 au JO** (recherche Légifrance par titre). Le calendrier a glissé ; l'échéance réelle sera la publication de l'arrêté + 3 mois. Les nouveautés recoupent les clauses de R.1111-11 déjà applicables depuis le 26 septembre 2026 : exigez-les dès maintenant dans les contrats.
 - `DOCTRINE` **CNIL – référentiels santé** ([page CNIL](https://www.cnil.fr/fr/les-decisions-de-la-cnil/les-referentiels-et-methodologies-de-reference-sante)) :
@@ -385,6 +396,7 @@ Tri rapide d'un export de workflow ou d'un brief. La liste complète est dans «
 - CJUE C-21/23 Lindenapotheke : https://curia.europa.eu/juris/liste.jsf?num=C-21/23
 - CJUE C-184/20 OT : https://curia.europa.eu/juris/liste.jsf?num=C-184/20
 - EDPB, Guidelines 02/2026 on Anonymisation (consultation, juillet 2026) : https://www.edpb.europa.eu/public-consultations/guidelines-022026-on-anonymisation_en
+- BYCYB, HDS v2.1 : ce qui change (16 novembre 2026, source secondaire) : https://bycyb.com/blog/news/hds-v2-1-ce-qui-change-pour-les-hebergeurs-de-donnees-de-sante/
 
 ---
 
@@ -1352,7 +1364,7 @@ Textes reproduits depuis Légifrance (version en vigueur au 5 décembre 2026). L
 
 - **v2.0**, approuvée par l'arrêté du 26 avril 2024 (modifiant l'arrêté du 11 juin 2018), publié au JO n° 0113 du 16 mai 2024. Transition fixée à compter de cette publication : 6 mois pour les organismes de certification (16 novembre 2024) et **24 mois pour les hébergeurs déjà certifiés (16 mai 2026)**. Depuis le 16 mai 2026, seuls les certificats v2.0 sont valides ([FAQ ANS, mise à jour le 22 septembre 2026](https://esante.gouv.fr/faq/comment-sorganise-la-transition-avec-la-nouvelle-version-du-referentiel)).
 - **v2.1** : version « post concertation » mise en ligne par l'ANS ; ses nouveautés contractuelles recoupent les clauses du nouvel art. R.1111-11 (décret n° 2026-209, ci-dessous). Selon l'ANS ([actualité du 15 juillet 2026](https://esante.gouv.fr/actualites/referentiel-hds-v21-les-evolutions-anticiper-des-maintenant)), la publication était **prévue en octobre 2026**, avec une **entrée en application trois mois après publication** (« soit en décembre 2026 »). Ensuite, tous les audits (initial, surveillance, renouvellement) se feront selon la v2.1, **sans audit supplémentaire** : la conformité est contrôlée lors du prochain audit de surveillance ou de renouvellement. Changements annoncés : contrats (y compris déjà signés) indiquant l'absence de soumission à une loi extra-européenne imposant un transfert, ou décrivant le transfert vers un pays adéquat (motif, types de données, pays) ; l'accès distant est un transfert ; les tiers archiveurs agréés pour l'archivage numérique de données de santé doivent aussi être certifiés HDS.
-- **Statut juridique au 5 décembre 2026** : **aucun arrêté d'approbation de la v2.1 n'est publié au JO** (recherche Légifrance par titre « hébergement de données de santé », triée par date : derniers textes = décret n° 2026-209 et délibération CNIL n° 2025-098, JO du 26 mars 2026). Le calendrier ANS (publication octobre, application décembre 2026) a donc glissé : la v2.0 reste le référentiel opposable, et l'échéance v2.1 sera **publication de l'arrêté + 3 mois**. Pour vérifier : rechercher sur Légifrance un arrêté modifiant l'arrêté du 11 juin 2018, et consulter la page HDS de l'ANS.
+- **Statut juridique au 5 décembre 2026** : **aucun arrêté d'approbation de la v2.1 n'est publié au JO** (recherche Légifrance par titre « hébergement de données de santé », triée par date : derniers textes = décret n° 2026-209 et délibération CNIL n° 2025-098, JO du 26 mars 2026). Le calendrier ANS (publication octobre, application décembre 2026) a donc glissé : la v2.0 reste le référentiel opposable, et l'échéance v2.1 sera **publication de l'arrêté + 3 mois**. Pour vérifier : rechercher sur Légifrance un arrêté modifiant l'arrêté du 11 juin 2018, et consulter la page HDS de l'ANS. Le détail des exigences modifiées (EXI 23-1, 23-2, 23-3, 28, 29, 31, activité 6) est dans la fiche `donnees-sante-hds`.
 
 ---
 
