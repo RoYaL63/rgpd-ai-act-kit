@@ -5,6 +5,8 @@ domaine: droit-fr
 mis_a_jour: 2026-12-05
 articles: ["RGPD art. 4.15", "RGPD art. 9", "RGPD cons. 35", "RGPD cons. 53-54", "Loi Informatique et Libertés art. 6", "Loi Informatique et Libertés art. 44", "Loi Informatique et Libertés art. 64 à 77", "CSP art. L.1111-8", "CSP art. L.1115-1", "CSP art. R.1111-8-8", "CSP art. R.1111-9", "CSP art. R.1111-9-1", "CSP art. R.1111-10", "CSP art. R.1111-11"]
 sources:
+  - titre: "BYCYB – HDS v2.1 : ce qui change pour les hébergeurs (16 novembre 2026, source secondaire, organisme de certification)"
+    url: https://bycyb.com/blog/news/hds-v2-1-ce-qui-change-pour-les-hebergeurs-de-donnees-de-sante/
   - titre: "Légifrance – CSP art. L.1111-8 (version en vigueur depuis le 1er juillet 2025)"
     url: https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006685779
   - titre: "Légifrance – CSP art. R.1111-8-8"
@@ -131,6 +133,17 @@ Tri rapide d'un export de workflow ou d'un brief. La liste complète est dans «
   - l'ANS a publié la **procédure de certification des hébergeurs le 26 octobre 2026**, après deux webinaires (13 et 28 octobre 2026) ([DPO Partage](https://www.dpo-partage.fr/fiche-10-referentiel-cnil-ce-qui-change-hds-2-1-acces-pays-tiers/)) ;
   - numérotation des exigences dans le projet issu de la concertation : accès à distance depuis un pays tiers qualifié de transfert, soumis au chapitre V du RGPD (**exigence 29**) ; liste des lois extra-européennes pouvant contraindre un accès, avec mesures et risques résiduels, ou déclaration qu'il n'y en a pas (**exigences 23-2 et 23-3**) ; cartographie publiée des transferts et accès distants (**exigence 31**) ([Phinasoft, guide mis à jour le 4 novembre 2026](https://phinasoft.com/fr/guides/hds/referentiel-hds/) ; [DPO Partage](https://www.dpo-partage.fr/fiche-10-referentiel-cnil-ce-qui-change-hds-2-1-acces-pays-tiers/)) ;
   - la v2.1 exige la **transparence** sur les lois extra-européennes, pas l'**immunité** à la manière de SecNumCloud.
+  - tableau des changements v2.0 → v2.1 selon [BYCYB](https://bycyb.com/blog/news/hds-v2-1-ce-qui-change-pour-les-hebergeurs-de-donnees-de-sante/) (organisme de certification, article du 16 novembre 2026, non neutre) : sept exigences touchées, dont deux nouvelles, et l'activité 6 renommée :
+    - **activité 6** (sauvegarde) : ajoute la conservation « dans le cadre d'un archivage électronique », à reporter sur le certificat ;
+    - **EXI 19** : la clause sur les droits des personnes liste les droits des art. 15 à 21 RGPD (rédactionnel) ;
+    - **EXI 23-1** (ex-23) : le contrat informe de tout transfert hors UE/EEE, **accès à distance compris** ;
+    - **EXI 23-2** (nouvelle, reprend les ex-29 et 30) : le contrat cite les **lois extra-européennes** applicables, la décision d'adéquation ou, à défaut, les mesures et risques résiduels ; la liste des lois reste due même avec une décision d'adéquation ;
+    - **EXI 23-3** (nouvelle, reprend l'ex-31) : mention **expresse dans le contrat** de l'absence de soumission à une loi tierce imposant un transfert (avant : simple information sur le site) ;
+    - **EXI 28** : stockage dans l'EEE, renvoi à R.1111-9-1 (sans changement de fond) ;
+    - **EXI 29** : l'accès à distance hors EEE est un **transfert**, à indiquer au client dans le contrat ;
+    - **EXI 31** : cartographie publique des transferts, renvoi à R.1111-11 III.
+
+    BYCYB ne donne ni arrêté ni date de publication : au 16 novembre 2026, il rappelait seulement que l'ANS « l'annonçait pour octobre 2026 », et que la bascule des certificats v2.0 « dépendr[a] de l'arrêté d'approbation ».
 
   État au 5 décembre 2026 : **aucun arrêté d'approbation de la v2.1 au JO** (recherche Légifrance par titre). Le calendrier a glissé ; l'échéance réelle sera la publication de l'arrêté + 3 mois. Les nouveautés recoupent les clauses de R.1111-11 déjà applicables depuis le 26 septembre 2026 : exigez-les dès maintenant dans les contrats.
 - `DOCTRINE` **CNIL – référentiels santé** ([page CNIL](https://www.cnil.fr/fr/les-decisions-de-la-cnil/les-referentiels-et-methodologies-de-reference-sante)) :
@@ -254,3 +267,4 @@ Tri rapide d'un export de workflow ou d'un brief. La liste complète est dans «
 - CJUE C-21/23 Lindenapotheke : https://curia.europa.eu/juris/liste.jsf?num=C-21/23
 - CJUE C-184/20 OT : https://curia.europa.eu/juris/liste.jsf?num=C-184/20
 - EDPB, Guidelines 02/2026 on Anonymisation (consultation, juillet 2026) : https://www.edpb.europa.eu/public-consultations/guidelines-022026-on-anonymisation_en
+- BYCYB, HDS v2.1 : ce qui change (16 novembre 2026, source secondaire) : https://bycyb.com/blog/news/hds-v2-1-ce-qui-change-pour-les-hebergeurs-de-donnees-de-sante/
