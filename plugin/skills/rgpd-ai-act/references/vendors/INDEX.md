@@ -20,9 +20,9 @@ Correspondance pour l'audit automatique : types de nœuds n8n, préfixes de modu
 | [OpenAI](openai.yaml) | llm | oui | oui | non | non | non | 2026-12-05 | partiel |
 | [OVHcloud](ovhcloud.yaml) | autre | oui | oui | non | oui | non | 2026-12-05 | verifie |
 | [Scaleway](scaleway.yaml) | autre | oui | oui | non | oui | non | 2026-12-05 | partiel |
-| [Slack](slack.yaml) | autre | oui | oui | oui | ? | oui | 2026-12-05 | partiel |
+| [Slack](slack.yaml) | autre | oui | oui | oui | non | oui | 2026-12-05 | partiel |
 | [Stripe](stripe.yaml) | paiement | oui | non | oui | non | oui | 2026-12-05 | verifie |
-| [Supabase](supabase.yaml) | base-de-donnees | oui | oui | non | non | ? | 2026-12-05 | partiel |
+| [Supabase](supabase.yaml) | base-de-donnees | oui | oui | non | non | non | 2026-12-05 | partiel |
 | [Typeform](typeform.yaml) | autre | oui | oui | non | non | ? | 2026-12-05 | partiel |
 | [Zapier](zapier.yaml) | automatisation | oui | non | oui | non | variable | 2026-12-05 | verifie |
 

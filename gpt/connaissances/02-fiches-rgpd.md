@@ -252,6 +252,7 @@
 - La CNIL publie des **référentiels** et un guide qui donnent des durées de référence par secteur et par finalité.
 - La conservation **illimitée** ou « au cas où » est l'un des motifs de sanction les plus fréquents (Free Mobile 2026, KASPR 2024).
 - En automatisation, la donnée se **duplique** : historique d'exécutions, logs, fichiers temporaires, bases vectorielles, rétention chez le fournisseur LLM. **Chaque copie** a besoin d'une durée et d'une purge automatique.
+- **Organisme de formation** : pas de référentiel CNIL dédié. Repères : prospects 3 ans après le dernier contact ; preuves de réalisation d'une formation CPF 5 ans après son exécution ; pièces comptables 10 ans ; candidats non admis, durée courte à justifier (voir la matrice plus bas).
 
 ## Ce que disent les textes
 - `TEXTE` **Art. 5.1.e** : données conservées sous une forme permettant l'identification pendant une durée n'excédant pas celle nécessaire au regard des finalités. Une conservation plus longue n'est admise que pour l'archivage dans l'intérêt public, la recherche ou la statistique (art. 89), avec des garanties.
@@ -260,16 +261,20 @@
 - `TEXTE` **Art. 17.1.a** : droit à l'effacement lorsque les données ne sont plus nécessaires.
 - `TEXTE` **Art. 25.2** : protection des données **par défaut**. Par défaut, seules les données nécessaires sont traitées, y compris pour leur durée de conservation.
 - `TEXTE` **Obligations légales françaises** (exemples) : pièces comptables, **10 ans** (C. com., art. L.123-22) ; prescription civile de droit commun, **5 ans** (C. civ., art. 2224), qui justifie souvent l'archivage intermédiaire des contrats.
+- `TEXTE` **Formation professionnelle, contrôle** : l'organisme de formation doit présenter aux agents de contrôle les pièces établissant l'origine des fonds reçus et la nature et la réalité des dépenses (C. trav., art. L.6362-5). Le texte **ne fixe pas de durée** de conservation. L'art. R.6351-17 fixe, pour l'**administration**, la conservation des données de la déclaration d'activité (durée de validité + 4 ans) et du **bilan pédagogique et financier (4 ans)** « pour les besoins du contrôle » de l'art. L.6361-2 : c'est un indice de l'horizon de contrôle, pas une obligation qui pèse sur l'organisme.
+- `TEXTE` (contractuel) **CPF / Mon Compte Formation** : l'organisme référencé conserve « tout document et pièce de nature à justifier de la réalité de la formation pendant une période de 5 (cinq) ans à compter de l'exécution de la formation » (CG Mon Compte Formation V16, oct. 2026, art. 7.3). La Caisse des dépôts peut demander ces pièces pendant 5 ans, et elles doivent permettre d'identifier le stagiaire (CP organismes de formation V16, art. 5.1.2). Ce sont des conditions d'utilisation de la plateforme, pas une loi, mais elles s'imposent à l'organisme référencé.
 
 ## Doctrine (CNIL, EDPB, CJUE)
 - `DOCTRINE` **CNIL, durées de référence** (guide et référentiels, à vérifier par secteur) :
-  - **Prospects** : 3 ans à compter de la collecte ou du dernier contact émanant du prospect.
+  - **Prospects** : 3 ans à compter de la collecte ou du dernier contact émanant du prospect (une demande de documentation, un clic dans un e-mail ; la simple ouverture d'un e-mail ne compte pas). À l'échéance, on peut redemander à la personne ; sans réponse positive et explicite, on supprime ou on archive (référentiel « gestion des activités commerciales »). Ce référentiel indique qu'il n'a pas vocation à encadrer les **établissements de santé ou d'éducation**.
   - **Clients** : durée de la relation commerciale. Prospection des anciens clients : 3 ans après la fin de la relation.
-  - **Candidats non retenus** : 2 ans maximum après le dernier contact (référentiel recrutement), sauf opposition du candidat.
+  - **Candidats à un emploi non retenus** (référentiel RH publié le 2 avril 2026, mis à jour le 20 mai 2026) : en base active, le temps de la procédure de recrutement ; puis, à des fins de preuve contre une éventuelle action en discrimination, **archivage intermédiaire de 5 ans** à compter de la date où le poste a été pourvu (C. trav., art. L.1134-5, présenté par la CNIL comme une obligation). **Vivier de CV** : jusqu'à **2 ans** après le dernier contact, seulement si le profil intéresse l'employeur et sauf opposition, ou avec l'accord du candidat (recommandation).
   - **Traceurs (cookies)** : durée de vie de 13 mois maximum. Données de mesure d'audience exemptées conservées 25 mois maximum. Choix de consentement conservé 6 mois (recommandation).
   - **Journaux (logs)** : de 6 mois à 1 an en principe (recommandation journalisation 2021).
   - **Vidéosurveillance** : quelques jours, 1 mois au maximum.
   - **Données de carte bancaire** : supprimées après la transaction, sauf archivage pour une éventuelle contestation (13 mois, ou 15 mois en cas de débit différé) ou accord exprès pour faciliter les paiements ultérieurs.
+- `DOCTRINE` **Pas de référentiel CNIL dédié à la formation ou à l'enseignement** : au 2026-12-05, la page CNIL des durées de conservation propose des référentiels pour la santé, la recherche en santé, le social et médico-social, les cabinets médicaux et la gestion RH, mais aucun pour les organismes de formation, les CFA ou les écoles. Il faut donc combiner le référentiel RH (alternance, recrutement), le référentiel commercial (prospects), les textes de la formation professionnelle et le guide pratique CNIL.
+- `DOCTRINE` **Notice officielle du contrat d'apprentissage** (ministère du Travail, notice 51649#09 du Cerfa 10103) : le Cerfa est conservé par l'**employeur** (original signé) et par l'**OPCO** ou l'entité chargée du dépôt (version dématérialisée) pendant **5 ans à compter de sa conclusion** ; pour les contrats conclus entre le 1er juillet 2020 et le 31 décembre 2023 (financements européens NextGenerationEU), **jusqu'au 31 décembre 2031**. La notice ne fixe pas de durée pour le CFA.
 - `DOCTRINE` **CJUE C-446/21 Schrems c. Meta (4 oct. 2024)** : conserver et utiliser **sans limite de durée** toutes les données d'un utilisateur à des fins publicitaires viole le principe de minimisation (et de limitation).
 - `DOCTRINE` **CNIL, sanction Free Mobile (janv. 2026)** : conservation excessive des données d'anciens abonnés, sans tri pour ne garder que ce qu'exige la comptabilité. La CNIL a ordonné un tri et une purge dans un délai de 6 mois.
 - `DOCTRINE` **CNIL, sanction KASPR (déc. 2024)** : renouvellement **automatique** de la durée de conservation (relancée lors des mises à jour des données) jugé contraire à l'art. 5.1.e. La CNIL a enjoint d'y mettre fin.
@@ -278,6 +283,10 @@
 - `INTERPRÉTATION` **Historique d'exécutions n8n ou Make** : c'est un traitement à part entière (débogage, preuve). Une durée courte (7 à 30 jours) est généralement proportionnée. Au-delà, il faut une justification documentée.
 - `INTERPRÉTATION` **Bases vectorielles (RAG)** : les chunks issus de documents ou de conversations doivent suivre la durée des données sources. Supprimer la source sans supprimer les embeddings ne suffit pas.
 - `ZONE GRISE` **Rétention chez le fournisseur LLM** (par exemple pour la surveillance des abus, ou une conservation imposée par une procédure judiciaire aux États-Unis) : elle échappe en partie au contrôle du client. Une lecture suffisante consiste à documenter cette rétention dans le DPA et l'information, et à choisir des options de rétention nulle ou réduite quand elles existent. Une lecture plus stricte exclut l'outil pour les données sensibles. Voir les fiches `vendors`.
+- `ZONE GRISE` **Prospects d'un organisme de formation ou d'une école** : le référentiel commercial exclut les « établissements d'éducation ». Lecture 1 : un organisme de formation continue n'est pas un établissement d'éducation, le référentiel s'applique. Lecture 2 : il n'est qu'un repère pour tous. Dans les deux cas, **3 ans après le dernier contact émanant de la personne** reste la durée de référence défendable ; plus long demande une justification.
+- `INTERPRÉTATION` **Candidats à une formation non admis** : aucune durée n'est fixée par un texte ou par la CNIL. Le référentiel RH vise le recrutement à un emploi, pas l'admission en formation. Lecture raisonnable : base active jusqu'à la réponse au candidat (et la fin de la session d'admission) ; ensuite, une trace minimale de la décision (identité, date, motif) en archivage intermédiaire pour se défendre en cas de contestation ou d'accusation de discrimination, dans la limite de la prescription applicable (à déterminer ; la prescription civile de droit commun est de 5 ans) ; vivier pour une session suivante seulement avec l'accord du candidat, 2 ans au plus par analogie avec le référentiel RH.
+- `ZONE GRISE` **Horizon des contrôles de la formation professionnelle** : le Code du travail impose de présenter les pièces (L.6362-5) sans fixer de durée. La période sur laquelle un contrôle peut porter n'a **pas pu être vérifiée** dans un texte en vigueur (une modification législative de 2026 est évoquée par des sources secondaires non consultées). En attendant, la règle la plus longue connue pour les pièces de réalisation est celle du CPF (5 ans), et les pièces comptables relèvent des 10 ans du Code de commerce.
+- `ZONE GRISE` **Qualiopi** : le certificat est valable 3 ans, avec un audit de surveillance en cours de cycle. Aucune durée de conservation des preuves n'a été trouvée dans le référentiel national qualité ; **à vérifier** auprès du certificateur. Lecture prudente : garder les preuves au moins sur le cycle de certification en cours, sans aller au-delà des autres durées applicables.
 - `ZONE GRISE` **Sauvegardes** : on ne purge pas immédiatement chaque sauvegarde. Il faut documenter le cycle de rotation, et une donnée restaurée doit être re-purgée.
 
 ## Concrètement pour un dev / une automatisation
@@ -289,6 +298,29 @@
 - **LLM** : préférer les options sans rétention ou avec une rétention minimale, ne pas stocker les prompts complets dans les logs applicatifs, et purger l'historique des conversations du chatbot selon une durée définie.
 - **Non conforme** : un Google Sheet « tous les leads depuis 2019 » alimenté par Zapier, sans aucune suppression.
 
+### Organisme de formation, CFA, école : matrice de départ
+
+À adapter et à documenter dans le registre. « Fin de formation » = date de la dernière session ou de la sortie du stagiaire.
+
+| Catégorie | Base active | Archivage intermédiaire | Fondement | Certitude |
+|---|---|---|---|---|
+| **Demande d'information / prospect** (formulaire de contact, brochure, webinaire) | 3 ans après la collecte ou le dernier contact émanant de la personne | Non, sauf preuve d'une opposition (liste d'opposition) | CNIL, référentiel gestion des activités commerciales | `DOCTRINE` (`ZONE GRISE` pour une école : référentiel non applicable aux établissements d'éducation) |
+| **Candidat à une formation non admis** | Jusqu'à la réponse et la clôture de la session d'admission | Trace minimale de la décision pendant le délai de prescription retenu (à justifier) | RGPD art. 5.1.e ; aucune durée spécifique trouvée | `INTERPRÉTATION` |
+| **Candidat non admis, vivier** (pour une prochaine session) | 2 ans max après le dernier contact, avec accord | — | Par analogie avec le référentiel RH (vivier de CV) | `INTERPRÉTATION` |
+| **Candidat admis** → devient stagiaire ou apprenti | Le dossier de candidature bascule dans le dossier du stagiaire ; supprimer les pièces inutiles à la formation (ex. lettre de motivation) | Voir lignes suivantes | RGPD art. 5.1.c et 5.1.e | `INTERPRÉTATION` |
+| **Stagiaire, dossier administratif** (identité, coordonnées, convention ou contrat, financement) | Durée de la formation + délivrance des attestations | Jusqu'à la plus longue des durées de preuve applicables (ci-dessous), en accès restreint | Finalité ; obligations de preuve | `INTERPRÉTATION` |
+| **Stagiaire CPF : preuves de réalisation** (émargements, attestations d'assiduité, preuves de connexion, évaluations, accompagnement) | Durée de la formation | **5 ans à compter de l'exécution** de la formation | CG Mon Compte Formation V16, art. 7.3 ; CP OF V16, art. 5.1.2 | `TEXTE` (contractuel) |
+| **Stagiaire financé par un OPCO, France Travail, une région** | Durée de la formation | Selon les conditions de prise en charge de chaque financeur | Conventions et conditions générales des financeurs, non vérifiées ici | **À vérifier** |
+| **Pièces présentées en cas de contrôle de l'État** (origine des fonds, réalité des dépenses et des actions) | — | Pas de durée fixée par L.6362-5 ; période de contrôle à vérifier ; l'administration conserve le BPF 4 ans (R.6351-17) | C. trav., art. L.6362-5, R.6351-17 | `TEXTE` (obligation de présenter) / `ZONE GRISE` (durée) |
+| **Factures, conventions de formation, pièces comptables** | — | **10 ans** (en ne gardant que les données utiles à la comptabilité) | C. com., art. L.123-22 | `TEXTE` |
+| **Apprenti : Cerfa du contrat d'apprentissage** | Durée du contrat | Employeur et OPCO : **5 ans** après la conclusion ; contrats du 1.7.2020 au 31.12.2023 : jusqu'au **31.12.2031** | Notice officielle 51649#09 | `DOCTRINE` (durée du CFA : **à vérifier**) |
+| **Candidat à un contrat d'apprentissage non retenu par l'entreprise** (côté employeur) | Durée du recrutement | **5 ans** après que le poste a été pourvu (preuve, discrimination) | CNIL, référentiel RH ; C. trav., art. L.1134-5 | `DOCTRINE` |
+| **Preuves Qualiopi** (indicateurs, questionnaires de satisfaction, réclamations) | Cycle de certification (3 ans) | À vérifier auprès du certificateur | Référentiel national qualité (aucune durée trouvée) | `ZONE GRISE` |
+| **NIR** (si et seulement si une finalité autorisée existe) | Le temps de la transmission prévue | Aucun stockage hors du dossier où le texte l'impose | Décret 2019-341 ; voir fiche `donnees-sensibles` | `TEXTE` / `INTERPRÉTATION` |
+
+- **Démarchage CPF** : pour les formations éligibles au CPF, la prospection par téléphone, e-mail ou réseaux sociaux pour collecter des données ou obtenir une inscription est **interdite** (C. trav., art. L.6323-8-1, rappelé par les CP organismes de formation V16, art. 3.3.1). Un fichier de prospects « CPF » alimenté par de l'achat de leads ou du scraping est un signal fort.
+- **Automatisation** : un champ `statut` (prospect, candidat, admis, non admis, stagiaire, ancien stagiaire, apprenti) et des dates (`dernier_contact_at`, `decision_at`, `fin_formation_at`) sont indispensables pour que le workflow de purge sache quelle règle appliquer.
+
 ## Signaux d'alerte à repérer dans un audit
 - Politique de confidentialité avec « aussi longtemps que nécessaire » sans critère, ou « indéfiniment », ou aucune durée.
 - Workflow JSON : aucun Schedule Trigger de purge ; `saveDataSuccessExecution: "all"` sans purge ; nœuds `append` vers un tableur sans suppression symétrique.
@@ -297,6 +329,8 @@
 - Renouvellement automatique de la durée à chaque mise à jour technique de l'enregistrement (cas KASPR).
 - Anciens clients et prospects mélangés sans statut, ce qui rend la purge impossible.
 - Brief : « on garde tout, ça pourra servir pour entraîner un modèle plus tard ».
+- Organisme de formation : candidats non admis conservés sans limite « pour les relancer à la prochaine session » ; anciens stagiaires relancés commercialement 10 ans après la formation ; même durée appliquée à tout le dossier du stagiaire (lettre de motivation, justificatifs) alors que seules les preuves de réalisation et les pièces comptables justifient une longue conservation.
+- Politique de confidentialité d'un organisme de formation qui invoque « Qualiopi » ou « les financeurs » pour une durée illimitée, sans citer de durée.
 
 ## Questions à poser pour trancher
 1. Quelle est la finalité, et à quel moment est-elle atteinte ?
@@ -305,6 +339,7 @@
 4. Où se trouvent toutes les copies (logs, exécutions, sauvegardes, embeddings, prestataires) ?
 5. La purge est-elle automatisée, journalisée et testée ?
 6. L'anonymisation est-elle réelle (voir fiche `minimisation-pseudonymisation`) ou s'agit-il d'une simple pseudonymisation ?
+7. Formation : quels financeurs (CPF, OPCO, France Travail, région, fonds européens) et quelles conditions de prise en charge imposent une durée de conservation des preuves ? L'organisme est-il un CFA (Cerfa, contrats) ?
 
 ## Sources
 - RGPD, art. 5.1.e, 13, 17, 25, 30 : https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32016R0679
@@ -313,6 +348,13 @@
 - CNIL, cookies : https://www.cnil.fr/fr/cookies-et-autres-traceurs
 - CNIL, sanction Free : https://www.cnil.fr/fr/sanction-free-2026 ; sanction KASPR : https://www.cnil.fr/fr/aspiration-de-donnees-sanction-de-240-000-euros-lencontre-de-la-societe-kaspr
 - CJUE C-446/21 : https://curia.europa.eu/juris/liste.jsf?num=C-446/21
+- CNIL, référentiel durées de conservation RH (2 avril 2026, mis à jour le 20 mai 2026) : https://www.cnil.fr/sites/default/files/2026-04/referentiel_durees_de_conservation_gestion_des_ressources_humaines.pdf
+- CNIL, référentiel gestion des activités commerciales : https://www.cnil.fr/sites/default/files/atoms/files/referentiel_traitements-donnees-caractere-personnel_gestion-activites-commerciales.pdf
+- CNIL, liste des référentiels de durées (consultée le 2026-12-05) : https://www.cnil.fr/fr/passer-laction/les-durees-de-conservation-des-donnees
+- Mon Compte Formation, CG V16 (art. 7.3) : https://of.moncompteformation.gouv.fr/espace-public/sites/of/files/2026-10/Conditions-generales-d'utilisation_V16.pdf ; CP organismes de formation V16 (art. 3.3.1, 5.1.2) : https://of.moncompteformation.gouv.fr/espace-public/sites/of/files/2026-10/Conditions-particulieres-of_V16.pdf
+- Notice du contrat d'apprentissage 51649#09 : https://www.formulaires.service-public.gouv.fr/cerfas/10103/notice/51649
+- Code du travail, L.6362-5 : https://code.travail.gouv.fr/code-du-travail/l6362-5 ; R.6351-17 : https://code.travail.gouv.fr/code-du-travail/r6351-17
+- DREETS Pays de la Loire, fiche Qualiopi (validité 3 ans) : https://pays-de-la-loire.dreets.gouv.fr/sites/pays-de-la-loire.dreets.gouv.fr/IMG/pdf/qualiopi.pdf
 
 ---
 
@@ -396,6 +438,7 @@
 - Une donnée **qui permet de déduire** une information sensible est elle-même sensible (CJUE C-184/20, C-252/21). C'est déterminant pour les LLM qui classent, résument ou profilent.
 - Les données relatives aux **condamnations et infractions** (art. 10) ne peuvent être traitées que sous le contrôle de l'autorité publique ou dans les cas prévus par la loi (en France : loi I&L art. 46).
 - Le **NIR** (numéro de sécurité sociale) n'est pas une donnée « sensible » au sens de l'art. 9, mais la France l'encadre strictement : son usage n'est permis que dans les cas listés par le décret cadre n° 2019-341.
+- **Formation professionnelle** : le décret autorise le NIR pour des finalités précises (CPF, contrats d'apprentissage et de professionnalisation, paie). Les **OPCO** peuvent le collecter ; un **organisme de formation** seulement pour le partage d'informations du système d'information du CPF ; les **CFA** ne sont pas cités. Jamais dans un formulaire de contact ou de pré-inscription.
 - **Santé** : l'hébergement de données de santé pour le compte d'un tiers impose en France un hébergeur certifié **HDS** (CSP art. L.1111-8).
 - Le traitement de données sensibles à grande échelle déclenche en principe une **AIPD** (art. 35.3.b).
 
@@ -409,19 +452,31 @@
 - `TEXTE` **Loi I&L art. 46** : liste limitative des personnes autorisées à traiter ces données (juridictions, auxiliaires de justice, victimes pour la défense de leurs droits, etc.).
 - `TEXTE` **Loi I&L art. 30** (ancien art. 22 avant la renumérotation de 2019) : le traitement du NIR est autorisé par décret en Conseil d'État pris après avis de la CNIL. C'est l'objet du décret cadre n° 2019-341, qui liste par secteur les responsables et les finalités autorisés (protection sociale, santé, travail, fiscalité, etc.).
 
+### NIR et formation professionnelle (décret 2019-341, art. 2, C)
+
+Lecture de la version consolidée sur Légifrance (consultée le 2026-12-05 ; dernière modification de l'art. 2 signalée : décret n° 2025-1366 du 26 décembre 2025). La partie C couvre « l'insertion, le travail et l'emploi du secteur privé et du secteur public ».
+- `TEXTE` **C, 1°** : les **employeurs** (et leurs tiers déclarants) pour les déclarations sociales et la paie. L'employeur d'un **apprenti** ou d'un salarié en formation traite donc son NIR à ce titre, comme pour tout salarié.
+- `TEXTE` **C, 12° (compte personnel de formation)** : finalités = mise en œuvre du CPF, connexion à son système d'information et partage d'informations prévu à l'**art. L.6353-10** du Code du travail. Responsables cités, notamment : services de l'État chargés de la formation professionnelle, ministères et organismes **certificateurs**, **Caisse des dépôts**, **France compétences**, « les **organismes de formation** » (pour le partage d'informations de l'art. L.6353-10 et l'alimentation du passeport de prévention, art. L.4141-5), organismes paritaires agréés de l'**art. L.6332-1** (c'est-à-dire les **OPCO** : « Les organismes paritaires agréés sont dénommés "opérateurs de compétences" »), régions, opérateurs du conseil en évolution professionnelle, **France Travail**, Cap emploi, missions locales, employeurs publics, CNFPT.
+- `TEXTE` **C, 25° (alternance)** : gestion, contrôle et prise en charge financière des **contrats d'apprentissage et de professionnalisation**. Responsables cités : services de l'État chargés de la formation professionnelle, **OPCO** (art. L.6332-1), CNFPT. Les **centres de formation d'apprentis ne sont pas cités**, ni au 25° ni ailleurs dans l'art. 2 (selon notre lecture de la version consolidée).
+- `TEXTE` **Art. L.6353-10 C. trav.** : les organismes de formation informent les financeurs du début, des interruptions et de la fin des formations, via le système d'information du CPF. L'article ne mentionne pas le NIR lui-même : c'est le décret cadre qui autorise son usage pour ce partage.
+
 ## Doctrine (CNIL, EDPB, CJUE)
 - `DOCTRINE` **CJUE C-184/20 OT (1er août 2022)** : des données qui permettent de **déduire indirectement** une information sensible (le nom du conjoint ou du partenaire révélant l'orientation sexuelle) relèvent de l'art. 9.
 - `DOCTRINE` **CJUE C-252/21 Meta (4 juil. 2023)** : collecter des données de navigation sur des sites ou applications qui révèlent une information sensible (site de rencontre, parti politique, application de santé) est un traitement de données sensibles, **même si l'information n'est pas exacte et même si le responsable n'a pas l'intention de l'exploiter**. Visiter un site ou cliquer sur un bouton ne revient pas à rendre **manifestement publiques** ses données.
 - `DOCTRINE` **CJUE C-21/23 Lindenapotheke (4 oct. 2024)** : les informations saisies lors de la commande en ligne de médicaments réservés aux pharmacies (même sans ordonnance) sont des données de santé.
 - `DOCTRINE` **CJUE C-446/21 Schrems c. Meta (4 oct. 2024)** : une personne qui évoque publiquement son orientation sexuelle la rend « manifestement publique ». Cela n'autorise pas pour autant le traitement d'autres données sensibles la concernant, collectées ailleurs, à des fins publicitaires.
 - `DOCTRINE` **CNIL, biométrie** : sur le lieu de travail, règlement type de 2019, avec une préférence pour les dispositifs où le gabarit reste sous le contrôle de la personne (badge, téléphone). Un dispositif biométrique doit être justifié par une nécessité de sécurité renforcée, pas par la simple commodité.
-- `DOCTRINE` **CNIL, NIR** : tout usage hors des cas du décret cadre (ou d'un autre texte) est interdit. Le NIR est une donnée « hautement personnelle », ce qui compte parmi les critères d'AIPD.
+- `DOCTRINE` **CNIL, NIR** : tout usage hors des cas du décret cadre (ou d'un autre texte) est interdit. Le NIR est une donnée « hautement personnelle », ce qui compte parmi les critères d'AIPD. Aucune publication CNIL spécifique aux organismes de formation ou aux CFA n'a été trouvée au 2026-12-05.
+- `DOCTRINE` **Notice officielle du contrat d'apprentissage** (ministère du Travail, notice 51649#09) : « Les OPCO et les services de l'Etat chargés de la formation professionnelle sont habilités à collecter le NIR » ; il est transmis en 13 chiffres, **sans la clé**. La notice rappelle que ces traitements sont encadrés par le décret 2019-341 modifié.
+- `TEXTE` (contractuel) **Mon Compte Formation** : l'organisme de formation référencé s'engage à ne pas demander au titulaire du compte, ni laisser ses sous-traitants lui demander, **son numéro de sécurité sociale**, ses identifiants Mon Compte Formation ou FranceConnect+, ni la validation d'une connexion FranceConnect+ (CP organismes de formation V16, oct. 2026, art. 3.3.1).
 
 ## Interprétation et zones grises
 - `INTERPRÉTATION` **Classification par LLM** : demander à un modèle de détecter un « risque de burn-out » dans des e-mails RH, l'« état de santé » d'un client à partir de tickets de support, ou l'« appartenance syndicale » à partir de messages Slack crée des données sensibles par **inférence**. Il faut alors une exception de l'art. 9.2, sinon c'est interdit, et une AIPD.
 - `INTERPRÉTATION` **CV et lettres de motivation** : ils contiennent souvent photo, nationalité, handicap (RQTH), religion implicite. Les envoyer à un LLM pour tri n'est pas en soi interdit, mais il faut minimiser (retirer les champs sensibles avant l'appel) et interdire au modèle d'en tenir compte.
 - `ZONE GRISE` **Photos de profil et reconnaissance faciale** : une photo est une donnée ordinaire tant qu'elle ne passe pas par un traitement technique d'identification. Utiliser un modèle de vision qui compare des visages fait basculer en biométrie (art. 9). Décrire une image (« une personne souriante ») reste ordinaire, mais déduire l'origine ou la religion la rend sensible.
 - `ZONE GRISE` **Données sensibles « résiduelles » dans un corpus d'entraînement** : aucune exception spécifique n'existe dans le droit en vigueur. **Réforme en cours, non adoptée au 2026-12-05** : le « Digital Omnibus » (COM(2025) 837) prévoit une dérogation pour les données sensibles résiduelles dans le développement et l'exploitation de l'IA, ainsi qu'une exception pour la vérification biométrique sous le seul contrôle de la personne. Le mandat du Conseil (21 oct. 2026) restreint ces exceptions : données résiduelles incidentes dont l'effacement est techniquement impossible ou disproportionné, vérification biométrique « un pour un » seulement. Le Parlement n'a pas encore arrêté sa position.
+- `INTERPRÉTATION` **Qui peut collecter le NIR en formation** : l'**OPCO**, oui (C 12° et 25°) ; en pratique, les OPCO l'exigent pour les demandes de prise en charge (OPCO EP : obligatoire depuis le 17 février 2022) et le transmettent à la plateforme publique AGORA (selon OPCO Mobilités, conservation de 3 ans maximum dans AGORA). L'**organisme de formation**, seulement pour le partage d'informations du système d'information du CPF (et le passeport de prévention) : pas pour sa gestion commerciale, son CRM ou son LMS. Pour une inscription via **Mon Compte Formation / EDOF**, il n'a pas à le demander, et les conditions de la Caisse des dépôts le lui interdisent. L'**employeur**, au titre de la paie (C 1°) ; il renseigne aussi le NIR de l'apprenti dans le Cerfa transmis à l'OPCO, l'OPCO étant l'organisme habilité à le collecter selon la notice.
+- `ZONE GRISE` **CFA qui remplit ou transmet le Cerfa pour l'employeur** : le CFA n'est pas cité dans le décret. Lecture 1 : il agit pour le compte de l'employeur (ou de l'OPCO) et peut manipuler le NIR **uniquement** dans ce flux, comme sous-traitant, sans le conserver pour ses propres besoins. Lecture 2 : sans mention dans le décret, il ne devrait pas le collecter du tout, l'employeur saisissant lui-même le NIR. Dans les deux cas, le NIR ne doit pas être enregistré dans le dossier scolaire ni dans l'outil de gestion du CFA. **À vérifier** avec l'OPCO et le DPO.
 - **AI Act** : certaines pratiques biométriques sont **interdites** depuis le 2 février 2025 (catégorisation biométrique déduisant les opinions politiques, la religion ou l'orientation sexuelle ; reconnaissance des émotions au travail et à l'école). Voir les fiches AI Act.
 
 ## Concrètement pour un dev / une automatisation
@@ -429,6 +484,11 @@
 - **Prompt système** : interdire les inférences sensibles (« ne déduis jamais la santé, la religion, l'origine ou l'orientation sexuelle »). Ce n'est **pas suffisant seul**, il faut aussi minimiser en amont.
 - **Santé** : un cabinet médical qui automatise ses rappels de rendez-vous traite des données de santé (le motif de consultation, voire la spécialité, révèle l'état de santé). Il faut des outils hébergés chez un **hébergeur HDS** si les données sont hébergées pour le compte du cabinet, un DPA, un chiffrement et une AIPD si c'est à grande échelle.
 - **NIR** : ne jamais le collecter dans un formulaire générique, un CRM ou un tableur. Hors paie et déclarations sociales (cas prévus par le décret cadre), c'est presque toujours interdit.
+- **NIR dans un organisme de formation ou un CFA** :
+  - **Formulaire de contact, de pré-inscription ou de candidature : pas de champ NIR.** Aucune finalité autorisée n'existe à ce stade.
+  - Le demander **au seul moment** où une finalité autorisée l'exige (transmission prévue au système d'information du CPF, dossier de prise en charge OPCO, Cerfa transmis par l'employeur), et **uniquement** dans l'outil qui fait cette transmission.
+  - Stockage restreint : champ chiffré, accès réservé à 1 ou 2 personnes habilitées, exclu des exports, des e-mails, des journaux d'exécution n8n ou Make, des Google Sheets et de tout appel à un LLM ; suppression dès que la finalité est atteinte (voir fiche `conservation`).
+  - Format attendu dans le Cerfa d'apprentissage : 13 chiffres sans la clé (la regex ci-dessus vise le format complet à 15 chiffres ; prévoir aussi la variante à 13 chiffres pour la détection).
 - **Condamnations** : un workflow de « vérification de casier » ou d'agrégation de décisions de justice nominatives par un acteur privé non autorisé est **non conforme** (art. 10, loi I&L art. 46).
 - **Non conforme** : une extension de prospection qui tague les leads selon leur « religion probable » d'après le prénom.
 
@@ -440,24 +500,29 @@
 - Pixels publicitaires sur des pages de santé, de mutuelle, de site de rencontre, d'association religieuse ou de parti (C-252/21).
 - Brief : « scorer les salariés à risque d'absentéisme », « identifier les personnes fragiles », « vérifier le casier des candidats ».
 - Une ligne de registre où la colonne « données sensibles » vaut « non » alors que l'activité est médicale, sociale ou RH.
+- Organisme de formation ou CFA : champ « n° de sécurité sociale » dans un formulaire de contact, de pré-inscription ou de candidature ; NIR dans le CRM, le LMS ou un export Excel des stagiaires ; Cerfa d'apprentissage (PDF avec NIR) stocké dans un Drive partagé ou envoyé par e-mail ; démarcheur ou script de vente qui demande le numéro de sécurité sociale pour « vérifier les droits CPF ».
 
 ## Questions à poser pour trancher
 1. Une donnée traitée, ou **déductible** par le traitement (y compris par le LLM), relève-t-elle de l'art. 9.1 ou de l'art. 10 ?
 2. Quelle exception de l'art. 9.2 s'applique, et quelle base de l'art. 6 l'accompagne ?
 3. Si c'est le consentement : est-il **explicite** et vraiment libre (pas dans un cadre RH) ?
 4. Les données de santé sont-elles hébergées pour le compte d'un tiers ? Si oui, l'hébergeur est-il certifié HDS ?
-5. Le NIR est-il utilisé ? L'usage figure-t-il dans le décret cadre ?
+5. Le NIR est-il utilisé ? L'usage figure-t-il dans le décret cadre ? En formation : qui le collecte (employeur, OPCO, organisme de formation, CFA), pour quelle finalité du décret (C 1°, 12° ou 25°), à quel moment, et où est-il stocké ?
 6. Le traitement est-il à grande échelle ou concerne-t-il des personnes vulnérables ? Si oui, une AIPD a-t-elle été faite ?
 7. Peut-on retirer ces données avant l'envoi à un outil tiers ?
 
 ## Sources
 - RGPD, art. 4, 9, 10, cons. 51 à 56 : https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32016R0679
 - Loi I&L (art. 6, 30, 46) : https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000886460
-- Décret cadre NIR n° 2019-341 du 19 avril 2019 (JO du 21 avril 2019), à consulter sur Légifrance ; FAQ CNIL : https://www.cnil.fr/fr/numero-dinscription-des-personnes-dans-le-secteur-social-le-decret-cadre-nir-en-questions
+- Décret cadre NIR n° 2019-341 du 19 avril 2019 (JO du 21 avril 2019), version consolidée (art. 2, C, 1°, 12°, 25°) : https://www.legifrance.gouv.fr/loda/id/JORFTEXT000038396526 ; version initiale de l'art. 2 : https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000038396571 ; FAQ CNIL : https://www.cnil.fr/fr/numero-dinscription-des-personnes-dans-le-secteur-social-le-decret-cadre-nir-en-questions
 - CNIL, décret cadre NIR : https://www.cnil.fr/fr/tout-savoir-sur-le-decret-cadre-nir-dans-le-champ-de-la-protection-sociale
 - CNIL, données sensibles : https://www.cnil.fr/fr/definition/donnee-sensible ; biométrie : https://www.cnil.fr/fr/biometrie
 - CJUE C-184/20, C-252/21, C-21/23, C-446/21 : https://curia.europa.eu
 - Digital Omnibus (état au 20/11/2026) : https://www.europarl.europa.eu/legislative-train/spotlight-JD26/file-digital-package
+- Code du travail, L.6332-1 (OPCO) : https://code.travail.gouv.fr/code-du-travail/l6332-1 ; L.6353-10 : https://code.travail.gouv.fr/code-du-travail/l6353-10
+- Notice du contrat d'apprentissage 51649#09 (NIR, habilitation des OPCO) : https://www.formulaires.service-public.gouv.fr/cerfas/10103/notice/51649
+- Mon Compte Formation, CP organismes de formation V16, art. 3.3.1 : https://of.moncompteformation.gouv.fr/espace-public/sites/of/files/2026-10/Conditions-particulieres-of_V16.pdf
+- OPCO EP (NIR obligatoire pour la prise en charge) : https://www.opcoep.fr/actualites/rappel-le-numero-de-securite-sociale-obligatoire-pour-toute-demande-de-prise-en-charge ; OPCO Mobilités (AGORA) : https://www.opcomobilites.fr/la-collecte-du-nir/
 
 ---
 
@@ -530,6 +595,174 @@
 - CJUE C-154/21, C-487/21, C-307/22, C-203/22 : https://curia.europa.eu
 - CNIL, sanction EXTIA : https://www.cnil.fr/fr/sanction-non-respect-droits-personnes-extia
 - Digital Omnibus (état au 20/11/2026) : https://www.europarl.europa.eu/legislative-train/spotlight-JD26/file-digital-package
+
+---
+
+# Enrichissement de contacts B2B (Kaspr, Dropcontact, Lusha, Apollo, Hunter, Breeze Intelligence, scraping)
+
+## L'essentiel
+
+- Enrichir un contact (trouver son e-mail, son téléphone, son poste) est un **traitement de données personnelles**. Même une adresse professionnelle nominative (`prenom.nom@entreprise.fr`) est une donnée personnelle.
+- **Deux traitements à distinguer** :
+  - celui de l'**éditeur** qui constitue et vend une base de contacts (Kaspr avant 2026, Lusha, Apollo, Hunter) : il en est **responsable de traitement** ;
+  - celui du **client** qui intègre les contacts dans son CRM pour prospecter : il est **responsable** de son propre traitement.
+  - Un outil qui enrichit « à la volée » sans base (Dropcontact se présente ainsi) peut être **sous-traitant**. C'est une affirmation de l'éditeur, à vérifier dans son DPA.
+- **Base légale** : en pratique l'**intérêt légitime** (art. 6.1.f), avec un test en 3 étapes documenté. Le point faible est la **mise en balance** : la personne pouvait-elle raisonnablement s'attendre à ce que ses coordonnées soient collectées et revendues ?
+- **Information art. 14** : la personne n'a rien fourni elle-même. Il faut l'informer **au plus tard au premier contact**, et au plus tard **un mois** après l'obtention des données, avec la **source**. L'exception « effort disproportionné » (art. 14.5.b) est très difficile à invoquer pour un usage commercial.
+- **Prospection qui suit** : e-mail B2B possible sans consentement si le message concerne la profession (CNIL). E-mail ou SMS B2C : consentement. Téléphone vers un consommateur : **opt-in obligatoire depuis le 11 août 2026** (loi n° 2025-594 du 30 juin 2025), Bloctel ne suffit plus. Voir [prospection-commerciale](prospection-commerciale.md).
+- **Sanctions** : KASPR, **240 000 €** (CNIL, SAN-2024-020, 5 décembre 2024). Lusha, **2 M€** et interdiction de traiter les données des personnes situées en Italie (Garante, 14 juillet 2026, contestée en justice).
+- **Transferts** : Apollo héberge aux **États-Unis** (DPF revendiqué). Lusha traite en **Israël** pour son offre Europe (pays adéquat). HubSpot est **responsable distinct** pour ses produits d'enrichissement.
+- **Scraping LinkedIn** (Phantombuster, extensions, scrapers maison) : risque élevé. Une donnée publique n'est pas libre de droits, et les paramètres de visibilité choisis par la personne comptent.
+
+## Ce que disent les textes
+
+- `TEXTE` RGPD art. 4.7 et 4.8 : le **responsable** détermine les finalités et les moyens. Le **sous-traitant** traite pour le compte du responsable. Un prestataire qui réutilise les données pour son propre compte (alimenter sa base, la revendre) agit comme responsable pour ce traitement.
+- `TEXTE` RGPD art. 6.1.f : le traitement est licite s'il est nécessaire aux intérêts légitimes du responsable ou d'un tiers, sauf si prévalent les intérêts ou les droits de la personne.
+- `TEXTE` RGPD cons. 47 : l'intérêt légitime s'apprécie au regard des **attentes raisonnables** des personnes. La prospection peut constituer un intérêt légitime.
+- `TEXTE` RGPD art. 14 ([texte intégral](../rgpd/articles/art-014.md)), si les données ne viennent pas de la personne :
+  - 14.1 et 14.2 : identité du responsable, finalités, base légale, **catégories de données**, destinataires, transferts, durée, intérêt légitime poursuivi, droits, réclamation CNIL, **source des données** (et si elle est publique) ;
+  - 14.3.a : dans un délai raisonnable, **au plus tard un mois** après l'obtention ;
+  - 14.3.b : si les données servent à communiquer avec la personne, **au plus tard lors de la première communication** ;
+  - 14.3.c : si elles sont communiquées à un autre destinataire, au plus tard lors de cette première communication ;
+  - 14.5.b : exception si l'information est impossible ou exige des **efforts disproportionnés**, « en particulier » pour l'archivage, la recherche ou la statistique. Même dans ce cas, des **mesures appropriées** restent dues, dont la publication de l'information.
+- `TEXTE` RGPD art. 21.2 et 21.3 : droit d'opposition **absolu** à la prospection. Art. 21.4 : il est porté à l'attention de la personne au plus tard lors de la première communication, séparément de toute autre information.
+- `TEXTE` RGPD art. 15.1.g : en cas de demande d'accès, la personne a droit à **toute information disponible sur la source** des données.
+- `TEXTE` RGPD art. 3.2.b : le RGPD s'applique à un responsable **hors UE** qui **suit le comportement** de personnes se trouvant dans l'UE.
+- `TEXTE` RGPD art. 45 : un transfert vers un pays reconnu adéquat par la Commission ne nécessite pas d'autorisation spécifique. Israël l'est (décision 2011/61/UE du 31 janvier 2011).
+- `TEXTE` CPCE art. L.34-5 et Code de la consommation art. L.223-1 : règles par canal (e-mail, SMS, téléphone). Détail dans [prospection-commerciale](prospection-commerciale.md).
+
+## Doctrine (CNIL, EDPB, CJUE)
+
+**Sanction KASPR (CNIL)**
+
+- `DOCTRINE` **Délibération SAN-2024-020 du 5 décembre 2024**, [Légifrance](https://www.legifrance.gouv.fr/cnil/id/CNILTEXT000050791828), [communiqué CNIL](https://www.cnil.fr/fr/aspiration-de-donnees-sanction-de-240-000-euros-lencontre-de-la-societe-kaspr) :
+  - **240 000 €** d'amende, en coopération avec les autres autorités européennes ;
+  - extension Chrome qui affichait les coordonnées professionnelles des personnes dont on consultait le profil LinkedIn ; base d'environ **160 millions** de contacts, alimentée par LinkedIn et d'autres sites ;
+  - **art. 6** : collecte de coordonnées que les membres avaient limitées à leurs relations de 1er et 2e niveaux. Cela dépasse leurs attentes raisonnables ;
+  - **art. 5.1.e** : conservation de **5 ans** renouvelée à chaque mise à jour du profil, jugée disproportionnée ;
+  - **art. 12 et 14** : information des personnes seulement à partir de 2022, quatre ans après le lancement, par un e-mail **en anglais** ;
+  - **art. 15** : réponses aux demandes d'accès limitées à « sources publiquement accessibles », alors que la société connaissait ses sources ;
+  - injonction sous 6 mois, avec astreinte de 10 000 € par jour de retard.
+- `DOCTRINE` **Clôture de l'injonction** (SAN-2026-004 du 4 mars 2026, [CNIL](https://www.cnil.fr/fr/cloture-de-linjonction-prononcee-lencontre-de-la-societe-kaspr)) : KASPR a **supprimé sa base**, cessé toute collecte sur LinkedIn, supprimé le renouvellement automatique de la conservation et traduit son information dans toutes les langues officielles de l'UE. L'astreinte n'a pas été liquidée.
+
+**Réutilisation de données publiques (CNIL)**
+
+- `DOCTRINE` [Recommandations CNIL aux réutilisateurs de données publiées sur Internet (2024)](https://www.cnil.fr/sites/cnil/files/2024-06/recommandations_reutilisateurs_donnees_publiees_sur_internet.pdf) : une donnée accessible en ligne reste une donnée personnelle. Il faut une base légale, respecter les CGU des plateformes, minimiser et informer. Les clients d'un courtier qui prospectent par e-mail ou SMS doivent aussi respecter les règles de consentement.
+
+**Autres autorités européennes**
+
+- `DOCTRINE` **Garante (Italie), Lusha Systems** :
+  - instruction ouverte le **8 avril 2025** après des plaintes pour appels commerciaux non sollicités passés avec des numéros issus de la plateforme ([communiqué](https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10120565)) ;
+  - le même communiqué indique que le Garante sanctionne depuis janvier 2025 des **agences immobilières** qui utilisaient des numéros fournis par un service analogue. Les **clients** de ces outils sont donc aussi exposés ;
+  - **décision n° 542 du 14 juillet 2026** : 2 M€, interdiction de traiter les données des personnes situées en Italie et effacement ;
+  - la page de la décision indique qu'elle a été **retirée temporairement** du site à la suite d'une ordonnance de référé du **Tribunal de Rome du 8 septembre 2026**, la procédure d'opposition étant pendante ([page Garante](https://www.garanteprivacy.it/web/guest/home/docweb/-/docweb-display/docweb/10275035), consultée le 05/12/2026) ;
+  - selon la presse (non vérifié sur le texte, indisponible), le Garante a retenu l'application du RGPD au titre du **suivi du comportement** (art. 3.2.b), car Lusha met à jour les profils dans le temps.
+- `DOCTRINE` **UODO (Pologne), Bisnode** (2019) : amende d'environ 943 000 PLN (environ 220 000 €) pour ne pas avoir informé, au titre de l'art. 14, des millions de personnes dont les données venaient de registres publics. La société n'avait pas d'adresse e-mail pour la plupart et invoquait le coût d'un envoi postal. Selon l'[UODO](https://uodo.gov.pl/en/553/1572), la Cour suprême administrative a confirmé le 20 septembre 2023 que l'effort disproportionné s'interprète strictement et ne se réduit pas à un coût financier. **À vérifier** : référence exacte de l'arrêt, et partie de l'amende annulée en première instance.
+
+**Intérêt légitime**
+
+- `DOCTRINE` EDPB, [lignes directrices 1/2024](https://www.edpb.europa.eu/documents/guideline/guidelines-12024-on-processing-of-personal-data-based-on-article-61f-gdpr_en), et CJUE C-252/21 et C-621/22 : test en 3 étapes (intérêt légitime, nécessité, mise en balance), à **documenter**. Un intérêt commercial peut être légitime. Détail dans [bases-legales](bases-legales.md).
+
+## Interprétation et zones grises
+
+**Qui est responsable de quoi ?** (vérifié sur les pages des éditeurs le 05/12/2026)
+
+| Outil | Rôle déclaré par l'éditeur | Hébergement / transferts | Niveau |
+|---|---|---|---|
+| **Kaspr** | Responsable de sa base (qualification retenue par la CNIL en 2024). Base supprimée et collecte LinkedIn arrêtée en 2026. | Modèle actuel **à vérifier** | `DOCTRINE` |
+| **Dropcontact** | Se dit **sous-traitant**, sans base de contacts, résultats générés « en temps réel ». Évoque aussi une sauvegarde temporaire « avant traitement ». Dit avoir été contrôlé par la CNIL en 2019 (procédure close le 6 novembre 2020, sans mesure). | Serveurs européens (AWS UE) selon l'éditeur | `INTERPRÉTATION` (affirmations de l'éditeur, non vérifiées auprès de la CNIL) |
+| **Lusha** | DPA : **responsable indépendant** pour les données de sa base fournies au client, sous-traitant pour les données du client. Entité : Lusha Systems, Inc. | « Europe Service » traité en **Israël** ; CCT modules 1 et 2 ; le DPA ne mentionne pas le DPF | `INTERPRÉTATION` |
+| **Apollo** | ZenLeads, Inc. (Apollo.io). Sources : réseau de contributeurs de données, scan du web à grande échelle, fournisseurs tiers. Intérêt légitime invoqué. | Hébergement **États-Unis** ; DPF revendiqué, **à vérifier** sur la liste officielle | `INTERPRÉTATION` |
+| **Hunter** | Hunter Web Services, Inc. : **responsable** des profils collectés sur le web ; génère des adresses probables à partir des motifs d'un domaine. Retrait via hunter.io/claim. | Serveurs en **Belgique** ; CCT pour les transferts | `INTERPRÉTATION` |
+| **HubSpot Breeze Intelligence** (ex-Clearbit) | DPA HubSpot : pour les **produits d'enrichissement**, les parties sont **responsables distincts** (section 10). Le DPA ne nomme pas « Breeze Intelligence » : rattachement **à vérifier**. | DPF + CCT module 1 | `INTERPRÉTATION` |
+| **Phantombuster, scrapers, extensions** | L'outil exécute ; c'est l'utilisateur qui décide de la collecte. | Selon l'outil, à vérifier | `INTERPRÉTATION` : l'utilisateur est en principe **responsable** de la collecte |
+
+- `INTERPRÉTATION` **Le client reste responsable de son traitement**, même avec un éditeur conforme. Il doit : avoir son propre intérêt légitime documenté, informer au premier contact (art. 14.3.b), gérer l'opposition et la durée de conservation dans son CRM. Lorsque l'éditeur est responsable de sa base, il n'y a pas de DPA « classique » pour ces données : c'est une communication entre responsables. Vérifier qu'aucun des deux n'est **responsable conjoint** (art. 26) au sens où ils détermineraient ensemble les finalités.
+- `ZONE GRISE` **Dropcontact « sans base »** :
+  - lecture 1 : sans base constituée, l'outil applique des algorithmes aux données fournies par le client. Il agit comme sous-traitant, et le client est le seul responsable ;
+  - lecture 2 : générer ou vérifier une adresse reste un traitement. Le client doit quand même informer la personne (art. 14), car l'adresse ne vient pas d'elle.
+
+  Dans les deux cas, demander le **DPA**, la durée réelle de la « sauvegarde temporaire » et la liste des sous-traitants.
+- `ZONE GRISE` **Adresse devinée par permutation** (Hunter, Dropcontact) : donnée personnelle collectée sans que la personne ait publié son adresse. Admissible en B2B pour certains, si l'information et l'opposition sont immédiates. Fragile pour d'autres, au regard des attentes raisonnables (raisonnement KASPR).
+- `INTERPRÉTATION` **Art. 14.5.b (effort disproportionné)** : il ne couvre pas un usage de prospection. L'objet même du traitement est de contacter la personne, donc l'informer au premier contact est toujours possible.
+- `INTERPRÉTATION` **Délai** : si les contacts restent en base sans être contactés, le délai d'**un mois** (14.3.a) court quand même. Un fichier enrichi « au cas où » et jamais contacté doit être informé ou supprimé.
+- `INTERPRÉTATION` **Données de candidats ou de particuliers** : enrichir des candidats (recrutement), des étudiants, des patients ou des particuliers n'entre pas dans le cadre « B2B en rapport avec la profession ». Les attentes raisonnables sont plus fortes, et le canal B2C exige un consentement pour l'e-mail, le SMS et le téléphone.
+- `INTERPRÉTATION` **Téléphone** : depuis le 11 août 2026, un numéro de mobile obtenu par enrichissement ne permet pas d'appeler un **consommateur** sans consentement préalable conforme (Code de la consommation art. L.223-1, décret n° 2026-662). En B2B, l'intérêt légitime reste possible si l'appel concerne la profession. Un entrepreneur individuel appelé sur son mobile personnel pour une offre sans lien avec son activité peut être regardé comme un consommateur.
+
+**Transferts hors UE**
+
+- `INTERPRÉTATION` **Apollo** : données hébergées aux États-Unis. Le transfert est couvert par le DPF **si** l'entité est active sur la [liste officielle](https://www.dataprivacyframework.gov/list), sinon par des CCT. Non vérifié sur la liste officielle le 05/12/2026. Recours Latombe : rejeté par le Tribunal (T-553/23), pourvoi C-703/25 P pendant (voir [transferts-hors-ue](transferts-hors-ue.md)).
+- `INTERPRÉTATION` **Lusha** : le DPA indique un traitement en Israël pour l'offre Europe. Israël est adéquat (décision 2011/61/UE), maintenu lors du réexamen de janvier 2024 (COM(2024) 7). Deux réserves :
+  - la décision vise les transferts internationaux **automatisés** ou les traitements automatisés ultérieurs en Israël ;
+  - la société contractante est américaine (Lusha Systems, Inc.) : vérifier qu'aucune donnée de l'UE n'est accessible depuis les États-Unis (support, sous-traitants).
+- `INTERPRÉTATION` **HubSpot** : DPF et CCT dans le DPA. La résidence UE de HubSpot ne couvre pas forcément l'enrichissement (voir la fiche [vendors/hubspot.yaml](../vendors/hubspot.yaml)).
+
+## Concrètement pour un dev / une automatisation
+
+- **Choisir le mode d'enrichissement** :
+  - préférer un outil qui traite les données du client sans les reverser dans une base commune, avec un DPA ;
+  - désactiver tout partage de vos contacts avec la base de l'éditeur (réseaux de « contributeurs », synchronisation de boîte mail ou d'agenda), si l'option existe. **À vérifier** pour chaque outil.
+- **Documenter l'intérêt légitime** (une page) : finalité précise, ciblage par fonction, sources, garanties (information au premier contact, opposition en un clic, durée courte).
+- **Filtrer avant d'enrichir** : uniquement des professionnels ciblés par fonction. Pas de candidats, d'élèves, de patients ni de particuliers.
+- **Filtrer après enrichissement** :
+  - écarter les adresses personnelles (gmail.com, outlook.fr, hotmail.com…) vers un traitement distinct ou les supprimer ;
+  - écarter les numéros de mobile pour un appel B2C sans consentement ;
+  - comparer à la **liste d'opposition** globale (e-mail haché) avant tout import dans le CRM.
+- **Tracer la source** : un champ `source_enrichissement` (outil + date) dans le CRM. Il sert à l'information art. 14 et aux demandes d'accès (art. 15.1.g).
+- **Premier message** (e-mail ou début d'appel) : identité, finalité, **source** (« Nous avons obtenu votre adresse professionnelle via [outil] »), intérêt légitime poursuivi, droits, lien d'opposition et lien vers la politique. Texte en **français** pour des personnes en France.
+- **Délai** : un job planifié qui supprime ou informe les contacts enrichis non contactés après **30 jours**.
+- **Conservation** : prospects inactifs supprimés **3 ans** après le dernier contact émanant d'eux (référence CNIL reprise dans [prospection-commerciale](prospection-commerciale.md)). Pas de prolongation automatique à chaque ré-enrichissement.
+- **Historique d'exécution** : les réponses des API d'enrichissement restent dans les logs n8n ou Make. Réduire la rétention (voir [automatisation-bonnes-pratiques](automatisation-bonnes-pratiques.md)).
+- **Non conforme** : scraper LinkedIn en masse, puis envoyer une séquence de cold emailing sans mention de la source ni lien d'opposition.
+
+## Signaux d'alerte à repérer dans un audit
+
+- Nœud HTTP Request vers un domaine contenant `dropcontact`, `kaspr`, `lusha`, `apollo.io`, `hunter.io`, `clearbit`, `phantombuster`, `proxycurl`, ou vers `linkedin.com`.
+- Nœuds n8n natifs `n8n-nodes-base.dropcontact`, `n8n-nodes-base.hunter`, `n8n-nodes-base.clearbit`, ou modules Make équivalents.
+- Enrichissement suivi directement d'un envoi (Gmail, Outlook, lemlist, Brevo…) ou d'un appel, **sans** filtre d'opposition ni filtre B2B / B2C.
+- Modèle du premier e-mail sans **source des données** ni lien d'opposition.
+- Enrichissement appliqué à des **candidats** (ATS, formulaires de recrutement), des étudiants, des clients particuliers ou des listes d'inscrits.
+- Téléphones mobiles enrichis envoyés vers un outil d'appel ou un centre d'appels B2C.
+- Scraping LinkedIn (Phantombuster, extension Chrome, scraper maison) pour constituer une base.
+- Champ de CRM sans source ni date d'enrichissement ; aucune durée de conservation des prospects.
+- Outil hors UE (Apollo) sans mention du transfert dans la politique de confidentialité.
+- Clé API d'enrichissement en clair dans un nœud ou un export JSON.
+
+## Questions à poser pour trancher
+
+1. Quel outil, quelle offre, quel contrat : l'éditeur est-il sous-traitant (DPA) ou responsable de sa propre base ?
+2. Vos contacts alimentent-ils la base de l'éditeur (réseau de contributeurs, synchronisation de boîte mail) ?
+3. Qui sont les personnes enrichies : professionnels ciblés par fonction, ou aussi des candidats, particuliers, mineurs ?
+4. D'où viennent les données de l'éditeur ? Respecte-t-il les paramètres de visibilité des plateformes ?
+5. L'intérêt légitime est-il documenté (test en 3 étapes) ?
+6. Les personnes sont-elles informées au premier contact, et au plus tard dans le mois, avec la source ?
+7. Quel canal ensuite : e-mail B2B, SMS, téléphone B2B ou B2C ? Y a-t-il un consentement quand il est requis ?
+8. L'opposition est-elle propagée à tous les outils, y compris l'outil d'enrichissement ?
+9. Où les données sont-elles hébergées ? Le transfert est-il encadré (adéquation, DPF vérifié, CCT) ?
+10. Combien de temps les contacts enrichis sont-ils conservés, dans le CRM et dans les logs d'automatisation ?
+
+## Sources
+
+- RGPD (art. 3, 4, 5, 6, 14, 15, 21, 26, 28, 45, cons. 47) : https://eur-lex.europa.eu/eli/reg/2016/679/oj (art. 14 : [../rgpd/articles/art-014.md](../rgpd/articles/art-014.md))
+- CNIL, sanction KASPR : https://www.cnil.fr/fr/aspiration-de-donnees-sanction-de-240-000-euros-lencontre-de-la-societe-kaspr
+- Délibération SAN-2024-020 du 5 décembre 2024 : https://www.legifrance.gouv.fr/cnil/id/CNILTEXT000050791828
+- CNIL, clôture de l'injonction KASPR (2026) : https://www.cnil.fr/fr/cloture-de-linjonction-prononcee-lencontre-de-la-societe-kaspr
+- CNIL, réutilisateurs de données publiées sur Internet (2024) : https://www.cnil.fr/sites/cnil/files/2024-06/recommandations_reutilisateurs_donnees_publiees_sur_internet.pdf
+- CNIL, prospection par courrier électronique : https://www.cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique
+- Garante, instruction Lusha (8 avril 2025) : https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10120565
+- Garante, provvedimento n. 542 du 14 juillet 2026 (retiré temporairement) : https://www.garanteprivacy.it/web/guest/home/docweb/-/docweb-display/docweb/10275035
+- UODO, Bisnode : https://uodo.gov.pl/en/553/1572
+- EDPB, lignes directrices 1/2024 : https://www.edpb.europa.eu/documents/guideline/guidelines-12024-on-processing-of-personal-data-based-on-article-61f-gdpr_en
+- Décision 2011/61/UE (Israël) : https://eur-lex.europa.eu/eli/dec/2011/61(1)/oj
+- Commission, réexamen des décisions d'adéquation, COM(2024) 7 : https://commission.europa.eu/system/files/2024-01/JUST_template_comingsoon_Report%20on%20the%20first%20review%20of%20the%20functioning.pdf
+- Liste DPF : https://www.dataprivacyframework.gov/list
+- Dropcontact : https://www.dropcontact.com/help/gdpr-compliance ; https://www.dropcontact.com/help/do-we-store-your-data
+- Lusha, DPA : https://www.lusha.com/legal/dpa/
+- Apollo, processing notice : https://www.apollo.io/privacy-policy/processing-notice
+- Hunter, politique de confidentialité : https://hunter.io/privacy-policy
+- HubSpot, DPA : https://legal.hubspot.com/dpa
+- n8n, nœuds Dropcontact, Hunter, Clearbit : https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.dropcontact ; https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.hunter ; https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.clearbit
+- Fiches liées : [prospection-commerciale](prospection-commerciale.md), [information-transparence](information-transparence.md), [bases-legales](bases-legales.md), [transferts-hors-ue](transferts-hors-ue.md)
 
 ---
 
@@ -1053,7 +1286,7 @@
 ## L'essentiel
 - Un **transfert** a lieu dès que des données personnelles sont rendues accessibles, y compris par un **accès à distance**, à une entité située hors de l'Espace économique européen (EEE). Il n'est permis que s'il est encadré par le chapitre V.
 - Les outils d'encadrement, par ordre de préférence : **décision d'adéquation** (art. 45) ; **garanties appropriées** (art. 46 : clauses contractuelles types (CCT), BCR, codes, certifications) ; **dérogations** exceptionnelles (art. 49).
-- **États-Unis** : le **Data Privacy Framework (DPF)**, décision d'adéquation du 10 juillet 2023, couvre **uniquement les organisations certifiées** sur dataprivacyframework.gov. Au 2026-12-05, il est **en vigueur**. Le Tribunal de l'UE l'a validé (T-553/23, 3 sept. 2025), mais un **pourvoi est pendant** devant la Cour de justice (C-703/25 P).
+- **États-Unis** : le **Data Privacy Framework (DPF)**, décision d'adéquation du 10 juillet 2023, couvre **uniquement les organisations certifiées** sur dataprivacyframework.gov. Au 2026-12-05, il est **en vigueur**. Le Tribunal de l'UE l'a validé (T-553/23, 3 sept. 2025), mais un **pourvoi est pendant** devant la Cour de justice (C-703/25 P) : ni conclusions de l'avocat général ni arrêt au 2026-12-05.
 - Avec des CCT (décision 2021/914), il faut une **analyse d'impact des transferts (AITD)** et, le cas échéant, des **mesures supplémentaires** (Schrems II).
 - Même hébergé dans l'UE, un éditeur américain peut transférer (support, sous-traitants, accès administrateur) : lisez la **liste des sous-traitants ultérieurs**.
 - Les transferts doivent figurer dans l'information (art. 13.1.f), le registre (art. 30.1.e) et le DPA (art. 28.3.a).
@@ -1073,7 +1306,7 @@
 - `DOCTRINE` **DPF – état au 2026-12-05** :
   - Décision (UE) 2023/1795 du 10 juillet 2023, en vigueur. Le premier réexamen périodique par la Commission a eu lieu en octobre 2024, et le suivant est prévu en 2027.
   - **Tribunal de l'UE, T-553/23 Latombe (3 sept. 2025)** : recours en annulation **rejeté**. Le Tribunal a jugé qu'à la date d'adoption, les États-Unis assuraient un niveau de protection adéquat (Data Protection Review Court, garanties du décret présidentiel 14086).
-  - **Pourvoi C-703/25 P**, formé le 31 octobre 2025 (quatre moyens de droit). Il était **pendant** à notre connaissance au 2026-12-05 : aucune audience ni conclusions d'avocat général rendues publiques selon les sources consultées (mi-novembre 2026). À vérifier sur curia.europa.eu.
+  - **Pourvoi C-703/25 P**, formé le 31 octobre 2025, publié au JO le 22 décembre 2025 (quatre moyens : deux sur la Data Protection Review Court, nomination et révocation de ses juges, et qualité de « tribunal établi par la loi » au sens de l'art. 47 de la Charte ; un sur la collecte en vrac sans autorisation préalable d'une autorité indépendante, au regard de Schrems II et des arrêts La Quadrature du Net ; un sur le pouvoir du Président américain de mettre à jour secrètement les objectifs de collecte en vrac du décret 14086). Le requérant demande l'annulation de l'arrêt et de la décision d'adéquation, ou subsidiairement le renvoi au Tribunal. **État au 2026-12-05 (fiche InfoCuria)** : affaire **« pendante »** ; seuls documents publiés : la requête (JO, 22/12/2025) et l'**ordonnance du président de la Cour du 4 juin 2026** (EU:C:2026:465), qui **admet Microsoft Corporation à intervenir au soutien de la Commission**. Cette ordonnance mentionne le juge rapporteur (M. Condinanzi) et l'avocat général désigné (**M. Szpunar**) ; l'Allemagne, l'Irlande et les États-Unis soutiennent la Commission depuis la première instance. **Aucune conclusion d'avocat général, aucun arrêt ni aucune ordonnance mettant fin à l'instance** n'est publié. Date d'audience : non trouvée (la fiche InfoCuria ne la mentionne pas ; à vérifier dans le calendrier judiciaire de curia.europa.eu). Les conclusions de l'avocat général, quand elles seront rendues, donneront la première indication sur l'issue probable.
   - Les certifications des importateurs se vérifient sur https://www.dataprivacyframework.gov/list (statut « Active », périmètre « Non-HR » et/ou « HR »).
 - `DOCTRINE` **Autres adéquations récentes** : Royaume-Uni renouvelé le 19 décembre 2025 (jusqu'au 27 décembre 2031) ; Office européen des brevets (2025) ; **Brésil**, décision d'exécution (UE) 2026/179 du 26 janvier 2026. La liste de référence est celle de la Commission (dont Andorre, Argentine, Canada pour le secteur commercial, Corée du Sud, Féroé, Guernesey, Île de Man, Israël, Japon, Jersey, Nouvelle-Zélande, Suisse, Uruguay).
 
@@ -1087,7 +1320,7 @@
 - **Cartographie par nœud** : pour chaque nœud ou module (OpenAI, Anthropic, Mistral, Make, n8n Cloud, Airtable, Notion, Slack, HubSpot, Calendly, Twilio...), relever : entité contractante, région d'hébergement, DPF (oui ou non), CCT dans le DPA, sous-traitants ultérieurs hors UE. Voir les fiches `vendors`.
 - **Choix par défaut** : régions UE quand elles existent (Make EU, résidence UE pour certaines offres LLM, n8n auto-hébergé dans l'UE), fournisseurs européens si le risque est élevé (santé, RH, mineurs).
 - **Minimiser ce qui sort** : pseudonymiser avant l'appel API (remplacer nom et e-mail par des jetons, réidentifier au retour dans l'UE). C'est une mesure supplémentaire au sens de l'EDPB si la table de correspondance reste dans l'UE.
-- **Documentation** : une AITD par flux structurant (pas par appel), mise à jour en cas d'évènement (arrêt CJUE sur le DPF, changement de sous-traitant).
+- **Documentation** : une AITD par flux structurant (pas par appel), mise à jour en cas d'évènement (conclusions de l'avocat général ou arrêt de la CJUE dans l'affaire C-703/25 P, changement de sous-traitant).
 - **Non conforme** : envoyer des dossiers patients à un service américain non certifié DPF, sans CCT et sans AITD.
 
 ## Signaux d'alerte à repérer dans un audit
@@ -1111,7 +1344,7 @@
 - Commission, décisions d'adéquation : https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en
 - DPF, décision 2023/1795 : https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32023D1795 ; liste : https://www.dataprivacyframework.gov/list
 - CCT, décision 2021/914 : https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32021D0914
-- Tribunal T-553/23 et pourvoi C-703/25 P : https://curia.europa.eu/juris/liste.jsf?num=T-553/23 et https://curia.europa.eu/juris/liste.jsf?num=C-703/25
+- Tribunal T-553/23 et pourvoi C-703/25 P : https://curia.europa.eu/juris/liste.jsf?num=T-553/23 et https://curia.europa.eu/juris/liste.jsf?num=C-703/25 (redirige vers InfoCuria ; ordonnance d'intervention du 4 juin 2026, EU:C:2026:465)
 - CJUE C-311/18 : https://curia.europa.eu/juris/liste.jsf?num=C-311/18
 - EDPB, Recommandations 01/2020 : https://www.edpb.europa.eu/our-work-tools/our-documents/recommendations/recommendations-012020-measures-supplement-transfer_en ; LD 05/2021 : https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-052021-interplay-between-application-article-3-and_en
 - CNIL, transferts : https://www.cnil.fr/fr/transferer-des-donnees-hors-de-lue ; guide AITD : https://www.cnil.fr/fr/analyse-dimpact-des-transferts-des-donnees-la-cnil-publie-la-version-finale-de-son-guide-aitd

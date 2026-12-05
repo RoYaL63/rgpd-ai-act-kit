@@ -25,8 +25,8 @@ hds:
   certifie: false
   details: "Absent de la liste HDS de l'ANS (consultée le 2026-12-05). Supabase propose un BAA HIPAA (Team/Enterprise), ce qui ne vaut pas certification HDS : inutilisable pour héberger des données de santé de patients français."
 entrainement_sur_donnees_client:
-  par_defaut: inconnu
-  details: "Pas de déclaration officielle trouvée sur l'entraînement. OpenAI figure parmi les sous-traitants (« natural language processing and generation »), pour l'assistant IA du dashboard. Selon un billet officiel, seul le schéma de la base est envoyé par défaut ; des niveaux de partage plus larges (logs, données) existeraient mais n'ont été vus que dans une copie non officielle du code."
+  par_defaut: false
+  details: "Conditions d'utilisation, § 8(b) : Supabase n'utilise pas et ne permet à aucun tiers d'utiliser les Customer Data, les entrées IA (AI Input) ni les sorties IA (AI Output) pour entraîner, affiner ou améliorer un modèle d'IA, sauf consentement écrit préalable du client. Les outils IA (assistant du dashboard) reposent sur des LLM tiers (§ 9(b)) ; OpenAI figure parmi les sous-traitants. Nuance de la politique de confidentialité : Supabase collecte les requêtes et réponses de son outil IA et les utilise pour évaluer les performances du chatbot et améliorer le service ; il n'accède pas au contenu des bases sans consentement. Selon un billet officiel, seul le schéma est envoyé par défaut à l'assistant ; un partage plus large (données, logs) suppose un consentement dans l'organisation."
 certifications: ["SOC 2 Type 2", "ISO/IEC 27001", "HIPAA (BAA disponible)"]
 sous_traitants_url: https://supabase.com/legal/customer-resources/subprocessor-list
 conservation: "Après un événement de suppression : données supprimées sous 30 jours, y compris chez les sous-traitants ; sauvegardes et journaux système conservés jusqu'à 365 jours (DPA § 11.2). Export en libre-service uniquement tant que le compte est actif."
@@ -35,6 +35,7 @@ points_attention:
   - "Région non modifiable après création : une erreur (ex. « Europe » générique déployée à Londres) oblige à migrer."
   - "Sous-traitants US qui peuvent voir des données : support (HubSpot, Slack, Notion, Front), supervision (Sentry, Braintrust), OpenAI pour l'IA."
   - "Les clés service_role contournent la RLS : dans n8n/Make, une fuite de credentials expose toute la base."
+  - "Pas d'entraînement de modèles sur les données client sans accord écrit (conditions § 8(b)), mais les prompts et réponses de l'assistant IA sont conservés et servent à améliorer le chatbot (politique de confidentialité)."
   - "Le nœud Vector Store Supabase stocke des embeddings issus de documents : ce sont aussi des données personnelles s'ils en dérivent."
 recommandations:
   - "Créer le projet dans une région UE explicite (eu-west-3 Paris ou eu-central-1 Francfort)."
@@ -53,6 +54,10 @@ sources:
     url: https://supabase.com/legal/subprocessor-list/October-12-2026.pdf
   - titre: "Supabase – AI Assistant v2 (blog)"
     url: https://supabase.com/blog/supabase-ai-assistant-v2
+  - titre: "Supabase – Terms of Service (§ 8(b) : pas d'entraînement sur les Customer Data sans consentement écrit ; § 9(b) : LLM tiers)"
+    url: https://supabase.com/terms
+  - titre: "Supabase – Privacy Policy (entrées et sorties de l'outil IA)"
+    url: https://supabase.com/privacy
   - titre: "ANS – Liste des hébergeurs certifiés HDS"
     url: https://esante.gouv.fr/produits-services/cybersecurite/hds/liste-des-hebergeurs-certifies
 verifie_le: 2026-12-05

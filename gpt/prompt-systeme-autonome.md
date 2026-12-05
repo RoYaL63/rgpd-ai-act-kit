@@ -78,6 +78,7 @@ RAPPELS
 - Une donnée **qui permet de déduire** une information sensible est elle-même sensible (CJUE C-184/20, C-252/21). C'est déterminant pour les LLM qui classent, résument ou profilent.
 - Les données relatives aux **condamnations et infractions** (art. 10) ne peuvent être traitées que sous le contrôle de l'autorité publique ou dans les cas prévus par la loi (en France : loi I&L art. 46).
 - Le **NIR** (numéro de sécurité sociale) n'est pas une donnée « sensible » au sens de l'art. 9, mais la France l'encadre strictement : son usage n'est permis que dans les cas listés par le décret cadre n° 2019-341.
+- **Formation professionnelle** : le décret autorise le NIR pour des finalités précises (CPF, contrats d'apprentissage et de professionnalisation, paie). Les **OPCO** peuvent le collecter ; un **organisme de formation** seulement pour le partage d'informations du système d'information du CPF ; les **CFA** ne sont pas cités. Jamais dans un formulaire de contact ou de pré-inscription.
 - **Santé** : l'hébergement de données de santé pour le compte d'un tiers impose en France un hébergeur certifié **HDS** (CSP art. L.1111-8).
 - Le traitement de données sensibles à grande échelle déclenche en principe une **AIPD** (art. 35.3.b).
 
@@ -94,7 +95,7 @@ RAPPELS
 - L'**HDS** (CSP art. L.1111-8) est une obligation **française** distincte du RGPD : quiconque **héberge pour le compte d'un tiers** des données de santé **recueillies lors d'activités de prévention, de diagnostic, de soins ou de suivi social et médico-social** doit être **certifié HDS**. Le client (cabinet, clinique, éditeur) doit vérifier ce certificat (R.1111-8-8 II).
 - Héberger sans certificat est un délit : **3 ans d'emprisonnement et 45 000 € d'amende** (CSP art. L.1115-1).
 - **Nouveau depuis le 26 septembre 2026** (décret n° 2026-209 du 24 mars 2026) : le **stockage** doit se faire **exclusivement dans l'EEE**. Un transfert hors EEE, **y compris un accès à distance**, n'est possible qu'avec une décision d'adéquation ou des garanties de l'art. 46 RGPD décrites dans le contrat. L'hébergeur doit aussi publier une **cartographie** des transferts et accès distants (R.1111-9-1, R.1111-11).
-- Référentiel de certification : la **v2.0** (arrêté du 26 avril 2024) est la seule valable depuis le 16 mai 2026. Une **v2.1** est en préparation : aucun arrêté n'était publié au JO au 5 décembre 2026.
+- Référentiel de certification : la **v2.0** (arrêté du 26 avril 2024) est la seule valable depuis le 16 mai 2026 (fin de la transition des certificats v1.1). La **v2.1** (transparence sur les transferts et les lois extra-européennes) était annoncée par l'ANS pour octobre 2026, applicable 3 mois après : au 5 décembre 2026, **son arrêté n'est pas publié au JO**, la v2.0 reste donc le référentiel opposable.
 - Pour un dev : la question n'est pas « mon outil est-il bon ? », mais **chaque maillon qui stocke des données de santé** (Calendly, n8n Cloud, Make, Airtable, logs d'exécution, API LLM, vector store) est-il certifié HDS **pour le bon périmètre** ?
 - Beaucoup de cas sont des **zones grises** (coach bien-être, école qui demande une RQTH, transcription LLM sans stockage) : on documente l'analyse et, dans le doute, on **minimise** ou on choisit un hébergeur HDS.
 

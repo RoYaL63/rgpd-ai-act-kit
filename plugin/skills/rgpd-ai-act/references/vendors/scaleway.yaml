@@ -5,8 +5,8 @@ editeur: "Scaleway SAS (8 rue de la Ville-l'Évêque, 75008 Paris)"
 siege: France
 url: https://www.scaleway.com
 noeuds:
-  n8n: []    # pas de nœud natif identifié
-  make: []   # non vérifié
+  n8n: []    # vérifié le 2026-12-05 : pas de nœud officiel (aucun nœud Scaleway dans n8n-nodes-base ni page docs.n8n.io) ; HTTP Request vers api.scaleway.com, ou nœud OpenAI avec URL de base api.scaleway.ai
+  make: []   # vérifié le 2026-12-05 : pas d'app officielle Make (recherche dans le catalogue via l'API Make ; make.com/en/integrations/scaleway en 404) ; module HTTP vers api.scaleway.com / api.scaleway.ai
   domaines: ["api.scaleway.com", "api.scaleway.ai"]   # api.scaleway.ai = Generative APIs (compatibles OpenAI)
 offres_examinees: ["Instances / Elastic Metal / Dedibox", "Object & Block Storage", "Kapsule (Kubernetes)", "Generative APIs"]
 dpa:
@@ -54,5 +54,9 @@ sources:
     url: https://cyber.gouv.fr/offre-de-service/solutions-certifiees-et-qualifiees/services-de-securite-evalue/solutions-en-cours-de-qualification/prestataires-secnumcloud/
   - titre: "ANS – Liste des hébergeurs certifiés HDS (SCALEWAY)"
     url: https://esante.gouv.fr/produits-services/cybersecurite/hds/liste-des-hebergeurs-certifies
+  - titre: "Make – catalogue des intégrations (pas d'app Scaleway, vérifié le 2026-12-05)"
+    url: https://www.make.com/en/integrations
+  - titre: "n8n – liste des nœuds intégrés (pas de nœud Scaleway, vérifié le 2026-12-05)"
+    url: https://docs.n8n.io/integrations/builtin/app-nodes/
 verifie_le: 2026-12-05
 fiabilite: partiel

@@ -99,6 +99,7 @@ Questions :
 | AIPD nécessaire ? | art. 35 + liste CNIL | aipd |
 | Inscription au registre | art. 30 | registre-des-traitements |
 | Prospection : B2B / B2C, consentement e-mail/SMS | CPCE L.34-5 | prospection-commerciale |
+| Enrichissement de contacts (Kaspr, Dropcontact…) : base légale, information art. 14 | art. 6.1.f, 14 | enrichissement-de-contacts |
 
 ## 4. Contrôles AI Act (si un modèle d'IA intervient)
 

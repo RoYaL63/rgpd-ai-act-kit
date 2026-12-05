@@ -12,6 +12,11 @@
 - **Règlement (UE) 2025/2518** du 26 novembre 2025 (JO L du 12.12.2025, CELEX 32025R2518) : règles de **procédure supplémentaires** pour l'application transfrontière du RGPD (guichet unique, réclamations, litiges). **Applicable à partir du 2 avril 2027** (art. 37) ; chapitres III et IV pour les enquêtes ouvertes / réclamations introduites après cette date (art. 36). Il **complète** le RGPD sans le modifier.
 - **Omnibus numérique « données »** – proposition COM(2025) 837 (procédure 2025/0360(COD)) : modifications ciblées du RGPD (définition de données personnelles et pseudonymisation, intérêt légitime pour l'IA, données sensibles résiduelles dans l'IA, notification des violations, cookies/ePrivacy…). **Mandat du Conseil adopté le 21 octobre 2026** ; Parlement européen : stade « Awaiting committee decision » (projet de rapport ITRE/LIBE du 22 juin 2026, amendements du 27 juillet 2026), pas de position plénière ; **trilogues non commencés**. **Rien n'est applicable.** (Sources : communiqué du Conseil du 21.10.2026 ; Observatoire législatif consulté le 2026-12-05.)
 
+### Transferts UE – États-Unis : Data Privacy Framework (décision (UE) 2023/1795)
+
+- Décision d'adéquation du 10 juillet 2023, **en vigueur**. Validée en première instance : **Tribunal, 3 sept. 2025, Latombe/Commission, T-553/23** (recours rejeté).
+- **Pourvoi C-703/25 P** (formé le 31 oct. 2025, JO du 22 déc. 2025, quatre moyens) : **pendant** au 2026-12-05 selon la fiche InfoCuria. Seule décision publiée : **ordonnance du président de la Cour du 4 juin 2026** (EU:C:2026:465) admettant **Microsoft** à intervenir au soutien de la Commission (Allemagne, Irlande et États-Unis la soutiennent depuis la première instance). Avocat général désigné : M. Szpunar. **Pas de conclusions de l'avocat général ni d'arrêt** ; date d'audience non trouvée. Détail : `themes/transferts-hors-ue.md`.
+
 ### AI Act – règlement (UE) 2024/1689 (CELEX 32024R1689)
 
 - En vigueur depuis le 1er août 2024 ; application échelonnée.
@@ -57,7 +62,8 @@
 5. **Normes harmonisées** CEN-CENELEC (JTC 21) pour le haut risque ; **formulaire simplifié** de documentation technique PME (art. 11.1) ; **questionnaire FRIA** du Bureau de l'IA (art. 27.5) ; **recommandations du Comité IA** sur la maîtrise de l'IA (art. 4.3) ; lignes directrices art. 96.1 g) (au plus tard le 1er août 2027) ; modèle de plan de surveillance après commercialisation (au plus tard le 2 septembre 2027).
 6. **Bacs à sable** nationaux (au plus tard le 2 août 2027).
 7. **Règlement 2025/2518** : application le 2 avril 2027.
-8. Éventuelles **décisions du Bureau de l'IA** (art. 75 quinquies : publication des décisions) et premières sanctions nationales.
+8. **Pourvoi DPF C-703/25 P** (Latombe/Commission) : audience, conclusions de l'avocat général (M. Szpunar), arrêt. Une annulation ferait tomber la base des transferts vers les entreprises américaines certifiées DPF (repli sur les CCT + AITD).
+9. Éventuelles **décisions du Bureau de l'IA** (art. 75 quinquies : publication des décisions) et premières sanctions nationales.
 
 ## 3. Sources à surveiller (URL vérifiées le 2026-12-05)
 
@@ -92,6 +98,7 @@
 | Commission – Q/R maîtrise de l'IA | https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers |
 | Conseil de l'UE – communiqué mandat omnibus données (21.10.2026) | https://www.consilium.europa.eu/en/press/press-releases/2026/10/21/digital-rulebook-council-agrees-position-to-simplify-data-protection-privacy-and-cyber-reporting-rules/ |
 | Parlement européen – Observatoire législatif (omnibus données) | https://oeil.secure.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0360(COD) |
+| CJUE – fiche InfoCuria du pourvoi DPF C-703/25 P (Latombe/Commission) | https://curia.europa.eu/juris/liste.jsf?num=C-703/25 |
 | EDPB – documents (avis, lignes directrices) | https://www.edpb.europa.eu/our-work-tools/our-documents_en |
 | CNIL – intelligence artificielle | https://www.cnil.fr/fr/intelligence-artificielle-ia |
 | CNIL – fiches pratiques IA | https://www.cnil.fr/fr/les-fiches-pratiques-ia |
@@ -133,7 +140,7 @@ Méthode : requête SPARQL sur le Cellar de l'Office des publications (versions 
 | [AI Act – Calendrier d'application (après l'omnibus IA)](ai-act-calendrier.md) | AI Act | 2026-12-05 | AI Act art. 113, AI Act art. 111, AI Act art. 57.1, AI Act art. 6.5, Règl. (UE) 2026/1744 art. 1er points 39-40, Règl. (UE) 2026/1744 art. 4 |
 | [AI Act et RGPD – Articulation](ai-act-et-rgpd.md) | AI Act | 2026-12-05 | AI Act art. 2.7, AI Act art. 4 bis, AI Act art. 10, AI Act art. 26.9, AI Act art. 27.4, AI Act art. 50.3 |
 | [AI Act – Modèles d'IA à usage général (GPAI) et code de bonnes pratiques](ai-act-gpai.md) | AI Act | 2026-12-05 | AI Act art. 3.63, AI Act art. 3.66, AI Act art. 3.68, AI Act art. 51-56, AI Act art. 75.1, AI Act art. 101 |
-| [AI Act – Systèmes d'IA à haut risque (art. 6, annexe III, obligations)](ai-act-haut-risque.md) | AI Act | 2026-12-05 | AI Act art. 6, AI Act annexe III, AI Act art. 8-17, AI Act art. 26, AI Act art. 27, AI Act art. 43 |
+| [AI Act – Systèmes d'IA à haut risque (art. 6, annexe III, obligations)](ai-act-haut-risque.md) | AI Act | 2026-12-05 | AI Act art. 3.52, AI Act art. 6, AI Act annexe III, AI Act annexe VIII section B, AI Act cons. 53, AI Act cons. 56 |
 | [AI Act – Maîtrise de l'IA (art. 4, « AI literacy »)](ai-act-maitrise-ia.md) | AI Act | 2026-12-05 | AI Act art. 4, AI Act art. 3.56, AI Act art. 26.2, AI Act art. 14.4, AI Act cons. 20, AI Act art. 113 a) |
 | [AI Act – Pratiques d'IA interdites (art. 5)](ai-act-pratiques-interdites.md) | AI Act | 2026-12-05 | AI Act art. 5, AI Act art. 3.39, AI Act art. 3.40, AI Act art. 99.3, AI Act art. 113 a), AI Act cons. 28-45 |
 | [AI Act – Qualifier le système et les rôles (fournisseur, déployeur, importateur, distributeur)](ai-act-qualification.md) | AI Act | 2026-12-05 | AI Act art. 2, AI Act art. 3.1, AI Act art. 3.3, AI Act art. 3.4, AI Act art. 3.6, AI Act art. 3.7 |
@@ -149,6 +156,7 @@ Méthode : requête SPARQL sur le Cellar de l'Office des publications (versions 
 | [Décision automatisée et profilage](decision-automatisee-profilage.md) | RGPD | 2026-12-05 | RGPD art. 4.4, RGPD art. 13.2.f, RGPD art. 14.2.g, RGPD art. 15.1.h, RGPD art. 21, RGPD art. 22 |
 | [Données sensibles, condamnations, NIR et biométrie](donnees-sensibles.md) | RGPD | 2026-12-05 | RGPD art. 4.13-15, RGPD art. 9, RGPD art. 10, RGPD art. 35.3.b, RGPD cons. 51-56, Loi I&L art. 6 |
 | [Droits des personnes](droits-des-personnes.md) | RGPD | 2026-12-05 | RGPD art. 11, RGPD art. 12, RGPD art. 15, RGPD art. 16, RGPD art. 17, RGPD art. 18 |
+| [Enrichissement de contacts B2B (Kaspr, Dropcontact, Lusha, Apollo, Hunter, Breeze Intelligence, scraping)](enrichissement-de-contacts.md) | RGPD | 2026-12-05 | RGPD art. 4.7-4.8, RGPD art. 5.1.e, RGPD art. 6.1.f, RGPD art. 14, RGPD art. 15, RGPD art. 21 |
 | [Information et transparence](information-transparence.md) | RGPD | 2026-12-05 | RGPD art. 5.1.a, RGPD art. 12, RGPD art. 13, RGPD art. 14, RGPD art. 21.4, RGPD cons. 39 |
 | [Données des mineurs](mineurs.md) | RGPD | 2026-12-05 | RGPD art. 6.1.f, RGPD art. 8, RGPD art. 12.1, RGPD art. 17.1.f, RGPD art. 35, RGPD cons. 38 |
 | [Minimisation, pseudonymisation et anonymisation](minimisation-pseudonymisation.md) | RGPD | 2026-12-05 | RGPD art. 4.1, RGPD art. 4.5, RGPD art. 5.1.c, RGPD art. 11, RGPD art. 25, RGPD art. 32.1.a |
@@ -184,9 +192,9 @@ Correspondance pour l'audit automatique : types de nœuds n8n, préfixes de modu
 | [OpenAI](openai.yaml) | llm | oui | oui | non | non | non | 2026-12-05 | partiel |
 | [OVHcloud](ovhcloud.yaml) | autre | oui | oui | non | oui | non | 2026-12-05 | verifie |
 | [Scaleway](scaleway.yaml) | autre | oui | oui | non | oui | non | 2026-12-05 | partiel |
-| [Slack](slack.yaml) | autre | oui | oui | oui | ? | oui | 2026-12-05 | partiel |
+| [Slack](slack.yaml) | autre | oui | oui | oui | non | oui | 2026-12-05 | partiel |
 | [Stripe](stripe.yaml) | paiement | oui | non | oui | non | oui | 2026-12-05 | verifie |
-| [Supabase](supabase.yaml) | base-de-donnees | oui | oui | non | non | ? | 2026-12-05 | partiel |
+| [Supabase](supabase.yaml) | base-de-donnees | oui | oui | non | non | non | 2026-12-05 | partiel |
 | [Typeform](typeform.yaml) | autre | oui | oui | non | non | ? | 2026-12-05 | partiel |
 | [Zapier](zapier.yaml) | automatisation | oui | non | oui | non | variable | 2026-12-05 | verifie |
 

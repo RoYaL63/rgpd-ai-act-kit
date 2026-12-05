@@ -5,7 +5,7 @@
 | [AI Act – Calendrier d'application (après l'omnibus IA)](ai-act-calendrier.md) | AI Act | 2026-12-05 | AI Act art. 113, AI Act art. 111, AI Act art. 57.1, AI Act art. 6.5, Règl. (UE) 2026/1744 art. 1er points 39-40, Règl. (UE) 2026/1744 art. 4 |
 | [AI Act et RGPD – Articulation](ai-act-et-rgpd.md) | AI Act | 2026-12-05 | AI Act art. 2.7, AI Act art. 4 bis, AI Act art. 10, AI Act art. 26.9, AI Act art. 27.4, AI Act art. 50.3 |
 | [AI Act – Modèles d'IA à usage général (GPAI) et code de bonnes pratiques](ai-act-gpai.md) | AI Act | 2026-12-05 | AI Act art. 3.63, AI Act art. 3.66, AI Act art. 3.68, AI Act art. 51-56, AI Act art. 75.1, AI Act art. 101 |
-| [AI Act – Systèmes d'IA à haut risque (art. 6, annexe III, obligations)](ai-act-haut-risque.md) | AI Act | 2026-12-05 | AI Act art. 6, AI Act annexe III, AI Act art. 8-17, AI Act art. 26, AI Act art. 27, AI Act art. 43 |
+| [AI Act – Systèmes d'IA à haut risque (art. 6, annexe III, obligations)](ai-act-haut-risque.md) | AI Act | 2026-12-05 | AI Act art. 3.52, AI Act art. 6, AI Act annexe III, AI Act annexe VIII section B, AI Act cons. 53, AI Act cons. 56 |
 | [AI Act – Maîtrise de l'IA (art. 4, « AI literacy »)](ai-act-maitrise-ia.md) | AI Act | 2026-12-05 | AI Act art. 4, AI Act art. 3.56, AI Act art. 26.2, AI Act art. 14.4, AI Act cons. 20, AI Act art. 113 a) |
 | [AI Act – Pratiques d'IA interdites (art. 5)](ai-act-pratiques-interdites.md) | AI Act | 2026-12-05 | AI Act art. 5, AI Act art. 3.39, AI Act art. 3.40, AI Act art. 99.3, AI Act art. 113 a), AI Act cons. 28-45 |
 | [AI Act – Qualifier le système et les rôles (fournisseur, déployeur, importateur, distributeur)](ai-act-qualification.md) | AI Act | 2026-12-05 | AI Act art. 2, AI Act art. 3.1, AI Act art. 3.3, AI Act art. 3.4, AI Act art. 3.6, AI Act art. 3.7 |
@@ -21,6 +21,7 @@
 | [Décision automatisée et profilage](decision-automatisee-profilage.md) | RGPD | 2026-12-05 | RGPD art. 4.4, RGPD art. 13.2.f, RGPD art. 14.2.g, RGPD art. 15.1.h, RGPD art. 21, RGPD art. 22 |
 | [Données sensibles, condamnations, NIR et biométrie](donnees-sensibles.md) | RGPD | 2026-12-05 | RGPD art. 4.13-15, RGPD art. 9, RGPD art. 10, RGPD art. 35.3.b, RGPD cons. 51-56, Loi I&L art. 6 |
 | [Droits des personnes](droits-des-personnes.md) | RGPD | 2026-12-05 | RGPD art. 11, RGPD art. 12, RGPD art. 15, RGPD art. 16, RGPD art. 17, RGPD art. 18 |
+| [Enrichissement de contacts B2B (Kaspr, Dropcontact, Lusha, Apollo, Hunter, Breeze Intelligence, scraping)](enrichissement-de-contacts.md) | RGPD | 2026-12-05 | RGPD art. 4.7-4.8, RGPD art. 5.1.e, RGPD art. 6.1.f, RGPD art. 14, RGPD art. 15, RGPD art. 21 |
 | [Information et transparence](information-transparence.md) | RGPD | 2026-12-05 | RGPD art. 5.1.a, RGPD art. 12, RGPD art. 13, RGPD art. 14, RGPD art. 21.4, RGPD cons. 39 |
 | [Données des mineurs](mineurs.md) | RGPD | 2026-12-05 | RGPD art. 6.1.f, RGPD art. 8, RGPD art. 12.1, RGPD art. 17.1.f, RGPD art. 35, RGPD cons. 38 |
 | [Minimisation, pseudonymisation et anonymisation](minimisation-pseudonymisation.md) | RGPD | 2026-12-05 | RGPD art. 4.1, RGPD art. 4.5, RGPD art. 5.1.c, RGPD art. 11, RGPD art. 25, RGPD art. 32.1.a |
