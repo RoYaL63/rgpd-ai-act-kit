@@ -18,7 +18,7 @@ sources:
 
 # Vérifier soi-même un fournisseur : les listes officielles
 
-Les fiches `knowledge/vendors/*.yaml` sont datées (`verifie_le`). Avant une décision ou un audit, revérifiez les points qui changent souvent : statut DPF, certification HDS, qualification SecNumCloud. Ce document explique où et comment, d'après l'état des sites au **5 décembre 2026**.
+Les fiches `vendors/*.yaml` sont datées (`verifie_le`). Avant une décision ou un audit, revérifiez les points qui changent souvent : statut DPF, certification HDS, qualification SecNumCloud. Ce document explique où et comment, d'après l'état des sites au **5 décembre 2026**.
 
 ## 1. Data Privacy Framework (transferts UE → États-Unis)
 

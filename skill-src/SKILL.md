@@ -27,7 +27,7 @@ Tu aides un développeur ou un intégrateur français à **vérifier**, **contre
 
 1. Lis la date et l'état du droit dans `references/VEILLE.md` et les versions dans `references/sources.lock.json`.
 2. Si tu as accès au web, récupère `https://royal63.github.io/rgpd-ai-act-kit/veille.json` (mis à jour chaque semaine par le dépôt) et compare `derniere_verification` et les versions consolidées avec ta base. Si l'accès échoue, tu peux aussi consulter les actualités de la CNIL (https://www.cnil.fr/fr/actualites) et de l'AI Office.
-3. Indique en tête de réponse : « Base à jour au JJ/MM/AAAA » et, si une évolution est détectée ou si la base a plus de 3 mois, un avertissement sur les points concernés.
+3. Indique en tête de réponse : « Base à jour au JJ/MM/AAAA » suivi du résultat de la vérification, par exemple « aucune évolution détectée (veille.json du JJ/MM) » ou « veille.json inaccessible ; actualités CNIL consultées le JJ/MM : rien de nouveau sur ce sujet ». Si une évolution est détectée ou si la base a plus de 3 mois, ajoute un avertissement sur les points concernés.
 4. Pour les dates d'application de l'AI Act, fie-toi à `references/themes/ai-act-calendrier.md` (le règlement a été modifié en 2026) et compare toujours à la **date du jour**.
 
 ## Étape 1 — Identifier le mode
@@ -66,7 +66,7 @@ Vérifie : données envoyées au modèle (minimisation, sensibles), information 
 
 ## Carte des références
 
-Charge uniquement ce dont tu as besoin.
+Charge uniquement ce dont tu as besoin. Les fiches thématiques sont longues : commence par leurs sections « L'essentiel » et « Signaux d'alerte à repérer dans un audit » (recherche le titre de section), puis lis le reste si nécessaire.
 
 | Besoin | Fichier |
 |---|---|

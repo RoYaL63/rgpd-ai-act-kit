@@ -21,6 +21,9 @@ Pour chaque nœud ou module : nom, type, **service** (voir `vendors/INDEX.md` �
 - Make : `flow[].module` (`app:action`, ex. `hubspotcrm:createContact`), routes imbriquées (`routes[].flow`), `onerror`.
 - Nœuds HTTP génériques : identifier le service par le domaine appelé.
 - Nœuds Code / Function : lire le code, il peut appeler des API ou journaliser des données.
+- **Connexions** : vérifier `connections` (n8n) ou les routes (Make). Des nœuds orphelins ou désactivés signalent un export incomplet : le dire, et s'appuyer sur la description de l'utilisateur.
+- **Noms des credentials et connexions** (« OpenAI compte perso », une adresse e-mail) : ce sont des indices sur **qui possède les comptes** (l'agence ou le client), donc sur les rôles RGPD (art. 28) et AI Act (fournisseur ou déployeur). Ne pas recopier les adresses.
+- **Domaine HTTP inconnu du registre** : ne rien affirmer sur ce service. Le signaler ❓, demander son identité, et donner la méthode de vérification (DPA, région, sous-traitants, liste DPF : `vendors/_listes-officielles.md`). S'interroger d'abord sur la nécessité de l'appel (minimisation).
 
 ## 2. Cartographie des flux de données
 
@@ -30,6 +33,7 @@ Construire le tableau : **source → transformation → destination**, avec pour
 |---|---|---|---|---|---|
 
 Questions :
+- **Texte libre** (message, commentaire, transcription) : des données sensibles peuvent y être fournies **spontanément** (santé, handicap, grossesse, religion…). Leur réception n'est pas fautive, mais les **traiter** (stocker, envoyer à un LLM, publier dans Slack) suppose une exception de l'art. 9.2. Recommander : champs fermés, avertissement sous le champ, canal dédié (ex. référent handicap), filtre ou pseudonymisation avant les tiers.
 - Quelles **catégories** de données transitent ? Repérer les champs (`email`, `phone`, `nom`, `adresse`, `date_naissance`, `message` libre…). Un champ de **texte libre** peut contenir n'importe quoi, y compris des données de santé : à signaler.
 - Y a-t-il des **données sensibles** (art. 9 : santé, origine, opinions, religion, syndicat, génétique, biométrie, vie ou orientation sexuelle) ? des données d'infraction (art. 10) ? un **NIR** ? des **mineurs** ?
 - Où sont **stockées** les données, y compris de façon involontaire :

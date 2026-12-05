@@ -2,7 +2,7 @@
 title: Mises à jour et contributions
 description: Comment la base reste à jour, et comment proposer une correction.
 sidebar:
-  order: 4
+  order: 6
 ---
 
 ## Mise à jour automatique
