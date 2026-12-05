@@ -41,7 +41,7 @@ sources:
   - exceptions : contrat en cours et presse ;
   - interdiction totale pour la rénovation énergétique et l'adaptation du logement.
 - **Toujours** dans un message de prospection : identité réelle de l'émetteur, objet en rapport avec l'offre, et **moyen gratuit et simple de se désinscrire**.
-- **Enrichissement et scraping** (LinkedIn, extensions type Kaspr, Lusha, Dropcontact, Apollo) : le RGPD s'applique pleinement. KASPR a été sanctionné de **240 000 €** pour avoir collecté des coordonnées que les utilisateurs avaient masquées. **Information art. 14** à faire **au plus tard au premier contact**.
+- **Enrichissement et scraping** (LinkedIn, extensions type Kaspr, Lusha, Dropcontact, Apollo) : le RGPD s'applique pleinement. KASPR a été sanctionné de **240 000 €** pour avoir collecté des coordonnées que les utilisateurs avaient masquées. **Information art. 14** à faire **au plus tard au premier contact**. Détail (rôles des outils, sanctions, transferts) : [enrichissement-de-contacts](enrichissement-de-contacts.md).
 - **Achat ou location de fichiers** : le consentement doit avoir été recueilli **pour la transmission à des partenaires**, avec une liste exhaustive. Un engagement contractuel du courtier « RGPD compliant » ne suffit pas : il faut contrôler les formulaires et pouvoir **prouver** le consentement.
 - **Outils de cold emailing** (lemlist, La Growth Machine, Instantly…) : la prospection B2B peut être licite, mais les **pixels d'ouverture et liens traçants** exigent en principe un consentement (recommandation CNIL de 2026), indépendamment de la licéité de l'envoi.
 

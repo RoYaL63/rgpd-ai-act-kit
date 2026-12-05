@@ -26,7 +26,7 @@ hds:
   details: "Absent de la liste HDS de l'ANS (consultée le 2026-12-05). Typeform indique être audité HIPAA, ce qui ne vaut pas HDS."
 entrainement_sur_donnees_client:
   par_defaut: inconnu
-  details: "La FAQ IA indique que les données client et répondants ne servent pas à entraîner les modèles généralistes des fournisseurs IA tiers. Elle ne dit rien d'éventuels modèles propres à Typeform. Les conditions détaillées sont dans les « AI Services Terms » (non lues)."
+  details: "Fournisseurs tiers : la FAQ IA (consultée le 2026-12-05) indique que Typeform n'utilise pas les Customer Data ni les Respondent Data pour entraîner les modèles généralistes des fournisseurs IA tiers ; Typeform peut traiter des données pour surveiller les hallucinations, et ces données ne sont pas partagées avec des tiers pour entraîner ou améliorer leurs modèles. Modèles propres à Typeform : ni la FAQ, ni les AI Services Terms (fournisseurs : Anthropic via Amazon Bedrock, OpenAI, Google Gemini), ni la politique de confidentialité (version du 14 mars 2024) ne disent si Typeform entraîne ses propres modèles : d'où « inconnu ». Les fonctions IA (Typeform AI, FAQ with AI, Clarify with AI, Qualitative Insights, Research Flow) sont des « Optional Features ». Pour trancher : demander une confirmation écrite à gdpr@typeform.com ou la faire inscrire au DPA Enterprise."
 certifications: ["SOC 2 Type II", "ISO/IEC 27001:2022", "ISO/IEC 27017:2015", "ISO/IEC 27018:2019", "ISO/IEC 42001", "HIPAA (audit)"]
 sous_traitants_url: https://help.typeform.com/hc/en-us/articles/360029617191-What-other-companies-do-we-share-data-with
 conservation: "DPA Enterprise : à l'échéance, le client choisit suppression ou restitution ; supprimer le compte entraîne la suppression des données personnelles (§ 8)."
@@ -35,6 +35,7 @@ points_attention:
   - "Les fonctions optionnelles (IA, enrichissement de réponses, vidéo, SMS, intégrations natives) ajoutent des transferts US sous CCT."
   - "L'enrichissement (FullContact, ScaleStack) complète l'email du répondant avec des données démographiques et professionnelles : c'est une collecte indirecte à justifier (base légale, information art. 14)."
   - "Les formulaires collectent souvent plus que nécessaire (champs libres) : risque de données sensibles non prévues."
+  - "Fonctions IA optionnelles : les questions et contenus du compte (formulaires, réponses soumises à l'IA) peuvent être exposés à Anthropic (Bedrock), OpenAI ou Google ; pas d'entraînement des modèles tiers selon la FAQ, mais rien d'écrit sur les modèles propres de Typeform."
 recommandations:
   - "Pour des formulaires grand public en France, viser l'hébergement UE ou réduire au minimum les données collectées."
   - "Désactiver l'enrichissement et les fonctions IA si elles ne sont pas indispensables."
@@ -54,6 +55,10 @@ sources:
     url: https://help.typeform.com/hc/en-us/articles/360029259552-Security-at-Typeform
   - titre: "Typeform – AI with Typeform FAQ"
     url: https://help.typeform.com/hc/en-us/articles/33777155298708-AI-with-Typeform-FAQ
+  - titre: "Typeform – AI Services (conditions des fonctions IA optionnelles, fournisseurs)"
+    url: https://www.typeform.com/legal/ai-services
+  - titre: "Typeform – Privacy Policy (mise à jour le 14 mars 2024)"
+    url: https://www.typeform.com/legal/privacy-policy
   - titre: "ANS – Liste des hébergeurs certifiés HDS"
     url: https://esante.gouv.fr/produits-services/cybersecurite/hds/liste-des-hebergeurs-certifies
 verifie_le: 2026-12-05

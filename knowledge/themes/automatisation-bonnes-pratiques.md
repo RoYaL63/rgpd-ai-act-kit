@@ -13,6 +13,8 @@ sources:
     url: https://docs.n8n.io/workflows/settings/
   - titre: "n8n – Manage execution data"
     url: https://docs.n8n.io/hosting/scaling/execution-data/
+  - titre: "n8n Cloud – Manage your data (rétention par plan)"
+    url: https://docs.n8n.io/deploy/use-n8n-cloud/configure-cloud/manage-your-data
   - titre: "n8n – Webhook node"
     url: https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/
   - titre: "n8n – Data pinning"
@@ -37,7 +39,8 @@ sources:
 
 - Une automatisation est **un traitement de données personnelles à part entière**. Elle a une finalité, des sources, des destinataires et des durées. Elle doit apparaître au **registre** (art. 30) et être conçue « privacy by design » (art. 25).
 - La plateforme d'automatisation est un **stockage caché** :
-  - **historique des exécutions** : n8n sauvegarde par défaut toutes les exécutions réussies ou en erreur et les garde **14 jours** (`EXECUTIONS_DATA_MAX_AGE=336`) dans la limite de **10 000** exécutions ;
+  - **historique des exécutions** : n8n auto-hébergé sauvegarde par défaut toutes les exécutions réussies, en erreur et manuelles. Il les garde **336 heures (14 jours)**, dans la limite de **10 000** exécutions (doc n8n, vérifié le 05/12/2026, détail en section 2) ;
+  - n8n Cloud : **7 jours** et 2 500 exécutions (Starter), **30 jours** et 25 000 (Pro), durée illimitée et 50 000 (Enterprise) ;
   - Make conserve les données de chaque run selon le plan ;
   - data stores et data tables ;
   - données épinglées (pinData) ;
@@ -48,6 +51,18 @@ sources:
 - **Droits des personnes** : prévoir dès la conception une **suppression en cascade** (CRM, tableur, ESP, vector store, logs) et une liste d'opposition propagée.
 - **Tests** avec des **données fictives**, pas des exports de production. Purger les pinData avant de partager ou de versionner un workflow.
 - Choisir la **région** (Make eu1/eu2, n8n auto-hébergé dans l'UE) et vérifier les **sous-traitants** de chaque nœud. Chaque nœud tiers est un destinataire.
+
+## En un coup d'œil : signaux d'alerte
+
+Détail dans la section « Signaux d'alerte à repérer dans un audit » plus bas.
+
+- Clé `pinData` non vide dans l'export JSON → données réelles stockées dans le workflow (section 2, pinData).
+- Chaîne de type `sk-`, `Bearer `, `api_key=` ou `password` en clair dans un nœud → secret exposé (section 2, Credentials).
+- Pas de `saveDataSuccessExecution: "none"` dans `settings`, ou `EXECUTIONS_DATA_PRUNE=false` → historique conservé sans limite justifiée (section 2, tableau).
+- Webhook avec `authentication: "none"` ou CORS `*` → déclenchement par n'importe qui (section 5).
+- Alerte d'erreur qui envoie `$json` ou `JSON.stringify(...)` vers Slack ou un e-mail → fuite de données dans la messagerie (section 6).
+- Scénario Make sans « Keep data confidential », ou organisation en zone `us1` / `us2` → stockage et transfert à analyser (section 3).
+- Aucun workflow de suppression, ou désinscription gérée dans un seul outil → droits non exerçables sur toute la chaîne (section 7).
 
 ## Ce que disent les textes
 
@@ -98,16 +113,20 @@ sources:
 
 **2. Réglages n8n (auto-hébergé)** – noms exacts selon la doc officielle
 
-| Variable / réglage | Défaut | Recommandation |
+Valeurs par défaut de rétention des exécutions **vérifiées le 05/12/2026** sur [Executions environment variables](https://docs.n8n.io/hosting/configuration/environment-variables/executions/) et [Manage execution data](https://docs.n8n.io/hosting/scaling/execution-data/). Elles peuvent changer d'une version à l'autre : revérifier pour la version installée.
+
+| Variable / réglage | Défaut (doc n8n) | Recommandation |
 |---|---|---|
 | `EXECUTIONS_DATA_SAVE_ON_SUCCESS` | `all` | `none` pour les workflows de production qui traitent des données personnelles (ou par workflow) |
 | `EXECUTIONS_DATA_SAVE_ON_ERROR` | `all` | `all` avec un pruning court, ou `none` si l'alerte suffit |
 | `EXECUTIONS_DATA_SAVE_MANUAL_EXECUTIONS` | `true` | `false` en production |
 | `EXECUTIONS_DATA_SAVE_ON_PROGRESS` | `false` | laisser `false` |
-| `EXECUTIONS_DATA_PRUNE` | `true` | laisser `true` |
-| `EXECUTIONS_DATA_MAX_AGE` | `336` (heures = 14 j) | ex. `72` à `168` selon le besoin de débogage |
-| `EXECUTIONS_DATA_PRUNE_MAX_COUNT` | `10000` | réduire selon le volume (`0` = pas de limite : à éviter) |
+| `EXECUTIONS_DATA_PRUNE` | `true` (suppression automatique au fil de l'eau) | laisser `true` |
+| `EXECUTIONS_DATA_MAX_AGE` | `336` (heures, soit 14 jours) | ex. `72` à `168` selon le besoin de débogage |
+| `EXECUTIONS_DATA_PRUNE_MAX_COUNT` | `10000` (les plus anciennes sont supprimées en premier) | réduire selon le volume (`0` = pas de limite : à éviter) |
 | `EXECUTIONS_DATA_HARD_DELETE_BUFFER` | `1` (heure) | laisser |
+| `EXECUTIONS_DATA_PRUNE_SOFT_DELETE_INTERVAL` | `60` (minutes) | laisser |
+| `EXECUTIONS_DATA_PRUNE_HARD_DELETE_INTERVAL` | `15` (minutes) | laisser |
 | `N8N_ENCRYPTION_KEY` | générée au premier démarrage | la fixer explicitement, la stocker dans un coffre, la sauvegarder **séparément** des données |
 | `N8N_BLOCK_ENV_ACCESS_IN_NODE` | `true` | laisser `true` (les nœuds Code n'accèdent pas aux variables d'environnement) |
 | `N8N_SECURE_COOKIE` | `true` | laisser `true` (HTTPS) |
@@ -119,6 +138,17 @@ sources:
   - « Save manual executions » désactivé (`saveManualExecutions: false`) ;
   - « **Redact production execution data** » = *Redact* (masque les entrées et sorties des nœuds dans l'historique) ;
   - un « Error Workflow » dédié.
+
+  La page [Workflow settings](https://docs.n8n.io/workflows/settings/) (consultée le 05/12/2026) décrit ces options sans indiquer de valeur par défaut. Si rien n'est réglé dans le workflow, ce sont les variables d'instance ci-dessus qui s'appliquent (`INTERPRÉTATION`, à vérifier dans l'éditeur de la version installée). Si l'administrateur impose la redaction au niveau de l'instance, les options de redaction sont verrouillées sur *Redact*.
+- **n8n Cloud** : la rétention est fixée par plan ([Manage your data](https://docs.n8n.io/deploy/use-n8n-cloud/configure-cloud/manage-your-data), vérifié le 05/12/2026) :
+
+  | Plan | Exécutions conservées (max) | Durée de rétention |
+  |---|---|---|
+  | Start / Starter | 2 500 | 7 jours |
+  | Pro | 25 000 | 30 jours |
+  | Enterprise | 50 000 | illimitée |
+
+  Le premier seuil atteint (durée ou nombre) déclenche la suppression, en commençant par les plus anciennes. La page ne donne **pas** de valeur pour les plans Trial, Business et l'ancien plan Power : **à vérifier** auprès de n8n. Sur Enterprise, la rétention illimitée impose de fixer soi-même une durée (réglages par workflow, purge via l'API).
 - **pinData** : les données épinglées sont enregistrées **dans le workflow** (propriété `pinData` du JSON exporté). Les supprimer avant export, partage, commit Git ou publication d'un template. Elles ne servent qu'en test.
 - **Credentials** : toujours via le gestionnaire de credentials (chiffré). Jamais `Authorization: Bearer sk-...` en dur dans un nœud HTTP Request ni dans un Code node. Un credential par environnement et par usage (moindre privilège). Rotation en cas de départ ou de fuite.
 - **Accès** : SSO et MFA, rôles (projets) pour limiter qui voit les exécutions, et l'instance ne doit pas être exposée sans reverse proxy HTTPS.
@@ -203,10 +233,11 @@ sources:
 - EDPB, Guidelines 4/2019 on Article 25 : https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-42019-article-25-data-protection-design-and_en
 - CNIL, guide de la sécurité des données personnelles : https://www.cnil.fr/fr/guide-de-la-securite-des-donnees-personnelles
 - CNIL, registre : https://www.cnil.fr/fr/RGPD-le-registre-des-activites-de-traitement
-- n8n, executions env vars : https://docs.n8n.io/hosting/configuration/environment-variables/executions/
+- n8n, executions env vars (valeurs par défaut vérifiées le 05/12/2026) : https://docs.n8n.io/hosting/configuration/environment-variables/executions/
 - n8n, security env vars : https://docs.n8n.io/hosting/configuration/environment-variables/security/
 - n8n, workflow settings : https://docs.n8n.io/workflows/settings/
 - n8n, execution data : https://docs.n8n.io/hosting/scaling/execution-data/
+- n8n Cloud, manage your data (rétention par plan, vérifié le 05/12/2026) : https://docs.n8n.io/deploy/use-n8n-cloud/configure-cloud/manage-your-data
 - n8n, Webhook node : https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/
 - n8n, data pinning : https://docs.n8n.io/data/data-pinning/
 - Make, scenario settings : https://help.make.com/scenario-settings

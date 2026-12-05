@@ -80,7 +80,7 @@ Charge uniquement ce dont tu as besoin. Les fiches thématiques sont longues : c
 | Fournisseurs : DPA, région, HDS, DPF, entraînement | `references/vendors/INDEX.md` puis `references/vendors/<id>.yaml` |
 | Checklists d'audit et modèle de rapport | `references/checklists/` |
 
-Thèmes clés : `consentement`, `bases-legales`, `donnees-sensibles`, `donnees-sante-hds`, `cookies-traceurs`, `prospection-commerciale`, `transferts-hors-ue`, `sous-traitance-dpa`, `information-transparence`, `droits-des-personnes`, `conservation`, `minimisation-pseudonymisation`, `securite-violations`, `aipd`, `registre-des-traitements`, `decision-automatisee-profilage`, `mineurs`, `sanctions-et-controle`, `llm-et-donnees-personnelles`, `automatisation-bonnes-pratiques`, `brief-privacy-by-design`, `ai-act-calendrier`, `ai-act-qualification`, `ai-act-pratiques-interdites`, `ai-act-haut-risque`, `ai-act-transparence`, `ai-act-gpai`, `ai-act-maitrise-ia`, `ai-act-et-rgpd`, `ai-act-sanctions-gouvernance`.
+Thèmes clés : `consentement`, `bases-legales`, `donnees-sensibles`, `donnees-sante-hds`, `cookies-traceurs`, `prospection-commerciale`, `enrichissement-de-contacts`, `transferts-hors-ue`, `sous-traitance-dpa`, `information-transparence`, `droits-des-personnes`, `conservation`, `minimisation-pseudonymisation`, `securite-violations`, `aipd`, `registre-des-traitements`, `decision-automatisee-profilage`, `mineurs`, `sanctions-et-controle`, `llm-et-donnees-personnelles`, `automatisation-bonnes-pratiques`, `brief-privacy-by-design`, `ai-act-calendrier`, `ai-act-qualification`, `ai-act-pratiques-interdites`, `ai-act-haut-risque`, `ai-act-transparence`, `ai-act-gpai`, `ai-act-maitrise-ia`, `ai-act-et-rgpd`, `ai-act-sanctions-gouvernance`.
 
 ## Rappels qui reviennent souvent
 

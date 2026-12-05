@@ -48,6 +48,18 @@ sources:
 - Données **sensibles** (santé, opinions…) ou **mineurs** : AIPD quasi systématique, fournisseur UE avec rétention nulle, voire modèle local. Santé = [HDS](donnees-sante-hds.md).
 - Si le LLM **décide** (tri de candidatures, scoring, refus) : art. 22 RGPD, et possiblement **haut risque** au sens de l'AI Act (annexe III). S'il **converse** avec des personnes : transparence au titre de l'**art. 50 de l'AI Act**.
 
+## En un coup d'œil : signaux d'alerte
+
+Détail dans la section « Signaux d'alerte à repérer dans un audit » plus bas.
+
+- Prompt qui mappe `{{ JSON.stringify($json) }}` ou des champs `email`, `phone`, `cv`, `transcript` → données non minimisées (« Préparer le prompt »).
+- Workflow LLM sans `saveDataSuccessExecution: "none"` → prompts et réponses conservés 14 jours par défaut dans n8n (« Configurer n8n »).
+- Mémoire d'agent avec un `sessionKey` égal à un e-mail ou un téléphone, sans TTL → conservation illimitée et identifiante (« Mémoire d'agent »).
+- Vector store alimenté par des CV, tickets ou e-mails, sans métadonnée de personne → effacement impossible (« RAG »).
+- Compte grand public (ChatGPT Plus, clé API personnelle) pour des données clients → pas de DPA (« Choisir le fournisseur »).
+- Prompt qui demande d'« évaluer », « scorer » ou « rejeter » des candidats ou des clients → art. 22 RGPD et haut risque AI Act (« Sorties »).
+- Chatbot public sans mention « assistant IA » → AI Act art. 50 (« Transparence » et [ai-act-transparence](ai-act-transparence.md)).
+
 ## Ce que disent les textes
 
 - `TEXTE` RGPD art. 28 : le responsable ne recourt qu'à des sous-traitants présentant des **garanties suffisantes**. Un contrat fixe l'objet, la durée, la nature et la finalité du traitement, les instructions documentées, la confidentialité, la sécurité, les sous-traitants ultérieurs, l'assistance pour les droits, et la **suppression ou restitution** en fin de contrat.

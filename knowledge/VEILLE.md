@@ -12,6 +12,11 @@
 - **Règlement (UE) 2025/2518** du 26 novembre 2025 (JO L du 12.12.2025, CELEX 32025R2518) : règles de **procédure supplémentaires** pour l'application transfrontière du RGPD (guichet unique, réclamations, litiges). **Applicable à partir du 2 avril 2027** (art. 37) ; chapitres III et IV pour les enquêtes ouvertes / réclamations introduites après cette date (art. 36). Il **complète** le RGPD sans le modifier.
 - **Omnibus numérique « données »** – proposition COM(2025) 837 (procédure 2025/0360(COD)) : modifications ciblées du RGPD (définition de données personnelles et pseudonymisation, intérêt légitime pour l'IA, données sensibles résiduelles dans l'IA, notification des violations, cookies/ePrivacy…). **Mandat du Conseil adopté le 21 octobre 2026** ; Parlement européen : stade « Awaiting committee decision » (projet de rapport ITRE/LIBE du 22 juin 2026, amendements du 27 juillet 2026), pas de position plénière ; **trilogues non commencés**. **Rien n'est applicable.** (Sources : communiqué du Conseil du 21.10.2026 ; Observatoire législatif consulté le 2026-12-05.)
 
+### Transferts UE – États-Unis : Data Privacy Framework (décision (UE) 2023/1795)
+
+- Décision d'adéquation du 10 juillet 2023, **en vigueur**. Validée en première instance : **Tribunal, 3 sept. 2025, Latombe/Commission, T-553/23** (recours rejeté).
+- **Pourvoi C-703/25 P** (formé le 31 oct. 2025, JO du 22 déc. 2025, quatre moyens) : **pendant** au 2026-12-05 selon la fiche InfoCuria. Seule décision publiée : **ordonnance du président de la Cour du 4 juin 2026** (EU:C:2026:465) admettant **Microsoft** à intervenir au soutien de la Commission (Allemagne, Irlande et États-Unis la soutiennent depuis la première instance). Avocat général désigné : M. Szpunar. **Pas de conclusions de l'avocat général ni d'arrêt** ; date d'audience non trouvée. Détail : `themes/transferts-hors-ue.md`.
+
 ### AI Act – règlement (UE) 2024/1689 (CELEX 32024R1689)
 
 - En vigueur depuis le 1er août 2024 ; application échelonnée.
@@ -57,7 +62,8 @@
 5. **Normes harmonisées** CEN-CENELEC (JTC 21) pour le haut risque ; **formulaire simplifié** de documentation technique PME (art. 11.1) ; **questionnaire FRIA** du Bureau de l'IA (art. 27.5) ; **recommandations du Comité IA** sur la maîtrise de l'IA (art. 4.3) ; lignes directrices art. 96.1 g) (au plus tard le 1er août 2027) ; modèle de plan de surveillance après commercialisation (au plus tard le 2 septembre 2027).
 6. **Bacs à sable** nationaux (au plus tard le 2 août 2027).
 7. **Règlement 2025/2518** : application le 2 avril 2027.
-8. Éventuelles **décisions du Bureau de l'IA** (art. 75 quinquies : publication des décisions) et premières sanctions nationales.
+8. **Pourvoi DPF C-703/25 P** (Latombe/Commission) : audience, conclusions de l'avocat général (M. Szpunar), arrêt. Une annulation ferait tomber la base des transferts vers les entreprises américaines certifiées DPF (repli sur les CCT + AITD).
+9. Éventuelles **décisions du Bureau de l'IA** (art. 75 quinquies : publication des décisions) et premières sanctions nationales.
 
 ## 3. Sources à surveiller (URL vérifiées le 2026-12-05)
 
@@ -92,6 +98,7 @@
 | Commission – Q/R maîtrise de l'IA | https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers |
 | Conseil de l'UE – communiqué mandat omnibus données (21.10.2026) | https://www.consilium.europa.eu/en/press/press-releases/2026/10/21/digital-rulebook-council-agrees-position-to-simplify-data-protection-privacy-and-cyber-reporting-rules/ |
 | Parlement européen – Observatoire législatif (omnibus données) | https://oeil.secure.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0360(COD) |
+| CJUE – fiche InfoCuria du pourvoi DPF C-703/25 P (Latombe/Commission) | https://curia.europa.eu/juris/liste.jsf?num=C-703/25 |
 | EDPB – documents (avis, lignes directrices) | https://www.edpb.europa.eu/our-work-tools/our-documents_en |
 | CNIL – intelligence artificielle | https://www.cnil.fr/fr/intelligence-artificielle-ia |
 | CNIL – fiches pratiques IA | https://www.cnil.fr/fr/les-fiches-pratiques-ia |

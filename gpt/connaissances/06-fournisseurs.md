@@ -267,8 +267,8 @@ editeur: "Clever Cloud SAS"
 siege: France
 url: https://www.clever.cloud
 noeuds:
-  n8n: []    # pas de nœud natif identifié
-  make: []   # non vérifié
+  n8n: []    # vérifié le 2026-12-05 : pas de nœud officiel (aucun nœud Clever Cloud dans n8n-nodes-base ni page docs.n8n.io) ; appels via le nœud HTTP Request vers api.clever-cloud.com
+  make: []   # vérifié le 2026-12-05 : pas d'app officielle Make (recherche dans le catalogue via l'API Make ; make.com/en/integrations/clever-cloud en 404) ; appels via le module HTTP vers api.clever-cloud.com
   domaines: ["api.clever-cloud.com"]
 offres_examinees: ["PaaS applications", "Add-ons bases de données", "Région « Gouv » (Cloud Temple)"]
 dpa:
@@ -315,6 +315,10 @@ sources:
     url: https://esante.gouv.fr/produits-services/cybersecurite/hds/liste-des-hebergeurs-certifies
   - titre: "ANSSI – Catalogue des produits et services qualifiés (03/12/2026)"
     url: https://messervices.cyber.gouv.fr/visas/catalogue-produits-services-profils-de-protection-sites-certifies-qualifies-agrees-anssi.pdf
+  - titre: "Make – catalogue des intégrations (pas d'app Clever Cloud, vérifié le 2026-12-05)"
+    url: https://www.make.com/en/integrations
+  - titre: "n8n – liste des nœuds intégrés (pas de nœud Clever Cloud, vérifié le 2026-12-05)"
+    url: https://docs.n8n.io/integrations/builtin/app-nodes/
 verifie_le: 2026-12-05
 fiabilite: verifie
 ```
@@ -551,25 +555,37 @@ entrainement_sur_donnees_client:
   details: "Les pages consultées (aide 'AI providers and data zones', sécurité, confidentialité) ne précisent pas si les données des scénarios servent à entraîner des modèles."
 certifications: ["SOC 2 Type II", "SOC 3", "ISO/IEC 27001 (programme de sécurité, selon la page sécurité Make)"]
 sous_traitants_url: https://www.celonis.com/legal/terms-and-conditions/make-services
-conservation: "Journaux d'exécution conservés 30 jours par défaut (durée étendue possible en offre Enterprise). Suppression des données personnelles possible sur demande, y compris après résiliation."
+conservation: "Historique des exécutions (scenario history, avec les bundles d'entrée/sortie de chaque module) : la page sécurité de Make indique 30 jours par défaut et une durée étendue possible en Enterprise ; l'aide Make renvoie à la page tarifs, qui ne publie plus de chiffre par plan (consultée le 2026-12-05). Chiffres par plan relevés seulement dans des sources secondaires (forum communautaire Make, mars 2026, citant l'ancien tableau tarifaire) : Free 7 jours, Core 30, Pro 30, Teams 30, Enterprise 60 (non vérifié sur une page officielle). Logs de webhooks : 3 jours, 30 jours en Enterprise (documentation API Make). Exécutions incomplètes : conservées jusqu'à résolution, dans la limite du quota de stockage (10 Mo par tranche de 10 000 crédits, 2 Go maximum). Suppression des données personnelles possible sur demande, y compris après résiliation."
 points_attention:
   - "Celonis Inc. (New York) est certifiée DPF (EU-U.S., Swiss-U.S., UK Extension, statut actif au 2026-12-05) ; les transferts vers des sous-traitants hors pays adéquats reposent sur des CCT."
   - "Même en zone UE, de nombreux sous-traitants sont hébergés aux États-Unis (outils d'engagement client Chameleon, Peaberry, Candu, Rudderstack ; OpenAI, Anthropic, Google, Groq pour l'IA ; E2B pour l'exécution de code) et le support est assuré par des affiliés Celonis dans le monde entier (dont Inde, Japon, Kosovo, Canada)."
   - "Fonctions IA : en zone UE, Maia, Make AI Web Search et tous les modèles OpenAI du Make AI Provider sont traités aux États-Unis ; certains modèles Claude sont servis depuis le Royaume-Uni ou les États-Unis. Avec votre propre connexion (BYOK) OpenAI/Anthropic/Gemini/Mistral, Make ne garantit plus le traitement UE."
-  - "Les journaux d'exécution (bundles d'entrée/sortie de chaque module) contiennent les données personnelles traitées et sont conservés 30 jours par défaut."
+  - "L'historique des exécutions (bundles d'entrée/sortie de chaque module) contient les données personnelles traitées : 30 jours par défaut selon la page sécurité, durée variable selon le plan d'après l'aide Make (environ 7 jours en Free et 60 jours en Enterprise selon des sources non officielles). Pour ne pas y conserver les données, activer l'option de scénario « Keep data confidential » (les exécutions restent listées, sans leur contenu)."
+  - "Les exécutions incomplètes (option « Store incomplete executions ») conservent les données de l'exécution en échec jusqu'à leur traitement ou suppression manuelle : à purger régulièrement."
+  - "Les logs de webhooks (requêtes reçues) sont conservés 3 jours, 30 jours en Enterprise : à inclure dans la durée de conservation documentée."
   - "Make n'est pas certifié HDS : pas de données de santé."
   - "Les identifiants de modules Make dans les exports sont de la forme 'app:module' (ex. 'google-sheets:addRow') ; chaque app tierce utilisée est un sous-traitant distinct à évaluer."
 recommandations:
   - "Créer l'organisation dans une zone UE (eu1 ou eu2) dès le départ : vérifier la zone dans l'URL du compte."
   - "Pour l'IA en zone UE, éviter Maia, la recherche web et les modèles OpenAI du Make AI Provider ; préférer les modèles listés par Make comme traités dans l'UE, ou une connexion Microsoft Foundry configurée en région UE."
-  - "Désactiver ou limiter le stockage des données d'exécution sur les scénarios traitant des données sensibles, et ne pas conserver de données incomplètes inutiles."
+  - "Activer « Keep data confidential » sur les scénarios qui traitent des données sensibles ou volumineuses de personnes, désactiver « Store incomplete executions » quand la reprise n'est pas indispensable, et indiquer au registre la durée de l'historique applicable à votre plan (à confirmer dans l'interface ou auprès de Make)."
   - "Archiver le DPA, la liste des sous-traitants en vigueur et les TOM dans la documentation de conformité ; surveiller les mises à jour de la liste."
   - "Ne pas faire transiter de données de santé ou de catégories particulières (art. 9 RGPD) par Make."
 sources:
   - titre: "Make Help – AI providers and data zones in Make"
     url: https://help.make.com/ai-providers-and-data-zones-in-make
-  - titre: "Make – Information Security (AWS, SOC 2, ISO 27001, rétention des logs)"
+  - titre: "Make – Information Security (AWS, SOC 2, ISO 27001, logs conservés 30 jours par défaut)"
     url: https://www.make.com/en/security
+  - titre: "Make Help – Scenario history (durée de conservation selon le plan, renvoi à la page tarifs)"
+    url: https://help.make.com/scenario-history
+  - titre: "Make Help – Scenario settings (Keep data confidential, Store incomplete executions)"
+    url: https://help.make.com/scenario-settings
+  - titre: "Make – Pricing (quota d'exécutions incomplètes ; pas de durée d'historique affichée au 2026-12-05)"
+    url: https://www.make.com/en/pricing
+  - titre: "Make Developer Hub – Hooks > Logs (logs de webhooks : 3 jours, 30 jours en Enterprise)"
+    url: https://developers.make.com/api-documentation/api-reference/hooks/logs
+  - titre: "Forum communautaire Make (source secondaire) – durées d'historique par plan citées en mars 2026"
+    url: https://community.make.com/t/need-to-recover-logs-from-an-execution-dating-back-31-days/104931/5
   - titre: "Make – Privacy and GDPR (DPF Celonis Inc., CCT)"
     url: https://www.make.com/en/privacy-and-gdpr
   - titre: "Celonis – Make Services (DPA, liste des sous-traitants novembre 2025, TOM)"
@@ -931,8 +947,8 @@ editeur: "OVH SAS (2 rue Kellermann, 59100 Roubaix)"
 siege: France
 url: https://www.ovhcloud.com
 noeuds:
-  n8n: []    # pas de nœud natif identifié
-  make: []   # non vérifié
+  n8n: []    # vérifié le 2026-12-05 : pas de nœud officiel (aucun nœud OVH dans n8n-nodes-base ni page docs.n8n.io) ; appels via le nœud HTTP Request vers eu.api.ovh.com
+  make: []   # vérifié le 2026-12-05 : pas d'app officielle Make (recherche dans le catalogue via l'API Make ; make.com/en/integrations/ovh et /ovhcloud en 404) ; appels via le module HTTP vers eu.api.ovh.com
   domaines: ["eu.api.ovh.com"]
 offres_examinees: ["Public Cloud", "Bare Metal / serveurs dédiés", "Hosted Private Cloud", "Offres SecNumCloud", "Bases de données managées"]
 dpa:
@@ -980,6 +996,10 @@ sources:
     url: https://esante.gouv.fr/produits-services/cybersecurite/hds/liste-des-hebergeurs-certifies
   - titre: "ANSSI – Catalogue des produits et services qualifiés (03/12/2026), section 3.3 SecNumCloud"
     url: https://messervices.cyber.gouv.fr/visas/catalogue-produits-services-profils-de-protection-sites-certifies-qualifies-agrees-anssi.pdf
+  - titre: "Make – catalogue des intégrations (pas d'app OVHcloud, vérifié le 2026-12-05)"
+    url: https://www.make.com/en/integrations
+  - titre: "n8n – liste des nœuds intégrés (pas de nœud OVHcloud, vérifié le 2026-12-05)"
+    url: https://docs.n8n.io/integrations/builtin/app-nodes/
 verifie_le: 2026-12-05
 fiabilite: verifie
 ```
@@ -994,8 +1014,8 @@ editeur: "Scaleway SAS (8 rue de la Ville-l'Évêque, 75008 Paris)"
 siege: France
 url: https://www.scaleway.com
 noeuds:
-  n8n: []    # pas de nœud natif identifié
-  make: []   # non vérifié
+  n8n: []    # vérifié le 2026-12-05 : pas de nœud officiel (aucun nœud Scaleway dans n8n-nodes-base ni page docs.n8n.io) ; HTTP Request vers api.scaleway.com, ou nœud OpenAI avec URL de base api.scaleway.ai
+  make: []   # vérifié le 2026-12-05 : pas d'app officielle Make (recherche dans le catalogue via l'API Make ; make.com/en/integrations/scaleway en 404) ; module HTTP vers api.scaleway.com / api.scaleway.ai
   domaines: ["api.scaleway.com", "api.scaleway.ai"]   # api.scaleway.ai = Generative APIs (compatibles OpenAI)
 offres_examinees: ["Instances / Elastic Metal / Dedibox", "Object & Block Storage", "Kapsule (Kubernetes)", "Generative APIs"]
 dpa:
@@ -1043,6 +1063,10 @@ sources:
     url: https://cyber.gouv.fr/offre-de-service/solutions-certifiees-et-qualifiees/services-de-securite-evalue/solutions-en-cours-de-qualification/prestataires-secnumcloud/
   - titre: "ANS – Liste des hébergeurs certifiés HDS (SCALEWAY)"
     url: https://esante.gouv.fr/produits-services/cybersecurite/hds/liste-des-hebergeurs-certifies
+  - titre: "Make – catalogue des intégrations (pas d'app Scaleway, vérifié le 2026-12-05)"
+    url: https://www.make.com/en/integrations
+  - titre: "n8n – liste des nœuds intégrés (pas de nœud Scaleway, vérifié le 2026-12-05)"
+    url: https://docs.n8n.io/integrations/builtin/app-nodes/
 verifie_le: 2026-12-05
 fiabilite: partiel
 ```
@@ -1074,8 +1098,8 @@ transferts:
   dpf_source: https://www.dataprivacyframework.gov/list
   clauses_contractuelles_types: true   # la politique de confidentialité cite les CCT de la Commission pour les transferts vers les US et d'autres pays
 hds:
-  certifie: inconnu
-  details: "Slack n'apparaît pas en nom propre dans la liste HDS de l'ANS (consultée le 2026-12-05). Salesforce, Inc. y figure (« entity-wide », activités 1 à 5), mais le document de garanties HDS de Salesforce ne mentionne pas Slack. À considérer comme non HDS sans confirmation écrite."
+  certifie: false
+  details: "Slack n'est certifié HDS pour aucune offre. Liste ANS (lettre S, consultée le 2026-12-05) : aucune entrée Slack ; Salesforce, Inc. y figure (« entity-wide », activités 1 à 5, v2.0 ; et « Own from Salesforce », activités 1, 2, 3, 4, 6). Le portail conformité Salesforce (certificat HDS mis à jour le 17/04/2026, période 10/03/2026 au 27/01/2027) liste les services couverts : Agentforce & Einstein, B2C Commerce (Hyperforce), Data 360, Marketing Cloud (plusieurs éditions), MuleSoft, Quip, Salesforce Services (Sales/Service Cloud, Platform, Industries, first party et Hyperforce), Tableau Cloud. Slack n'y figure pas, et la page conformité de Slack ne mentionne pas HDS (seulement HIPAA). Les données de santé françaises ne doivent donc pas être hébergées dans Slack, y compris en Enterprise Grid ou avec résidence UE."
 entrainement_sur_donnees_client:
   par_defaut: true
   details: "IA générative : pas d'entraînement sur les données client sans opt-in. ML prédictif (suggestions d'emojis, de canaux, etc.) : les données client (messages, fichiers) alimentent les modèles globaux par défaut. Opt-out par email d'un Owner à feedback@slack.com, objet « Slack Global model opt-out request ». Slack AI utilise des LLM tiers hébergés chez AWS ou appelés par API, sans rétention ni entraînement selon Slack."
@@ -1084,6 +1108,7 @@ sous_traitants_url: https://www.salesforce.com/content/dam/web/en_us/www/documen
 conservation: "Rétention paramétrable par le client (workspace, canal, messages et fichiers séparément selon le plan). Sans paramétrage, l'historique est conservé. Slack garde certaines « Other Information » après désactivation pour audit, conformité et litiges."
 points_attention:
   - "Les modèles prédictifs globaux s'entraînent sur les messages par défaut : il faut un opt-out explicite par email."
+  - "Pas de certification HDS (Slack est absent de la liste ANS et du périmètre du certificat HDS de Salesforce) : la conformité HIPAA affichée par Slack ne vaut pas HDS."
   - "Les automatisations qui postent dans Slack (alertes n8n/Make) copient souvent des données personnelles de clients (emails, commandes, tickets) dans un outil hébergé aux US sans résidence UE."
   - "Résidence UE : seulement en Business+ et plus, et les profils membres restent hors région."
   - "Rétention illimitée par défaut : les données des alertes restent indéfiniment."
@@ -1107,6 +1132,10 @@ sources:
     url: https://slack.com/trust/compliance
   - titre: "Salesforce – HDS Representation of guarantees"
     url: https://www.salesforce.com/en-us/wp-content/uploads/sites/4/documents/legal/Agreements/hds-representation-of-guarantees.pdf
+  - titre: "Salesforce Compliance – HDS Certificate (FR), services couverts (Slack absent)"
+    url: https://compliance.salesforce.com/en/documents/a005A00000lDhobQAC
+  - titre: "ANS – Liste des hébergeurs certifiés HDS (lettre S : pas de Slack)"
+    url: https://esante.gouv.fr/produits-services/cybersecurite/hds/liste-des-hebergeurs-certifies
   - titre: "Data Privacy Framework List (Salesforce, covered entities)"
     url: https://www.dataprivacyframework.gov/list
 verifie_le: 2026-12-05
@@ -1207,8 +1236,8 @@ hds:
   certifie: false
   details: "Absent de la liste HDS de l'ANS (consultée le 2026-12-05). Supabase propose un BAA HIPAA (Team/Enterprise), ce qui ne vaut pas certification HDS : inutilisable pour héberger des données de santé de patients français."
 entrainement_sur_donnees_client:
-  par_defaut: inconnu
-  details: "Pas de déclaration officielle trouvée sur l'entraînement. OpenAI figure parmi les sous-traitants (« natural language processing and generation »), pour l'assistant IA du dashboard. Selon un billet officiel, seul le schéma de la base est envoyé par défaut ; des niveaux de partage plus larges (logs, données) existeraient mais n'ont été vus que dans une copie non officielle du code."
+  par_defaut: false
+  details: "Conditions d'utilisation, § 8(b) : Supabase n'utilise pas et ne permet à aucun tiers d'utiliser les Customer Data, les entrées IA (AI Input) ni les sorties IA (AI Output) pour entraîner, affiner ou améliorer un modèle d'IA, sauf consentement écrit préalable du client. Les outils IA (assistant du dashboard) reposent sur des LLM tiers (§ 9(b)) ; OpenAI figure parmi les sous-traitants. Nuance de la politique de confidentialité : Supabase collecte les requêtes et réponses de son outil IA et les utilise pour évaluer les performances du chatbot et améliorer le service ; il n'accède pas au contenu des bases sans consentement. Selon un billet officiel, seul le schéma est envoyé par défaut à l'assistant ; un partage plus large (données, logs) suppose un consentement dans l'organisation."
 certifications: ["SOC 2 Type 2", "ISO/IEC 27001", "HIPAA (BAA disponible)"]
 sous_traitants_url: https://supabase.com/legal/customer-resources/subprocessor-list
 conservation: "Après un événement de suppression : données supprimées sous 30 jours, y compris chez les sous-traitants ; sauvegardes et journaux système conservés jusqu'à 365 jours (DPA § 11.2). Export en libre-service uniquement tant que le compte est actif."
@@ -1217,6 +1246,7 @@ points_attention:
   - "Région non modifiable après création : une erreur (ex. « Europe » générique déployée à Londres) oblige à migrer."
   - "Sous-traitants US qui peuvent voir des données : support (HubSpot, Slack, Notion, Front), supervision (Sentry, Braintrust), OpenAI pour l'IA."
   - "Les clés service_role contournent la RLS : dans n8n/Make, une fuite de credentials expose toute la base."
+  - "Pas d'entraînement de modèles sur les données client sans accord écrit (conditions § 8(b)), mais les prompts et réponses de l'assistant IA sont conservés et servent à améliorer le chatbot (politique de confidentialité)."
   - "Le nœud Vector Store Supabase stocke des embeddings issus de documents : ce sont aussi des données personnelles s'ils en dérivent."
 recommandations:
   - "Créer le projet dans une région UE explicite (eu-west-3 Paris ou eu-central-1 Francfort)."
@@ -1235,6 +1265,10 @@ sources:
     url: https://supabase.com/legal/subprocessor-list/October-12-2026.pdf
   - titre: "Supabase – AI Assistant v2 (blog)"
     url: https://supabase.com/blog/supabase-ai-assistant-v2
+  - titre: "Supabase – Terms of Service (§ 8(b) : pas d'entraînement sur les Customer Data sans consentement écrit ; § 9(b) : LLM tiers)"
+    url: https://supabase.com/terms
+  - titre: "Supabase – Privacy Policy (entrées et sorties de l'outil IA)"
+    url: https://supabase.com/privacy
   - titre: "ANS – Liste des hébergeurs certifiés HDS"
     url: https://esante.gouv.fr/produits-services/cybersecurite/hds/liste-des-hebergeurs-certifies
 verifie_le: 2026-12-05
@@ -1272,7 +1306,7 @@ hds:
   details: "Absent de la liste HDS de l'ANS (consultée le 2026-12-05). Typeform indique être audité HIPAA, ce qui ne vaut pas HDS."
 entrainement_sur_donnees_client:
   par_defaut: inconnu
-  details: "La FAQ IA indique que les données client et répondants ne servent pas à entraîner les modèles généralistes des fournisseurs IA tiers. Elle ne dit rien d'éventuels modèles propres à Typeform. Les conditions détaillées sont dans les « AI Services Terms » (non lues)."
+  details: "Fournisseurs tiers : la FAQ IA (consultée le 2026-12-05) indique que Typeform n'utilise pas les Customer Data ni les Respondent Data pour entraîner les modèles généralistes des fournisseurs IA tiers ; Typeform peut traiter des données pour surveiller les hallucinations, et ces données ne sont pas partagées avec des tiers pour entraîner ou améliorer leurs modèles. Modèles propres à Typeform : ni la FAQ, ni les AI Services Terms (fournisseurs : Anthropic via Amazon Bedrock, OpenAI, Google Gemini), ni la politique de confidentialité (version du 14 mars 2024) ne disent si Typeform entraîne ses propres modèles : d'où « inconnu ». Les fonctions IA (Typeform AI, FAQ with AI, Clarify with AI, Qualitative Insights, Research Flow) sont des « Optional Features ». Pour trancher : demander une confirmation écrite à gdpr@typeform.com ou la faire inscrire au DPA Enterprise."
 certifications: ["SOC 2 Type II", "ISO/IEC 27001:2022", "ISO/IEC 27017:2015", "ISO/IEC 27018:2019", "ISO/IEC 42001", "HIPAA (audit)"]
 sous_traitants_url: https://help.typeform.com/hc/en-us/articles/360029617191-What-other-companies-do-we-share-data-with
 conservation: "DPA Enterprise : à l'échéance, le client choisit suppression ou restitution ; supprimer le compte entraîne la suppression des données personnelles (§ 8)."
@@ -1281,6 +1315,7 @@ points_attention:
   - "Les fonctions optionnelles (IA, enrichissement de réponses, vidéo, SMS, intégrations natives) ajoutent des transferts US sous CCT."
   - "L'enrichissement (FullContact, ScaleStack) complète l'email du répondant avec des données démographiques et professionnelles : c'est une collecte indirecte à justifier (base légale, information art. 14)."
   - "Les formulaires collectent souvent plus que nécessaire (champs libres) : risque de données sensibles non prévues."
+  - "Fonctions IA optionnelles : les questions et contenus du compte (formulaires, réponses soumises à l'IA) peuvent être exposés à Anthropic (Bedrock), OpenAI ou Google ; pas d'entraînement des modèles tiers selon la FAQ, mais rien d'écrit sur les modèles propres de Typeform."
 recommandations:
   - "Pour des formulaires grand public en France, viser l'hébergement UE ou réduire au minimum les données collectées."
   - "Désactiver l'enrichissement et les fonctions IA si elles ne sont pas indispensables."
@@ -1300,6 +1335,10 @@ sources:
     url: https://help.typeform.com/hc/en-us/articles/360029259552-Security-at-Typeform
   - titre: "Typeform – AI with Typeform FAQ"
     url: https://help.typeform.com/hc/en-us/articles/33777155298708-AI-with-Typeform-FAQ
+  - titre: "Typeform – AI Services (conditions des fonctions IA optionnelles, fournisseurs)"
+    url: https://www.typeform.com/legal/ai-services
+  - titre: "Typeform – Privacy Policy (mise à jour le 14 mars 2024)"
+    url: https://www.typeform.com/legal/privacy-policy
   - titre: "ANS – Liste des hébergeurs certifiés HDS"
     url: https://esante.gouv.fr/produits-services/cybersecurite/hds/liste-des-hebergeurs-certifies
 verifie_le: 2026-12-05

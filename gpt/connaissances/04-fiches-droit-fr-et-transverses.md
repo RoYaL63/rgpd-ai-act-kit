@@ -179,9 +179,22 @@
 - L'**HDS** (CSP art. L.1111-8) est une obligation **française** distincte du RGPD : quiconque **héberge pour le compte d'un tiers** des données de santé **recueillies lors d'activités de prévention, de diagnostic, de soins ou de suivi social et médico-social** doit être **certifié HDS**. Le client (cabinet, clinique, éditeur) doit vérifier ce certificat (R.1111-8-8 II).
 - Héberger sans certificat est un délit : **3 ans d'emprisonnement et 45 000 € d'amende** (CSP art. L.1115-1).
 - **Nouveau depuis le 26 septembre 2026** (décret n° 2026-209 du 24 mars 2026) : le **stockage** doit se faire **exclusivement dans l'EEE**. Un transfert hors EEE, **y compris un accès à distance**, n'est possible qu'avec une décision d'adéquation ou des garanties de l'art. 46 RGPD décrites dans le contrat. L'hébergeur doit aussi publier une **cartographie** des transferts et accès distants (R.1111-9-1, R.1111-11).
-- Référentiel de certification : la **v2.0** (arrêté du 26 avril 2024) est la seule valable depuis le 16 mai 2026. Une **v2.1** est en préparation : aucun arrêté n'était publié au JO au 5 décembre 2026.
+- Référentiel de certification : la **v2.0** (arrêté du 26 avril 2024) est la seule valable depuis le 16 mai 2026 (fin de la transition des certificats v1.1). La **v2.1** (transparence sur les transferts et les lois extra-européennes) était annoncée par l'ANS pour octobre 2026, applicable 3 mois après : au 5 décembre 2026, **son arrêté n'est pas publié au JO**, la v2.0 reste donc le référentiel opposable.
 - Pour un dev : la question n'est pas « mon outil est-il bon ? », mais **chaque maillon qui stocke des données de santé** (Calendly, n8n Cloud, Make, Airtable, logs d'exécution, API LLM, vector store) est-il certifié HDS **pour le bon périmètre** ?
 - Beaucoup de cas sont des **zones grises** (coach bien-être, école qui demande une RQTH, transcription LLM sans stockage) : on documente l'analyse et, dans le doute, on **minimise** ou on choisit un hébergeur HDS.
+
+## En un coup d'œil : signaux d'alerte
+
+Tri rapide d'un export de workflow ou d'un brief. La liste complète est dans « Signaux d'alerte à repérer dans un audit ».
+
+- **Contexte de soins** (cabinet, clinique, kiné, psy, pharmacie, médico-social) **et** un champ qui révèle la santé (motif, pathologie, traitement, handicap / RQTH) → section « Ce que disent les textes » (L.1111-8, art. 9 RGPD).
+- **Outil SaaS dans la chaîne** (Calendly, Google Sheets, Airtable, Notion, n8n Cloud, Make) sans preuve qu'il figure sur la liste ANS pour le bon périmètre → « Concrètement », exemple 1.
+- **Historique d'exécutions conservé** sur un flux de santé (`saveDataSuccessExecution` à `all` dans n8n, scénario Make sans « Keep data confidential ») → « Concrètement », règles générales.
+- **Appel LLM** (`api.openai.com`, `api.anthropic.com`…) qui reçoit une transcription, un compte rendu ou un dossier patient → « Concrètement », exemple 2.
+- **Région ou accès hors EEE** (zone `us1.make.com` / `us2.make.com`, région US, support ou prestataire offshore) → R.1111-9-1 et « Interprétation et zones grises » (accès à distance).
+- **Branche d'erreur** qui recopie `$json` vers Slack, Discord ou un e-mail → « Concrètement », règles générales.
+- **Brief** « exporter pour faire des stats » ou « entraîner un modèle » sur ces données → « Doctrine », entrepôts de données de santé.
+- Prestataire « certifié HDS » sans activité (1° à 6°) ni version précisées, ou certificat v1.1 → « Doctrine », ANS.
 
 ## Ce que disent les textes
 
@@ -238,7 +251,14 @@
   - les données de santé **par destination** : celles qui le deviennent par l'usage médical qui en est fait.
 - `DOCTRINE` **CJUE, OT, C-184/20 (1er août 2022)** : des données qui permettent de **déduire indirectement** une information sensible (ex. le nom du conjoint révèle l'orientation sexuelle) relèvent de l'art. 9.
 - `DOCTRINE` **CJUE, Lindenapotheke, C-21/23 (4 octobre 2024)** : les données saisies par un client pour commander en ligne des médicaments réservés aux pharmacies, même **sans ordonnance**, sont des données de santé. Il suffit qu'un lien avec la santé d'une personne puisse être établi, sans certitude. C'est une lecture **large**.
-- `DOCTRINE` **ANS** : depuis le 16 mai 2026, seuls les certificats délivrés selon le référentiel **v2.0** sont valides. Les certificats v1.1 ne le sont plus ([FAQ ANS](https://esante.gouv.fr/faq/comment-sorganise-la-transition-avec-la-nouvelle-version-du-referentiel)). La liste officielle des hébergeurs certifiés, avec leur périmètre (les 6 activités), est publiée par l'ANS.
+- `DOCTRINE` **ANS – transition v1.1 → v2.0** : délai de 6 mois pour les organismes certificateurs (16 novembre 2024) et de 24 mois pour les hébergeurs déjà certifiés, à compter de la publication de l'arrêté du 26 avril 2024. Depuis le **16 mai 2026**, seuls les certificats **v2.0** sont valides ([FAQ ANS, mise à jour le 22 septembre 2026](https://esante.gouv.fr/faq/comment-sorganise-la-transition-avec-la-nouvelle-version-du-referentiel)). La liste officielle des hébergeurs certifiés, avec leur périmètre (les 6 activités) et la version du référentiel, est publiée par l'ANS.
+- `DOCTRINE` **ANS – référentiel v2.1** ([actualité du 15 juillet 2026](https://esante.gouv.fr/actualites/referentiel-hds-v21-les-evolutions-anticiper-des-maintenant)) :
+  - calendrier annoncé : publication prévue en **octobre 2026**, application **3 mois après** (« soit en décembre 2026 ») ; ensuite, tous les audits (initial, surveillance, renouvellement) se font en v2.1 et l'absence des mentions exigées est une non-conformité ;
+  - **pas d'audit supplémentaire** : la conformité v2.1 est vérifiée au prochain audit de surveillance ou de renouvellement ;
+  - contrats, **y compris déjà signés** : indiquer que l'hébergeur n'est soumis à aucune loi d'un pays tiers lui imposant un transfert, ou décrire le transfert vers un pays adéquat (motif, types de données, pays) ; un **accès distant est un transfert** ;
+  - les **tiers archiveurs** agréés pour l'archivage numérique de données de santé doivent aussi être certifiés HDS.
+
+  État au 5 décembre 2026 : **aucun arrêté d'approbation de la v2.1 au JO** (recherche Légifrance par titre). Le calendrier a glissé ; l'échéance réelle sera la publication de l'arrêté + 3 mois. Les nouveautés recoupent les clauses de R.1111-11 déjà applicables depuis le 26 septembre 2026 : exigez-les dès maintenant dans les contrats.
 - `DOCTRINE` **CNIL – référentiels santé** ([page CNIL](https://www.cnil.fr/fr/les-decisions-de-la-cnil/les-referentiels-et-methodologies-de-reference-sante)) :
   - le référentiel « gestion des cabinets médicaux et paramédicaux » (2020) recommande une conservation de 5 ans en base active après le dernier passage, puis un archivage intermédiaire ;
   - il existe un référentiel sur les traitements de santé hors recherche, un référentiel **entrepôts de données de santé**, et les **méthodologies de référence** (MR-001 et suivantes) pour la recherche.
@@ -326,6 +346,7 @@
 - Rappels de RDV mentionnant la spécialité ou le motif dans l'objet du message.
 - Contrat avec l'hébergeur sans liste des lieux d'hébergement, sans clause sur les accès depuis un pays tiers ni réversibilité (R.1111-11).
 - Certificat HDS v1.1 présenté comme valide après le 16 mai 2026.
+- Contrat HDS muet sur la soumission de l'hébergeur à des lois extra-européennes ou sur les transferts et accès distants (exigé par R.1111-11 depuis le 26 septembre 2026, et contrôlé en audit dès l'application de la v2.1).
 
 ## Questions à poser pour trancher
 
@@ -353,6 +374,7 @@
 - CNIL, référentiels santé : https://www.cnil.fr/fr/les-decisions-de-la-cnil/les-referentiels-et-methodologies-de-reference-sante
 - ANS, HDS : https://esante.gouv.fr/produits-services/hds ; liste des hébergeurs certifiés : https://esante.gouv.fr/offres-services/hds/liste-des-herbergeurs-certifies
 - ANS, FAQ transition référentiel : https://esante.gouv.fr/faq/comment-sorganise-la-transition-avec-la-nouvelle-version-du-referentiel
+- ANS, référentiel HDS v2.1 (actualité du 15 juillet 2026) : https://esante.gouv.fr/actualites/referentiel-hds-v21-les-evolutions-anticiper-des-maintenant ; page HDS : https://esante.gouv.fr/produits-services/cybersecurite/hds
 - Guide HAS-CNIL IA en contexte de soins (2026) : https://www.cnil.fr/sites/default/files/2026-03/guide_has_cnil_recommandations_ia.pdf
 - CJUE C-21/23 Lindenapotheke : https://curia.europa.eu/juris/liste.jsf?num=C-21/23
 - CJUE C-184/20 OT : https://curia.europa.eu/juris/liste.jsf?num=C-184/20
@@ -372,7 +394,7 @@
   - exceptions : contrat en cours et presse ;
   - interdiction totale pour la rénovation énergétique et l'adaptation du logement.
 - **Toujours** dans un message de prospection : identité réelle de l'émetteur, objet en rapport avec l'offre, et **moyen gratuit et simple de se désinscrire**.
-- **Enrichissement et scraping** (LinkedIn, extensions type Kaspr, Lusha, Dropcontact, Apollo) : le RGPD s'applique pleinement. KASPR a été sanctionné de **240 000 €** pour avoir collecté des coordonnées que les utilisateurs avaient masquées. **Information art. 14** à faire **au plus tard au premier contact**.
+- **Enrichissement et scraping** (LinkedIn, extensions type Kaspr, Lusha, Dropcontact, Apollo) : le RGPD s'applique pleinement. KASPR a été sanctionné de **240 000 €** pour avoir collecté des coordonnées que les utilisateurs avaient masquées. **Information art. 14** à faire **au plus tard au premier contact**. Détail (rôles des outils, sanctions, transferts) : [enrichissement-de-contacts](enrichissement-de-contacts.md).
 - **Achat ou location de fichiers** : le consentement doit avoir été recueilli **pour la transmission à des partenaires**, avec une liste exhaustive. Un engagement contractuel du courtier « RGPD compliant » ne suffit pas : il faut contrôler les formulaires et pouvoir **prouver** le consentement.
 - **Outils de cold emailing** (lemlist, La Growth Machine, Instantly…) : la prospection B2B peut être licite, mais les **pixels d'ouverture et liens traçants** exigent en principe un consentement (recommandation CNIL de 2026), indépendamment de la licéité de l'envoi.
 
@@ -528,7 +550,8 @@
 
 - Une automatisation est **un traitement de données personnelles à part entière**. Elle a une finalité, des sources, des destinataires et des durées. Elle doit apparaître au **registre** (art. 30) et être conçue « privacy by design » (art. 25).
 - La plateforme d'automatisation est un **stockage caché** :
-  - **historique des exécutions** : n8n sauvegarde par défaut toutes les exécutions réussies ou en erreur et les garde **14 jours** (`EXECUTIONS_DATA_MAX_AGE=336`) dans la limite de **10 000** exécutions ;
+  - **historique des exécutions** : n8n auto-hébergé sauvegarde par défaut toutes les exécutions réussies, en erreur et manuelles. Il les garde **336 heures (14 jours)**, dans la limite de **10 000** exécutions (doc n8n, vérifié le 05/12/2026, détail en section 2) ;
+  - n8n Cloud : **7 jours** et 2 500 exécutions (Starter), **30 jours** et 25 000 (Pro), durée illimitée et 50 000 (Enterprise) ;
   - Make conserve les données de chaque run selon le plan ;
   - data stores et data tables ;
   - données épinglées (pinData) ;
@@ -539,6 +562,18 @@
 - **Droits des personnes** : prévoir dès la conception une **suppression en cascade** (CRM, tableur, ESP, vector store, logs) et une liste d'opposition propagée.
 - **Tests** avec des **données fictives**, pas des exports de production. Purger les pinData avant de partager ou de versionner un workflow.
 - Choisir la **région** (Make eu1/eu2, n8n auto-hébergé dans l'UE) et vérifier les **sous-traitants** de chaque nœud. Chaque nœud tiers est un destinataire.
+
+## En un coup d'œil : signaux d'alerte
+
+Détail dans la section « Signaux d'alerte à repérer dans un audit » plus bas.
+
+- Clé `pinData` non vide dans l'export JSON → données réelles stockées dans le workflow (section 2, pinData).
+- Chaîne de type `sk-`, `Bearer `, `api_key=` ou `password` en clair dans un nœud → secret exposé (section 2, Credentials).
+- Pas de `saveDataSuccessExecution: "none"` dans `settings`, ou `EXECUTIONS_DATA_PRUNE=false` → historique conservé sans limite justifiée (section 2, tableau).
+- Webhook avec `authentication: "none"` ou CORS `*` → déclenchement par n'importe qui (section 5).
+- Alerte d'erreur qui envoie `$json` ou `JSON.stringify(...)` vers Slack ou un e-mail → fuite de données dans la messagerie (section 6).
+- Scénario Make sans « Keep data confidential », ou organisation en zone `us1` / `us2` → stockage et transfert à analyser (section 3).
+- Aucun workflow de suppression, ou désinscription gérée dans un seul outil → droits non exerçables sur toute la chaîne (section 7).
 
 ## Ce que disent les textes
 
@@ -589,16 +624,20 @@
 
 **2. Réglages n8n (auto-hébergé)** – noms exacts selon la doc officielle
 
-| Variable / réglage | Défaut | Recommandation |
+Valeurs par défaut de rétention des exécutions **vérifiées le 05/12/2026** sur [Executions environment variables](https://docs.n8n.io/hosting/configuration/environment-variables/executions/) et [Manage execution data](https://docs.n8n.io/hosting/scaling/execution-data/). Elles peuvent changer d'une version à l'autre : revérifier pour la version installée.
+
+| Variable / réglage | Défaut (doc n8n) | Recommandation |
 |---|---|---|
 | `EXECUTIONS_DATA_SAVE_ON_SUCCESS` | `all` | `none` pour les workflows de production qui traitent des données personnelles (ou par workflow) |
 | `EXECUTIONS_DATA_SAVE_ON_ERROR` | `all` | `all` avec un pruning court, ou `none` si l'alerte suffit |
 | `EXECUTIONS_DATA_SAVE_MANUAL_EXECUTIONS` | `true` | `false` en production |
 | `EXECUTIONS_DATA_SAVE_ON_PROGRESS` | `false` | laisser `false` |
-| `EXECUTIONS_DATA_PRUNE` | `true` | laisser `true` |
-| `EXECUTIONS_DATA_MAX_AGE` | `336` (heures = 14 j) | ex. `72` à `168` selon le besoin de débogage |
-| `EXECUTIONS_DATA_PRUNE_MAX_COUNT` | `10000` | réduire selon le volume (`0` = pas de limite : à éviter) |
+| `EXECUTIONS_DATA_PRUNE` | `true` (suppression automatique au fil de l'eau) | laisser `true` |
+| `EXECUTIONS_DATA_MAX_AGE` | `336` (heures, soit 14 jours) | ex. `72` à `168` selon le besoin de débogage |
+| `EXECUTIONS_DATA_PRUNE_MAX_COUNT` | `10000` (les plus anciennes sont supprimées en premier) | réduire selon le volume (`0` = pas de limite : à éviter) |
 | `EXECUTIONS_DATA_HARD_DELETE_BUFFER` | `1` (heure) | laisser |
+| `EXECUTIONS_DATA_PRUNE_SOFT_DELETE_INTERVAL` | `60` (minutes) | laisser |
+| `EXECUTIONS_DATA_PRUNE_HARD_DELETE_INTERVAL` | `15` (minutes) | laisser |
 | `N8N_ENCRYPTION_KEY` | générée au premier démarrage | la fixer explicitement, la stocker dans un coffre, la sauvegarder **séparément** des données |
 | `N8N_BLOCK_ENV_ACCESS_IN_NODE` | `true` | laisser `true` (les nœuds Code n'accèdent pas aux variables d'environnement) |
 | `N8N_SECURE_COOKIE` | `true` | laisser `true` (HTTPS) |
@@ -610,6 +649,17 @@
   - « Save manual executions » désactivé (`saveManualExecutions: false`) ;
   - « **Redact production execution data** » = *Redact* (masque les entrées et sorties des nœuds dans l'historique) ;
   - un « Error Workflow » dédié.
+
+  La page [Workflow settings](https://docs.n8n.io/workflows/settings/) (consultée le 05/12/2026) décrit ces options sans indiquer de valeur par défaut. Si rien n'est réglé dans le workflow, ce sont les variables d'instance ci-dessus qui s'appliquent (`INTERPRÉTATION`, à vérifier dans l'éditeur de la version installée). Si l'administrateur impose la redaction au niveau de l'instance, les options de redaction sont verrouillées sur *Redact*.
+- **n8n Cloud** : la rétention est fixée par plan ([Manage your data](https://docs.n8n.io/deploy/use-n8n-cloud/configure-cloud/manage-your-data), vérifié le 05/12/2026) :
+
+  | Plan | Exécutions conservées (max) | Durée de rétention |
+  |---|---|---|
+  | Start / Starter | 2 500 | 7 jours |
+  | Pro | 25 000 | 30 jours |
+  | Enterprise | 50 000 | illimitée |
+
+  Le premier seuil atteint (durée ou nombre) déclenche la suppression, en commençant par les plus anciennes. La page ne donne **pas** de valeur pour les plans Trial, Business et l'ancien plan Power : **à vérifier** auprès de n8n. Sur Enterprise, la rétention illimitée impose de fixer soi-même une durée (réglages par workflow, purge via l'API).
 - **pinData** : les données épinglées sont enregistrées **dans le workflow** (propriété `pinData` du JSON exporté). Les supprimer avant export, partage, commit Git ou publication d'un template. Elles ne servent qu'en test.
 - **Credentials** : toujours via le gestionnaire de credentials (chiffré). Jamais `Authorization: Bearer sk-...` en dur dans un nœud HTTP Request ni dans un Code node. Un credential par environnement et par usage (moindre privilège). Rotation en cas de départ ou de fuite.
 - **Accès** : SSO et MFA, rôles (projets) pour limiter qui voit les exécutions, et l'instance ne doit pas être exposée sans reverse proxy HTTPS.
@@ -694,10 +744,11 @@
 - EDPB, Guidelines 4/2019 on Article 25 : https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-42019-article-25-data-protection-design-and_en
 - CNIL, guide de la sécurité des données personnelles : https://www.cnil.fr/fr/guide-de-la-securite-des-donnees-personnelles
 - CNIL, registre : https://www.cnil.fr/fr/RGPD-le-registre-des-activites-de-traitement
-- n8n, executions env vars : https://docs.n8n.io/hosting/configuration/environment-variables/executions/
+- n8n, executions env vars (valeurs par défaut vérifiées le 05/12/2026) : https://docs.n8n.io/hosting/configuration/environment-variables/executions/
 - n8n, security env vars : https://docs.n8n.io/hosting/configuration/environment-variables/security/
 - n8n, workflow settings : https://docs.n8n.io/workflows/settings/
 - n8n, execution data : https://docs.n8n.io/hosting/scaling/execution-data/
+- n8n Cloud, manage your data (rétention par plan, vérifié le 05/12/2026) : https://docs.n8n.io/deploy/use-n8n-cloud/configure-cloud/manage-your-data
 - n8n, Webhook node : https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/
 - n8n, data pinning : https://docs.n8n.io/data/data-pinning/
 - Make, scenario settings : https://help.make.com/scenario-settings
@@ -953,6 +1004,18 @@ questions_ouvertes: ["<…>"]
 - **Droits des personnes** : accès, rectification et effacement doivent pouvoir s'exercer sur les prompts stockés, les sorties, la mémoire et les embeddings. Il faut donc **pouvoir retrouver et supprimer par personne**.
 - Données **sensibles** (santé, opinions…) ou **mineurs** : AIPD quasi systématique, fournisseur UE avec rétention nulle, voire modèle local. Santé = [HDS](donnees-sante-hds.md).
 - Si le LLM **décide** (tri de candidatures, scoring, refus) : art. 22 RGPD, et possiblement **haut risque** au sens de l'AI Act (annexe III). S'il **converse** avec des personnes : transparence au titre de l'**art. 50 de l'AI Act**.
+
+## En un coup d'œil : signaux d'alerte
+
+Détail dans la section « Signaux d'alerte à repérer dans un audit » plus bas.
+
+- Prompt qui mappe `{{ JSON.stringify($json) }}` ou des champs `email`, `phone`, `cv`, `transcript` → données non minimisées (« Préparer le prompt »).
+- Workflow LLM sans `saveDataSuccessExecution: "none"` → prompts et réponses conservés 14 jours par défaut dans n8n (« Configurer n8n »).
+- Mémoire d'agent avec un `sessionKey` égal à un e-mail ou un téléphone, sans TTL → conservation illimitée et identifiante (« Mémoire d'agent »).
+- Vector store alimenté par des CV, tickets ou e-mails, sans métadonnée de personne → effacement impossible (« RAG »).
+- Compte grand public (ChatGPT Plus, clé API personnelle) pour des données clients → pas de DPA (« Choisir le fournisseur »).
+- Prompt qui demande d'« évaluer », « scorer » ou « rejeter » des candidats ou des clients → art. 22 RGPD et haut risque AI Act (« Sorties »).
+- Chatbot public sans mention « assistant IA » → AI Act art. 50 (« Transparence » et [ai-act-transparence](ai-act-transparence.md)).
 
 ## Ce que disent les textes
 
@@ -1279,7 +1342,11 @@ Textes reproduits depuis Légifrance (version en vigueur au 5 décembre 2026). L
 | R.1111-10 | Certification : organismes accrédités, référentiel approuvé par arrêté | Depuis le 1er avril 2018 |
 | R.1111-11 | **Clauses obligatoires** du contrat d'hébergement, cartographie publique des transferts | Depuis le **26 septembre 2026** (décret n° 2026-209) |
 
-**Référentiel de certification** : version 2.0, approuvée par l'arrêté du 26 avril 2024 (modifiant l'arrêté du 11 juin 2018), publié au JO du 16 mai 2024. Depuis le **16 mai 2026**, seuls les certificats v2.0 sont valides (ANS). Une version **2.1** (prise en compte du décret n° 2026-209) a fait l'objet d'une concertation en 2026. **Aucun arrêté d'approbation n'était publié au JO au 5 décembre 2026** (recherche Légifrance sur les titres). À revérifier.
+**Référentiel de certification** (vérifié le 5 décembre 2026) :
+
+- **v2.0**, approuvée par l'arrêté du 26 avril 2024 (modifiant l'arrêté du 11 juin 2018), publié au JO n° 0113 du 16 mai 2024. Transition fixée à compter de cette publication : 6 mois pour les organismes de certification (16 novembre 2024) et **24 mois pour les hébergeurs déjà certifiés (16 mai 2026)**. Depuis le 16 mai 2026, seuls les certificats v2.0 sont valides ([FAQ ANS, mise à jour le 22 septembre 2026](https://esante.gouv.fr/faq/comment-sorganise-la-transition-avec-la-nouvelle-version-du-referentiel)).
+- **v2.1** : version « post concertation » mise en ligne par l'ANS ; ses nouveautés contractuelles recoupent les clauses du nouvel art. R.1111-11 (décret n° 2026-209, ci-dessous). Selon l'ANS ([actualité du 15 juillet 2026](https://esante.gouv.fr/actualites/referentiel-hds-v21-les-evolutions-anticiper-des-maintenant)), la publication était **prévue en octobre 2026**, avec une **entrée en application trois mois après publication** (« soit en décembre 2026 »). Ensuite, tous les audits (initial, surveillance, renouvellement) se feront selon la v2.1, **sans audit supplémentaire** : la conformité est contrôlée lors du prochain audit de surveillance ou de renouvellement. Changements annoncés : contrats (y compris déjà signés) indiquant l'absence de soumission à une loi extra-européenne imposant un transfert, ou décrivant le transfert vers un pays adéquat (motif, types de données, pays) ; l'accès distant est un transfert ; les tiers archiveurs agréés pour l'archivage numérique de données de santé doivent aussi être certifiés HDS.
+- **Statut juridique au 5 décembre 2026** : **aucun arrêté d'approbation de la v2.1 n'est publié au JO** (recherche Légifrance par titre « hébergement de données de santé », triée par date : derniers textes = décret n° 2026-209 et délibération CNIL n° 2025-098, JO du 26 mars 2026). Le calendrier ANS (publication octobre, application décembre 2026) a donc glissé : la v2.0 reste le référentiel opposable, et l'échéance v2.1 sera **publication de l'arrêté + 3 mois**. Pour vérifier : rechercher sur Légifrance un arrêté modifiant l'arrêté du 11 juin 2018, et consulter la page HDS de l'ANS.
 
 ---
 

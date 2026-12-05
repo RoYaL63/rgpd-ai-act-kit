@@ -22,8 +22,8 @@ transferts:
   dpf_source: https://www.dataprivacyframework.gov/list
   clauses_contractuelles_types: true   # la politique de confidentialité cite les CCT de la Commission pour les transferts vers les US et d'autres pays
 hds:
-  certifie: inconnu
-  details: "Slack n'apparaît pas en nom propre dans la liste HDS de l'ANS (consultée le 2026-12-05). Salesforce, Inc. y figure (« entity-wide », activités 1 à 5), mais le document de garanties HDS de Salesforce ne mentionne pas Slack. À considérer comme non HDS sans confirmation écrite."
+  certifie: false
+  details: "Slack n'est certifié HDS pour aucune offre. Liste ANS (lettre S, consultée le 2026-12-05) : aucune entrée Slack ; Salesforce, Inc. y figure (« entity-wide », activités 1 à 5, v2.0 ; et « Own from Salesforce », activités 1, 2, 3, 4, 6). Le portail conformité Salesforce (certificat HDS mis à jour le 17/04/2026, période 10/03/2026 au 27/01/2027) liste les services couverts : Agentforce & Einstein, B2C Commerce (Hyperforce), Data 360, Marketing Cloud (plusieurs éditions), MuleSoft, Quip, Salesforce Services (Sales/Service Cloud, Platform, Industries, first party et Hyperforce), Tableau Cloud. Slack n'y figure pas, et la page conformité de Slack ne mentionne pas HDS (seulement HIPAA). Les données de santé françaises ne doivent donc pas être hébergées dans Slack, y compris en Enterprise Grid ou avec résidence UE."
 entrainement_sur_donnees_client:
   par_defaut: true
   details: "IA générative : pas d'entraînement sur les données client sans opt-in. ML prédictif (suggestions d'emojis, de canaux, etc.) : les données client (messages, fichiers) alimentent les modèles globaux par défaut. Opt-out par email d'un Owner à feedback@slack.com, objet « Slack Global model opt-out request ». Slack AI utilise des LLM tiers hébergés chez AWS ou appelés par API, sans rétention ni entraînement selon Slack."
@@ -32,6 +32,7 @@ sous_traitants_url: https://www.salesforce.com/content/dam/web/en_us/www/documen
 conservation: "Rétention paramétrable par le client (workspace, canal, messages et fichiers séparément selon le plan). Sans paramétrage, l'historique est conservé. Slack garde certaines « Other Information » après désactivation pour audit, conformité et litiges."
 points_attention:
   - "Les modèles prédictifs globaux s'entraînent sur les messages par défaut : il faut un opt-out explicite par email."
+  - "Pas de certification HDS (Slack est absent de la liste ANS et du périmètre du certificat HDS de Salesforce) : la conformité HIPAA affichée par Slack ne vaut pas HDS."
   - "Les automatisations qui postent dans Slack (alertes n8n/Make) copient souvent des données personnelles de clients (emails, commandes, tickets) dans un outil hébergé aux US sans résidence UE."
   - "Résidence UE : seulement en Business+ et plus, et les profils membres restent hors région."
   - "Rétention illimitée par défaut : les données des alertes restent indéfiniment."
@@ -55,6 +56,10 @@ sources:
     url: https://slack.com/trust/compliance
   - titre: "Salesforce – HDS Representation of guarantees"
     url: https://www.salesforce.com/en-us/wp-content/uploads/sites/4/documents/legal/Agreements/hds-representation-of-guarantees.pdf
+  - titre: "Salesforce Compliance – HDS Certificate (FR), services couverts (Slack absent)"
+    url: https://compliance.salesforce.com/en/documents/a005A00000lDhobQAC
+  - titre: "ANS – Liste des hébergeurs certifiés HDS (lettre S : pas de Slack)"
+    url: https://esante.gouv.fr/produits-services/cybersecurite/hds/liste-des-hebergeurs-certifies
   - titre: "Data Privacy Framework List (Salesforce, covered entities)"
     url: https://www.dataprivacyframework.gov/list
 verifie_le: 2026-12-05

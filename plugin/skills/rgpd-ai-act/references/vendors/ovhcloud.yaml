@@ -5,8 +5,8 @@ editeur: "OVH SAS (2 rue Kellermann, 59100 Roubaix)"
 siege: France
 url: https://www.ovhcloud.com
 noeuds:
-  n8n: []    # pas de nœud natif identifié
-  make: []   # non vérifié
+  n8n: []    # vérifié le 2026-12-05 : pas de nœud officiel (aucun nœud OVH dans n8n-nodes-base ni page docs.n8n.io) ; appels via le nœud HTTP Request vers eu.api.ovh.com
+  make: []   # vérifié le 2026-12-05 : pas d'app officielle Make (recherche dans le catalogue via l'API Make ; make.com/en/integrations/ovh et /ovhcloud en 404) ; appels via le module HTTP vers eu.api.ovh.com
   domaines: ["eu.api.ovh.com"]
 offres_examinees: ["Public Cloud", "Bare Metal / serveurs dédiés", "Hosted Private Cloud", "Offres SecNumCloud", "Bases de données managées"]
 dpa:
@@ -54,5 +54,9 @@ sources:
     url: https://esante.gouv.fr/produits-services/cybersecurite/hds/liste-des-hebergeurs-certifies
   - titre: "ANSSI – Catalogue des produits et services qualifiés (03/12/2026), section 3.3 SecNumCloud"
     url: https://messervices.cyber.gouv.fr/visas/catalogue-produits-services-profils-de-protection-sites-certifies-qualifies-agrees-anssi.pdf
+  - titre: "Make – catalogue des intégrations (pas d'app OVHcloud, vérifié le 2026-12-05)"
+    url: https://www.make.com/en/integrations
+  - titre: "n8n – liste des nœuds intégrés (pas de nœud OVHcloud, vérifié le 2026-12-05)"
+    url: https://docs.n8n.io/integrations/builtin/app-nodes/
 verifie_le: 2026-12-05
 fiabilite: verifie

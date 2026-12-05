@@ -17,8 +17,10 @@ sources:
     url: https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32021D0914
   - titre: "Tribunal de l'UE, 3 septembre 2025, Latombe c. Commission, T-553/23"
     url: https://curia.europa.eu/juris/liste.jsf?num=T-553/23
-  - titre: "CJUE – Pourvoi Latombe c. Commission, C-703/25 P (pendant)"
+  - titre: "CJUE – Pourvoi Latombe c. Commission, C-703/25 P (pendant ; fiche InfoCuria consultée le 2026-12-05)"
     url: https://curia.europa.eu/juris/liste.jsf?num=C-703/25
+  - titre: "CJUE – Ordonnance du président de la Cour du 4 juin 2026, Latombe/Commission, C-703/25 P, EU:C:2026:465 (intervention de Microsoft)"
+    url: https://infocuria.curia.europa.eu/tabs/affair?searchTerm=%22C-703%2F25%22&publishedId=C-703%2F25
   - titre: "CJUE, 16 juillet 2020, Schrems II, C-311/18"
     url: https://curia.europa.eu/juris/liste.jsf?num=C-311/18
   - titre: "EDPB – Recommandations 01/2020 sur les mesures supplémentaires"
@@ -38,7 +40,7 @@ sources:
 ## L'essentiel
 - Un **transfert** a lieu dès que des données personnelles sont rendues accessibles, y compris par un **accès à distance**, à une entité située hors de l'Espace économique européen (EEE). Il n'est permis que s'il est encadré par le chapitre V.
 - Les outils d'encadrement, par ordre de préférence : **décision d'adéquation** (art. 45) ; **garanties appropriées** (art. 46 : clauses contractuelles types (CCT), BCR, codes, certifications) ; **dérogations** exceptionnelles (art. 49).
-- **États-Unis** : le **Data Privacy Framework (DPF)**, décision d'adéquation du 10 juillet 2023, couvre **uniquement les organisations certifiées** sur dataprivacyframework.gov. Au 2026-12-05, il est **en vigueur**. Le Tribunal de l'UE l'a validé (T-553/23, 3 sept. 2025), mais un **pourvoi est pendant** devant la Cour de justice (C-703/25 P).
+- **États-Unis** : le **Data Privacy Framework (DPF)**, décision d'adéquation du 10 juillet 2023, couvre **uniquement les organisations certifiées** sur dataprivacyframework.gov. Au 2026-12-05, il est **en vigueur**. Le Tribunal de l'UE l'a validé (T-553/23, 3 sept. 2025), mais un **pourvoi est pendant** devant la Cour de justice (C-703/25 P) : ni conclusions de l'avocat général ni arrêt au 2026-12-05.
 - Avec des CCT (décision 2021/914), il faut une **analyse d'impact des transferts (AITD)** et, le cas échéant, des **mesures supplémentaires** (Schrems II).
 - Même hébergé dans l'UE, un éditeur américain peut transférer (support, sous-traitants, accès administrateur) : lisez la **liste des sous-traitants ultérieurs**.
 - Les transferts doivent figurer dans l'information (art. 13.1.f), le registre (art. 30.1.e) et le DPA (art. 28.3.a).
@@ -58,7 +60,7 @@ sources:
 - `DOCTRINE` **DPF – état au 2026-12-05** :
   - Décision (UE) 2023/1795 du 10 juillet 2023, en vigueur. Le premier réexamen périodique par la Commission a eu lieu en octobre 2024, et le suivant est prévu en 2027.
   - **Tribunal de l'UE, T-553/23 Latombe (3 sept. 2025)** : recours en annulation **rejeté**. Le Tribunal a jugé qu'à la date d'adoption, les États-Unis assuraient un niveau de protection adéquat (Data Protection Review Court, garanties du décret présidentiel 14086).
-  - **Pourvoi C-703/25 P**, formé le 31 octobre 2025 (quatre moyens de droit). Il était **pendant** à notre connaissance au 2026-12-05 : aucune audience ni conclusions d'avocat général rendues publiques selon les sources consultées (mi-novembre 2026). À vérifier sur curia.europa.eu.
+  - **Pourvoi C-703/25 P**, formé le 31 octobre 2025, publié au JO le 22 décembre 2025 (quatre moyens : deux sur la Data Protection Review Court, nomination et révocation de ses juges, et qualité de « tribunal établi par la loi » au sens de l'art. 47 de la Charte ; un sur la collecte en vrac sans autorisation préalable d'une autorité indépendante, au regard de Schrems II et des arrêts La Quadrature du Net ; un sur le pouvoir du Président américain de mettre à jour secrètement les objectifs de collecte en vrac du décret 14086). Le requérant demande l'annulation de l'arrêt et de la décision d'adéquation, ou subsidiairement le renvoi au Tribunal. **État au 2026-12-05 (fiche InfoCuria)** : affaire **« pendante »** ; seuls documents publiés : la requête (JO, 22/12/2025) et l'**ordonnance du président de la Cour du 4 juin 2026** (EU:C:2026:465), qui **admet Microsoft Corporation à intervenir au soutien de la Commission**. Cette ordonnance mentionne le juge rapporteur (M. Condinanzi) et l'avocat général désigné (**M. Szpunar**) ; l'Allemagne, l'Irlande et les États-Unis soutiennent la Commission depuis la première instance. **Aucune conclusion d'avocat général, aucun arrêt ni aucune ordonnance mettant fin à l'instance** n'est publié. Date d'audience : non trouvée (la fiche InfoCuria ne la mentionne pas ; à vérifier dans le calendrier judiciaire de curia.europa.eu). Les conclusions de l'avocat général, quand elles seront rendues, donneront la première indication sur l'issue probable.
   - Les certifications des importateurs se vérifient sur https://www.dataprivacyframework.gov/list (statut « Active », périmètre « Non-HR » et/ou « HR »).
 - `DOCTRINE` **Autres adéquations récentes** : Royaume-Uni renouvelé le 19 décembre 2025 (jusqu'au 27 décembre 2031) ; Office européen des brevets (2025) ; **Brésil**, décision d'exécution (UE) 2026/179 du 26 janvier 2026. La liste de référence est celle de la Commission (dont Andorre, Argentine, Canada pour le secteur commercial, Corée du Sud, Féroé, Guernesey, Île de Man, Israël, Japon, Jersey, Nouvelle-Zélande, Suisse, Uruguay).
 
@@ -72,7 +74,7 @@ sources:
 - **Cartographie par nœud** : pour chaque nœud ou module (OpenAI, Anthropic, Mistral, Make, n8n Cloud, Airtable, Notion, Slack, HubSpot, Calendly, Twilio...), relever : entité contractante, région d'hébergement, DPF (oui ou non), CCT dans le DPA, sous-traitants ultérieurs hors UE. Voir les fiches `vendors`.
 - **Choix par défaut** : régions UE quand elles existent (Make EU, résidence UE pour certaines offres LLM, n8n auto-hébergé dans l'UE), fournisseurs européens si le risque est élevé (santé, RH, mineurs).
 - **Minimiser ce qui sort** : pseudonymiser avant l'appel API (remplacer nom et e-mail par des jetons, réidentifier au retour dans l'UE). C'est une mesure supplémentaire au sens de l'EDPB si la table de correspondance reste dans l'UE.
-- **Documentation** : une AITD par flux structurant (pas par appel), mise à jour en cas d'évènement (arrêt CJUE sur le DPF, changement de sous-traitant).
+- **Documentation** : une AITD par flux structurant (pas par appel), mise à jour en cas d'évènement (conclusions de l'avocat général ou arrêt de la CJUE dans l'affaire C-703/25 P, changement de sous-traitant).
 - **Non conforme** : envoyer des dossiers patients à un service américain non certifié DPF, sans CCT et sans AITD.
 
 ## Signaux d'alerte à repérer dans un audit
@@ -96,7 +98,7 @@ sources:
 - Commission, décisions d'adéquation : https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en
 - DPF, décision 2023/1795 : https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32023D1795 ; liste : https://www.dataprivacyframework.gov/list
 - CCT, décision 2021/914 : https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32021D0914
-- Tribunal T-553/23 et pourvoi C-703/25 P : https://curia.europa.eu/juris/liste.jsf?num=T-553/23 et https://curia.europa.eu/juris/liste.jsf?num=C-703/25
+- Tribunal T-553/23 et pourvoi C-703/25 P : https://curia.europa.eu/juris/liste.jsf?num=T-553/23 et https://curia.europa.eu/juris/liste.jsf?num=C-703/25 (redirige vers InfoCuria ; ordonnance d'intervention du 4 juin 2026, EU:C:2026:465)
 - CJUE C-311/18 : https://curia.europa.eu/juris/liste.jsf?num=C-311/18
 - EDPB, Recommandations 01/2020 : https://www.edpb.europa.eu/our-work-tools/our-documents/recommendations/recommendations-012020-measures-supplement-transfer_en ; LD 05/2021 : https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-052021-interplay-between-application-article-3-and_en
 - CNIL, transferts : https://www.cnil.fr/fr/transferer-des-donnees-hors-de-lue ; guide AITD : https://www.cnil.fr/fr/analyse-dimpact-des-transferts-des-donnees-la-cnil-publie-la-version-finale-de-son-guide-aitd

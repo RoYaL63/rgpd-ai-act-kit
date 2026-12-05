@@ -21,8 +21,12 @@ sources:
     url: https://esante.gouv.fr/produits-services/hds
   - titre: "ANS – Liste des hébergeurs certifiés"
     url: https://esante.gouv.fr/offres-services/hds/liste-des-herbergeurs-certifies
-  - titre: "ANS – FAQ : transition vers la nouvelle version du référentiel"
+  - titre: "ANS – FAQ : transition de la v1.1 vers la v2.0 du référentiel (mise à jour le 22 septembre 2026)"
     url: https://esante.gouv.fr/faq/comment-sorganise-la-transition-avec-la-nouvelle-version-du-referentiel
+  - titre: "ANS – Référentiel HDS v2.1 : les évolutions à anticiper dès maintenant (15 juillet 2026)"
+    url: https://esante.gouv.fr/actualites/referentiel-hds-v21-les-evolutions-anticiper-des-maintenant
+  - titre: "ANS – Certification HDS, page d'accueil (référentiels v2.0 et v2.1 post concertation)"
+    url: https://esante.gouv.fr/produits-services/cybersecurite/hds
   - titre: "HAS / CNIL – Guide sur le bon usage des systèmes d'IA en contexte de soins (2026)"
     url: https://www.cnil.fr/sites/default/files/2026-03/guide_has_cnil_recommandations_ia.pdf
   - titre: "CJUE, 4 octobre 2024, Lindenapotheke, C-21/23"
@@ -40,9 +44,22 @@ sources:
 - L'**HDS** (CSP art. L.1111-8) est une obligation **française** distincte du RGPD : quiconque **héberge pour le compte d'un tiers** des données de santé **recueillies lors d'activités de prévention, de diagnostic, de soins ou de suivi social et médico-social** doit être **certifié HDS**. Le client (cabinet, clinique, éditeur) doit vérifier ce certificat (R.1111-8-8 II).
 - Héberger sans certificat est un délit : **3 ans d'emprisonnement et 45 000 € d'amende** (CSP art. L.1115-1).
 - **Nouveau depuis le 26 septembre 2026** (décret n° 2026-209 du 24 mars 2026) : le **stockage** doit se faire **exclusivement dans l'EEE**. Un transfert hors EEE, **y compris un accès à distance**, n'est possible qu'avec une décision d'adéquation ou des garanties de l'art. 46 RGPD décrites dans le contrat. L'hébergeur doit aussi publier une **cartographie** des transferts et accès distants (R.1111-9-1, R.1111-11).
-- Référentiel de certification : la **v2.0** (arrêté du 26 avril 2024) est la seule valable depuis le 16 mai 2026. Une **v2.1** est en préparation : aucun arrêté n'était publié au JO au 5 décembre 2026.
+- Référentiel de certification : la **v2.0** (arrêté du 26 avril 2024) est la seule valable depuis le 16 mai 2026 (fin de la transition des certificats v1.1). La **v2.1** (transparence sur les transferts et les lois extra-européennes) était annoncée par l'ANS pour octobre 2026, applicable 3 mois après : au 5 décembre 2026, **son arrêté n'est pas publié au JO**, la v2.0 reste donc le référentiel opposable.
 - Pour un dev : la question n'est pas « mon outil est-il bon ? », mais **chaque maillon qui stocke des données de santé** (Calendly, n8n Cloud, Make, Airtable, logs d'exécution, API LLM, vector store) est-il certifié HDS **pour le bon périmètre** ?
 - Beaucoup de cas sont des **zones grises** (coach bien-être, école qui demande une RQTH, transcription LLM sans stockage) : on documente l'analyse et, dans le doute, on **minimise** ou on choisit un hébergeur HDS.
+
+## En un coup d'œil : signaux d'alerte
+
+Tri rapide d'un export de workflow ou d'un brief. La liste complète est dans « Signaux d'alerte à repérer dans un audit ».
+
+- **Contexte de soins** (cabinet, clinique, kiné, psy, pharmacie, médico-social) **et** un champ qui révèle la santé (motif, pathologie, traitement, handicap / RQTH) → section « Ce que disent les textes » (L.1111-8, art. 9 RGPD).
+- **Outil SaaS dans la chaîne** (Calendly, Google Sheets, Airtable, Notion, n8n Cloud, Make) sans preuve qu'il figure sur la liste ANS pour le bon périmètre → « Concrètement », exemple 1.
+- **Historique d'exécutions conservé** sur un flux de santé (`saveDataSuccessExecution` à `all` dans n8n, scénario Make sans « Keep data confidential ») → « Concrètement », règles générales.
+- **Appel LLM** (`api.openai.com`, `api.anthropic.com`…) qui reçoit une transcription, un compte rendu ou un dossier patient → « Concrètement », exemple 2.
+- **Région ou accès hors EEE** (zone `us1.make.com` / `us2.make.com`, région US, support ou prestataire offshore) → R.1111-9-1 et « Interprétation et zones grises » (accès à distance).
+- **Branche d'erreur** qui recopie `$json` vers Slack, Discord ou un e-mail → « Concrètement », règles générales.
+- **Brief** « exporter pour faire des stats » ou « entraîner un modèle » sur ces données → « Doctrine », entrepôts de données de santé.
+- Prestataire « certifié HDS » sans activité (1° à 6°) ni version précisées, ou certificat v1.1 → « Doctrine », ANS.
 
 ## Ce que disent les textes
 
@@ -99,7 +116,14 @@ sources:
   - les données de santé **par destination** : celles qui le deviennent par l'usage médical qui en est fait.
 - `DOCTRINE` **CJUE, OT, C-184/20 (1er août 2022)** : des données qui permettent de **déduire indirectement** une information sensible (ex. le nom du conjoint révèle l'orientation sexuelle) relèvent de l'art. 9.
 - `DOCTRINE` **CJUE, Lindenapotheke, C-21/23 (4 octobre 2024)** : les données saisies par un client pour commander en ligne des médicaments réservés aux pharmacies, même **sans ordonnance**, sont des données de santé. Il suffit qu'un lien avec la santé d'une personne puisse être établi, sans certitude. C'est une lecture **large**.
-- `DOCTRINE` **ANS** : depuis le 16 mai 2026, seuls les certificats délivrés selon le référentiel **v2.0** sont valides. Les certificats v1.1 ne le sont plus ([FAQ ANS](https://esante.gouv.fr/faq/comment-sorganise-la-transition-avec-la-nouvelle-version-du-referentiel)). La liste officielle des hébergeurs certifiés, avec leur périmètre (les 6 activités), est publiée par l'ANS.
+- `DOCTRINE` **ANS – transition v1.1 → v2.0** : délai de 6 mois pour les organismes certificateurs (16 novembre 2024) et de 24 mois pour les hébergeurs déjà certifiés, à compter de la publication de l'arrêté du 26 avril 2024. Depuis le **16 mai 2026**, seuls les certificats **v2.0** sont valides ([FAQ ANS, mise à jour le 22 septembre 2026](https://esante.gouv.fr/faq/comment-sorganise-la-transition-avec-la-nouvelle-version-du-referentiel)). La liste officielle des hébergeurs certifiés, avec leur périmètre (les 6 activités) et la version du référentiel, est publiée par l'ANS.
+- `DOCTRINE` **ANS – référentiel v2.1** ([actualité du 15 juillet 2026](https://esante.gouv.fr/actualites/referentiel-hds-v21-les-evolutions-anticiper-des-maintenant)) :
+  - calendrier annoncé : publication prévue en **octobre 2026**, application **3 mois après** (« soit en décembre 2026 ») ; ensuite, tous les audits (initial, surveillance, renouvellement) se font en v2.1 et l'absence des mentions exigées est une non-conformité ;
+  - **pas d'audit supplémentaire** : la conformité v2.1 est vérifiée au prochain audit de surveillance ou de renouvellement ;
+  - contrats, **y compris déjà signés** : indiquer que l'hébergeur n'est soumis à aucune loi d'un pays tiers lui imposant un transfert, ou décrire le transfert vers un pays adéquat (motif, types de données, pays) ; un **accès distant est un transfert** ;
+  - les **tiers archiveurs** agréés pour l'archivage numérique de données de santé doivent aussi être certifiés HDS.
+
+  État au 5 décembre 2026 : **aucun arrêté d'approbation de la v2.1 au JO** (recherche Légifrance par titre). Le calendrier a glissé ; l'échéance réelle sera la publication de l'arrêté + 3 mois. Les nouveautés recoupent les clauses de R.1111-11 déjà applicables depuis le 26 septembre 2026 : exigez-les dès maintenant dans les contrats.
 - `DOCTRINE` **CNIL – référentiels santé** ([page CNIL](https://www.cnil.fr/fr/les-decisions-de-la-cnil/les-referentiels-et-methodologies-de-reference-sante)) :
   - le référentiel « gestion des cabinets médicaux et paramédicaux » (2020) recommande une conservation de 5 ans en base active après le dernier passage, puis un archivage intermédiaire ;
   - il existe un référentiel sur les traitements de santé hors recherche, un référentiel **entrepôts de données de santé**, et les **méthodologies de référence** (MR-001 et suivantes) pour la recherche.
@@ -187,6 +211,7 @@ sources:
 - Rappels de RDV mentionnant la spécialité ou le motif dans l'objet du message.
 - Contrat avec l'hébergeur sans liste des lieux d'hébergement, sans clause sur les accès depuis un pays tiers ni réversibilité (R.1111-11).
 - Certificat HDS v1.1 présenté comme valide après le 16 mai 2026.
+- Contrat HDS muet sur la soumission de l'hébergeur à des lois extra-européennes ou sur les transferts et accès distants (exigé par R.1111-11 depuis le 26 septembre 2026, et contrôlé en audit dès l'application de la v2.1).
 
 ## Questions à poser pour trancher
 
@@ -214,6 +239,7 @@ sources:
 - CNIL, référentiels santé : https://www.cnil.fr/fr/les-decisions-de-la-cnil/les-referentiels-et-methodologies-de-reference-sante
 - ANS, HDS : https://esante.gouv.fr/produits-services/hds ; liste des hébergeurs certifiés : https://esante.gouv.fr/offres-services/hds/liste-des-herbergeurs-certifies
 - ANS, FAQ transition référentiel : https://esante.gouv.fr/faq/comment-sorganise-la-transition-avec-la-nouvelle-version-du-referentiel
+- ANS, référentiel HDS v2.1 (actualité du 15 juillet 2026) : https://esante.gouv.fr/actualites/referentiel-hds-v21-les-evolutions-anticiper-des-maintenant ; page HDS : https://esante.gouv.fr/produits-services/cybersecurite/hds
 - Guide HAS-CNIL IA en contexte de soins (2026) : https://www.cnil.fr/sites/default/files/2026-03/guide_has_cnil_recommandations_ia.pdf
 - CJUE C-21/23 Lindenapotheke : https://curia.europa.eu/juris/liste.jsf?num=C-21/23
 - CJUE C-184/20 OT : https://curia.europa.eu/juris/liste.jsf?num=C-184/20
