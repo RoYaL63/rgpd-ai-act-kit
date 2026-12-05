@@ -26,7 +26,7 @@ hds:
   details: "Absent de la liste HDS de l'ANS (consultée le 2026-12-05). Typeform indique être audité HIPAA, ce qui ne vaut pas HDS."
 entrainement_sur_donnees_client:
   par_defaut: inconnu
-  details: "Fournisseurs tiers : la FAQ IA (consultée le 2026-12-05) indique que Typeform n'utilise pas les Customer Data ni les Respondent Data pour entraîner les modèles généralistes des fournisseurs IA tiers ; Typeform peut traiter des données pour surveiller les hallucinations, et ces données ne sont pas partagées avec des tiers pour entraîner ou améliorer leurs modèles. Modèles propres à Typeform : ni la FAQ, ni les AI Services Terms (fournisseurs : Anthropic via Amazon Bedrock, OpenAI, Google Gemini), ni la politique de confidentialité (version du 14 mars 2024) ne disent si Typeform entraîne ses propres modèles : d'où « inconnu ». Les fonctions IA (Typeform AI, FAQ with AI, Clarify with AI, Qualitative Insights, Research Flow) sont des « Optional Features ». Pour trancher : demander une confirmation écrite à gdpr@typeform.com ou la faire inscrire au DPA Enterprise."
+  details: "Fournisseurs tiers : la FAQ IA (consultée le 2026-12-05) indique que Typeform n'utilise pas les Customer Data ni les Respondent Data pour entraîner les modèles généralistes des fournisseurs IA tiers ; Typeform peut traiter des données pour surveiller les hallucinations, et ces données ne sont pas partagées avec des tiers pour entraîner ou améliorer leurs modèles. Une version antérieure de la même FAQ (ancienne URL typeform.com/help/a/, connue par extrait de moteur de recherche) était plus large : aucune donnée client n'était utilisée pour entraîner « any model regardless of the model powering the feature ». La formulation actuelle ne vise plus que les modèles généralistes des fournisseurs tiers : ce resserrement est un signal à noter. Smart Insights : Typeform déclare travailler sur une copie privée du modèle, sans entraînement sur les données collectées (affirmation de l'éditeur, connue par extrait). Modèles propres à Typeform : ni la FAQ, ni les AI Services Terms (fournisseurs : Anthropic via Amazon Bedrock, OpenAI, Google Gemini), ni la politique de confidentialité (version du 14 mars 2024) ne disent si Typeform entraîne ses propres modèles : d'où « inconnu ». Les fonctions IA (Typeform AI, FAQ with AI, Clarify with AI, Qualitative Insights, Research Flow) sont des « Optional Features ». Pour trancher : demander une confirmation écrite à gdpr@typeform.com ou la faire inscrire au DPA Enterprise."
 certifications: ["SOC 2 Type II", "ISO/IEC 27001:2022", "ISO/IEC 27017:2015", "ISO/IEC 27018:2019", "ISO/IEC 42001", "HIPAA (audit)"]
 sous_traitants_url: https://help.typeform.com/hc/en-us/articles/360029617191-What-other-companies-do-we-share-data-with
 conservation: "DPA Enterprise : à l'échéance, le client choisit suppression ou restitution ; supprimer le compte entraîne la suppression des données personnelles (§ 8)."
@@ -55,6 +55,10 @@ sources:
     url: https://help.typeform.com/hc/en-us/articles/360029259552-Security-at-Typeform
   - titre: "Typeform – AI with Typeform FAQ"
     url: https://help.typeform.com/hc/en-us/articles/33777155298708-AI-with-Typeform-FAQ
+  - titre: "Typeform – AI with Typeform FAQ, ancienne URL (version antérieure : « any model », connue par extrait de recherche)"
+    url: https://typeform.com/help/a/ai-with-typeform-faq-33777155298708
+  - titre: "Typeform – Smart Insights (copie privée du modèle, pas d'entraînement ; connue par extrait de recherche)"
+    url: https://help.typeform.com/hc/en-us/articles/23542072977172
   - titre: "Typeform – AI Services (conditions des fonctions IA optionnelles, fournisseurs)"
     url: https://www.typeform.com/legal/ai-services
   - titre: "Typeform – Privacy Policy (mise à jour le 14 mars 2024)"

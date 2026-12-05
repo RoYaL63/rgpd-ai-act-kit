@@ -29,7 +29,7 @@ entrainement_sur_donnees_client:
   details: "Non documenté pour les données des workflows sur les pages consultées. Les fonctions IA de n8n Cloud (AI Assistant, etc.) font appel à des sous-traitants IA situés aux États-Unis (OpenAI, Anthropic, LangChain, Daytona, Modal Labs) ; les conditions 'AI Terms' de n8n n'ont pas été analysées."
 certifications: ["SOC 2 (audit annuel indépendant, rapport réservé aux clients Enterprise)", "SOC 3 (rapport public)"]
 sous_traitants_url: https://n8n.io/legal/sub-processors/
-conservation: "n8n Cloud : données d'exécution supprimées automatiquement selon la durée de rétention du plan ; journaux d'audit conservés au moins 12 mois. Auto-hébergé : à configurer par le client (EXECUTIONS_DATA_MAX_AGE / élagage des exécutions recommandé tous les quelques jours)."
+conservation: "n8n Cloud, exécutions (documentation et page tarifs n8n, consultées le 2026-12-05) : Starter 7 jours et 2 500 exécutions sauvegardées au maximum ; Pro 30 jours et 25 000 ; Enterprise rétention illimitée et 50 000. La suppression intervient à la première limite atteinte, en commençant par les exécutions les plus anciennes, et supprime l'enregistrement entier ; si la limite de taille de la base (100 Go par instance) est atteinte, n8n efface seulement les données d'exécution et garde l'enregistrement. Plan Business et essai : aucun chiffre publié (à demander à n8n). Ne pas confondre avec l'historique des versions de workflow (1, 5 et 365 jours et plus selon le plan), qui ne concerne pas les exécutions. Durée de conservation des sauvegardes après suppression : non trouvée. Journaux d'audit conservés au moins 12 mois. Auto-hébergé : à configurer par le client (EXECUTIONS_DATA_MAX_AGE / élagage des exécutions recommandé tous les quelques jours)."
 points_attention:
   - "Distinguer les deux modes : en auto-hébergé, n8n GmbH n'est pas sous-traitant des données des workflows (c'est l'exploitant de l'instance qui porte la responsabilité, et son hébergeur qui est sous-traitant) ; sur n8n Cloud, n8n est sous-traitant."
   - "Hébergement UE (Azure Allemagne) pour n8n Cloud, mais plusieurs sous-traitants sont situés aux États-Unis (OpenAI, Anthropic, LangChain, Modal Labs, Daytona, n8n US Inc. pour le support) : transferts hors UE possibles, notamment via les fonctions IA et n8n Gateway."
@@ -51,8 +51,10 @@ sources:
     url: https://n8n.io/legal/sub-processors/
   - titre: "n8n – Data Processing Agreement"
     url: https://n8n.io/legal/data-processing-agreement/
-  - titre: "n8n – Pricing (stockage des données des offres hébergées à Francfort)"
+  - titre: "n8n – Pricing (stockage des données des offres hébergées à Francfort ; rétention et nombre maximal d'exécutions par plan)"
     url: https://n8n.io/pricing/
+  - titre: "n8n Docs – Manage your data (n8n Cloud : rétention des exécutions par plan, suppression à la première limite atteinte)"
+    url: https://docs.n8n.io/deploy/use-n8n-cloud/configure-cloud/manage-your-data
   - titre: "n8n Docs – Privacy (DPA, rôle en auto-hébergé, télémétrie)"
     url: https://docs.n8n.io/privacy-and-security/privacy.md
   - titre: "n8n Docs – Control telemetry"

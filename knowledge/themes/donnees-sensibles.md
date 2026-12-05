@@ -3,7 +3,7 @@ titre: Données sensibles, condamnations, NIR et biométrie
 slug: donnees-sensibles
 domaine: rgpd
 mis_a_jour: 2026-12-05
-articles: ["RGPD art. 4.13-15", "RGPD art. 9", "RGPD art. 10", "RGPD art. 35.3.b", "RGPD cons. 51-56", "Loi I&L art. 6", "Loi I&L art. 30", "Loi I&L art. 46", "CSP art. L.1111-8", "Décret 2019-341 art. 2 C 1°, 12°, 25°", "C. trav. art. L.6332-1", "C. trav. art. L.6353-10"]
+articles: ["RGPD art. 4.13-15", "RGPD art. 9", "RGPD art. 10", "RGPD art. 35.3.b", "RGPD cons. 51-56", "Loi I&L art. 6", "Loi I&L art. 30", "Loi I&L art. 46", "CSP art. L.1111-8", "Décret 2019-341 art. 2 C 1°, 12°, 25°", "Décret 2025-1366 art. 2", "C. trav. art. L.6332-1", "C. trav. art. L.6353-10"]
 sources:
   - titre: "RGPD – EUR-Lex"
     url: https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32016R0679
@@ -39,6 +39,10 @@ sources:
     url: https://www.opcoep.fr/actualites/rappel-le-numero-de-securite-sociale-obligatoire-pour-toute-demande-de-prise-en-charge
   - titre: "OPCO Mobilités – La collecte du NIR"
     url: https://www.opcomobilites.fr/la-collecte-du-nir/
+  - titre: "Légifrance – Décret n° 2025-1366 du 26 décembre 2025 (registre national des cancers)"
+    url: https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053177576
+  - titre: "Légifrance – Décret n° 2019-341, art. 2 consolidé (en vigueur depuis le 1er janvier 2026)"
+    url: https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000053219075
 ---
 
 # Données sensibles, condamnations, NIR et biométrie
@@ -66,6 +70,7 @@ sources:
 ### NIR et formation professionnelle (décret 2019-341, art. 2, C)
 
 Lecture de la version consolidée sur Légifrance (consultée le 2026-12-05 ; dernière modification de l'art. 2 signalée : décret n° 2025-1366 du 26 décembre 2025). La partie C couvre « l'insertion, le travail et l'emploi du secteur privé et du secteur public ».
+- `TEXTE` **Décret n° 2025-1366 du 26 décembre 2025** (JO du 28 décembre 2025, en vigueur le 1er janvier 2026) : il crée le « registre national des cancers ». Son art. 2 ajoute seulement deux points, **13° et 14°, au B (santé)** de l'art. 2, pour l'appariement des données des registres national et locaux des cancers. Il **ne modifie ni le C 12° ni le C 25°** et ne touche pas la formation professionnelle. Légifrance n'a été lu que par extraits : le texte exact des 12° et 25° reste **à recopier**.
 - `TEXTE` **C, 1°** : les **employeurs** (et leurs tiers déclarants) pour les déclarations sociales et la paie. L'employeur d'un **apprenti** ou d'un salarié en formation traite donc son NIR à ce titre, comme pour tout salarié.
 - `TEXTE` **C, 12° (compte personnel de formation)** : finalités = mise en œuvre du CPF, connexion à son système d'information et partage d'informations prévu à l'**art. L.6353-10** du Code du travail. Responsables cités, notamment : services de l'État chargés de la formation professionnelle, ministères et organismes **certificateurs**, **Caisse des dépôts**, **France compétences**, « les **organismes de formation** » (pour le partage d'informations de l'art. L.6353-10 et l'alimentation du passeport de prévention, art. L.4141-5), organismes paritaires agréés de l'**art. L.6332-1** (c'est-à-dire les **OPCO** : « Les organismes paritaires agréés sont dénommés "opérateurs de compétences" »), régions, opérateurs du conseil en évolution professionnelle, **France Travail**, Cap emploi, missions locales, employeurs publics, CNFPT.
 - `TEXTE` **C, 25° (alternance)** : gestion, contrôle et prise en charge financière des **contrats d'apprentissage et de professionnalisation**. Responsables cités : services de l'État chargés de la formation professionnelle, **OPCO** (art. L.6332-1), CNFPT. Les **centres de formation d'apprentis ne sont pas cités**, ni au 25° ni ailleurs dans l'art. 2 (selon notre lecture de la version consolidée).
@@ -126,6 +131,7 @@ Lecture de la version consolidée sur Légifrance (consultée le 2026-12-05 ; de
 - RGPD, art. 4, 9, 10, cons. 51 à 56 : https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32016R0679
 - Loi I&L (art. 6, 30, 46) : https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000886460
 - Décret cadre NIR n° 2019-341 du 19 avril 2019 (JO du 21 avril 2019), version consolidée (art. 2, C, 1°, 12°, 25°) : https://www.legifrance.gouv.fr/loda/id/JORFTEXT000038396526 ; version initiale de l'art. 2 : https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000038396571 ; FAQ CNIL : https://www.cnil.fr/fr/numero-dinscription-des-personnes-dans-le-secteur-social-le-decret-cadre-nir-en-questions
+- Décret cadre NIR, art. 2 consolidé (en vigueur depuis le 1er janvier 2026) : https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000053219075 ; décret n° 2025-1366 du 26 décembre 2025 (B 13° et 14°) : https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053177576
 - CNIL, décret cadre NIR : https://www.cnil.fr/fr/tout-savoir-sur-le-decret-cadre-nir-dans-le-champ-de-la-protection-sociale
 - CNIL, données sensibles : https://www.cnil.fr/fr/definition/donnee-sensible ; biométrie : https://www.cnil.fr/fr/biometrie
 - CJUE C-184/20, C-252/21, C-21/23, C-446/21 : https://curia.europa.eu

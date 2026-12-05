@@ -62,8 +62,10 @@
 5. **Normes harmonisées** CEN-CENELEC (JTC 21) pour le haut risque ; **formulaire simplifié** de documentation technique PME (art. 11.1) ; **questionnaire FRIA** du Bureau de l'IA (art. 27.5) ; **recommandations du Comité IA** sur la maîtrise de l'IA (art. 4.3) ; lignes directrices art. 96.1 g) (au plus tard le 1er août 2027) ; modèle de plan de surveillance après commercialisation (au plus tard le 2 septembre 2027).
 6. **Bacs à sable** nationaux (au plus tard le 2 août 2027).
 7. **Règlement 2025/2518** : application le 2 avril 2027.
-8. **Pourvoi DPF C-703/25 P** (Latombe/Commission) : audience, conclusions de l'avocat général (M. Szpunar), arrêt. Une annulation ferait tomber la base des transferts vers les entreprises américaines certifiées DPF (repli sur les CCT + AITD).
+8. **Pourvoi DPF C-703/25 P** (Latombe/Commission) : audience, conclusions de l'avocat général (M. Szpunar), arrêt. Une annulation ferait tomber la base des transferts vers les entreprises américaines certifiées DPF (repli sur les CCT + AITD). Deux autres déclencheurs côté DPF : la décision de la Cour d'appel du circuit de D.C. dans ***LeBlanc v. PCLOB*** (plaidée le 17 novembre 2026, décision non connue au 2026-12-05) et une éventuelle **action de noyb** (annoncée, non déposée au 29 octobre 2026 selon la presse). Détail : `themes/transferts-hors-ue.md`.
 9. Éventuelles **décisions du Bureau de l'IA** (art. 75 quinquies : publication des décisions) et premières sanctions nationales.
+10. **Référentiel HDS v2.1** : arrêté d'approbation au Journal officiel, non publié au 2026-12-05 (la v2.0 reste opposable). Détail : `themes/donnees-sante-hds.md`.
+11. **Lusha (Garante, décision n° 542 du 14 juillet 2026)** : jugement au fond du Tribunal de Rome sur l'opposition de Lusha, après l'ordonnance conservatoire du 8 septembre 2026. Détail : `themes/enrichissement-de-contacts.md`.
 
 ## 3. Sources à surveiller (URL vérifiées le 2026-12-05)
 

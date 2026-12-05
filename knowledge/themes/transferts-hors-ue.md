@@ -21,6 +21,14 @@ sources:
     url: https://curia.europa.eu/juris/liste.jsf?num=C-703/25
   - titre: "CJUE – Ordonnance du président de la Cour du 4 juin 2026, Latombe/Commission, C-703/25 P, EU:C:2026:465 (intervention de Microsoft)"
     url: https://infocuria.curia.europa.eu/tabs/affair?searchTerm=%22C-703%2F25%22&publishedId=C-703%2F25
+  - titre: "Faegre Drinker – Trump v. Slaughter (29 juin 2026) : conséquences pour le DPF (source secondaire)"
+    url: https://www.faegredrinker.com/en/insights/publications/2026/9/trump-v-slaughter-implications-of-the-us-supreme-court-ruling-for-eu-us-data-transfers-and-the-data-privacy-framework
+  - titre: "IAPP – L'EDPB demande un réexamen du DPF après Trump v. Slaughter (lettre du 31 juillet 2026, source secondaire)"
+    url: https://iapp.org/news/a/edpb-requests-review-of-eu-us-data-privacy-framework-following-trump-v-slaughter
+  - titre: "Ingeniøren – Schrems III stalled : aucune action de noyb au 29 octobre 2026 (source secondaire)"
+    url: https://ing.dk/artikel/schrems-iii-stalled-why-data-agreement-has-not-yet-been-challenged
+  - titre: "Captain Compliance – État des contentieux DPF 2026, dont LeBlanc v. PCLOB (20 novembre 2026, source secondaire)"
+    url: https://captaincompliance.com/education/eu-us-data-privacy-framework-litigation-status-2026/
   - titre: "CJUE, 16 juillet 2020, Schrems II, C-311/18"
     url: https://curia.europa.eu/juris/liste.jsf?num=C-311/18
   - titre: "EDPB – Recommandations 01/2020 sur les mesures supplémentaires"
@@ -65,7 +73,13 @@ sources:
 - `DOCTRINE` **Autres adéquations récentes** : Royaume-Uni renouvelé le 19 décembre 2025 (jusqu'au 27 décembre 2031) ; Office européen des brevets (2025) ; **Brésil**, décision d'exécution (UE) 2026/179 du 26 janvier 2026. La liste de référence est celle de la Commission (dont Andorre, Argentine, Canada pour le secteur commercial, Corée du Sud, Féroé, Guernesey, Île de Man, Israël, Japon, Jersey, Nouvelle-Zélande, Suisse, Uruguay).
 
 ## Interprétation et zones grises
-- `ZONE GRISE` **Solidité du DPF** : selon les partisans du maintien, le Tribunal a validé le cadre et le pourvoi ne porte que sur des points de droit. Selon d'autres, l'indépendance du PCLOB (révocation de membres en 2025, contentieux en cours aux États-Unis) et le statut de la FTC (arrêt de la Cour suprême américaine *Trump v. Slaughter*, 2026, selon des sources secondaires) fragilisent les garanties sur lesquelles repose l'adéquation. **Pratique prudente** : signer aussi les CCT avec les fournisseurs américains (beaucoup les incluent déjà dans leur DPA) pour disposer d'un plan B si le DPF tombe.
+- `ZONE GRISE` **Solidité du DPF** : selon les partisans du maintien, le Tribunal a validé le cadre et le pourvoi ne porte que sur des points de droit. Selon d'autres, l'indépendance du PCLOB et le statut de la FTC fragilisent les garanties sur lesquelles repose l'adéquation. Le contexte américain s'est durci sans qu'aucun texte change (décret 14086 : aucune modification trouvée). État au 2026-12-05, d'après des sources secondaires :
+  - **FTC** : l'arrêt *Trump v. Slaughter* de la Cour suprême américaine (**29 juin 2026**) renverse *Humphrey's Executor* et permet au Président de révoquer librement les commissaires de la FTC ([Faegre Drinker](https://www.faegredrinker.com/en/insights/publications/2026/9/trump-v-slaughter-implications-of-the-us-supreme-court-ruling-for-eu-us-data-transfers-and-the-data-privacy-framework)) ;
+  - **EDPB** : par une lettre du **31 juillet 2026**, il a demandé à la Commission d'évaluer de près (« closely assess ») les effets de cet arrêt sur le DPF ([IAPP](https://iapp.org/news/a/edpb-requests-review-of-eu-us-data-privacy-framework-following-trump-v-slaughter)). Aucune réponse publiée de la Commission n'a été trouvée ; la lettre elle-même n'a pas été lue ;
+  - **noyb** : l'association a réclamé une « sortie ordonnée » du DPF le 30 juin 2026 et annoncé une action. Au **29 octobre 2026**, elle n'avait rien déposé, faute de moyens selon elle ([Ingeniøren](https://ing.dk/artikel/schrems-iii-stalled-why-data-agreement-has-not-yet-been-challenged)). Une action déposée depuis reste possible : à vérifier ;
+  - **PCLOB** : sans quorum depuis la révocation de membres le 27 janvier 2025. L'appel *LeBlanc v. PCLOB* a été plaidé devant la Cour d'appel du circuit de D.C. le **17 novembre 2026** ; aucune décision connue au 2026-12-05 ([Captain Compliance](https://captaincompliance.com/education/eu-us-data-privacy-framework-litigation-status-2026/)).
+
+  **Pratique prudente** : signer aussi les CCT avec les fournisseurs américains (beaucoup les incluent déjà dans leur DPA) pour disposer d'un plan B si le DPF tombe.
 - `INTERPRÉTATION` **Hébergement « UE » d'un éditeur américain** : la localisation UE réduit le risque, mais la société mère reste soumise au droit américain (CLOUD Act, FISA). Il faut vérifier le DPF de l'entité américaine et les CCT intra-groupe.
 - `INTERPRÉTATION` **Accès à distance** : un prestataire au Maroc, en Inde ou à Madagascar qui maintient vos workflows en production, ou un développeur freelance hors UE qui ouvre l'éditeur n8n avec des exécutions réelles, réalise un transfert. Il faut des CCT (module 2 ou 3) et une AITD.
 - `ZONE GRISE` **CCT pour un importateur déjà soumis au RGPD (art. 3.2)** : la Commission a annoncé des clauses spécifiques, mais elles n'étaient **pas adoptées** à notre connaissance au 2026-12-05. On utilise donc les CCT 2021, faute de mieux.
@@ -99,6 +113,7 @@ sources:
 - DPF, décision 2023/1795 : https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32023D1795 ; liste : https://www.dataprivacyframework.gov/list
 - CCT, décision 2021/914 : https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32021D0914
 - Tribunal T-553/23 et pourvoi C-703/25 P : https://curia.europa.eu/juris/liste.jsf?num=T-553/23 et https://curia.europa.eu/juris/liste.jsf?num=C-703/25 (redirige vers InfoCuria ; ordonnance d'intervention du 4 juin 2026, EU:C:2026:465)
+- Contexte américain du DPF (sources secondaires) : *Trump v. Slaughter*, Faegre Drinker : https://www.faegredrinker.com/en/insights/publications/2026/9/trump-v-slaughter-implications-of-the-us-supreme-court-ruling-for-eu-us-data-transfers-and-the-data-privacy-framework ; lettre de l'EDPB du 31 juillet 2026, IAPP : https://iapp.org/news/a/edpb-requests-review-of-eu-us-data-privacy-framework-following-trump-v-slaughter ; noyb, Ingeniøren : https://ing.dk/artikel/schrems-iii-stalled-why-data-agreement-has-not-yet-been-challenged ; *LeBlanc v. PCLOB*, Captain Compliance : https://captaincompliance.com/education/eu-us-data-privacy-framework-litigation-status-2026/
 - CJUE C-311/18 : https://curia.europa.eu/juris/liste.jsf?num=C-311/18
 - EDPB, Recommandations 01/2020 : https://www.edpb.europa.eu/our-work-tools/our-documents/recommendations/recommendations-012020-measures-supplement-transfer_en ; LD 05/2021 : https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-052021-interplay-between-application-article-3-and_en
 - CNIL, transferts : https://www.cnil.fr/fr/transferer-des-donnees-hors-de-lue ; guide AITD : https://www.cnil.fr/fr/analyse-dimpact-des-transferts-des-donnees-la-cnil-publie-la-version-finale-de-son-guide-aitd
