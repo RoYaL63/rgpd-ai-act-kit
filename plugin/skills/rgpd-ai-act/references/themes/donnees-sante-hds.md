@@ -27,6 +27,10 @@ sources:
     url: https://esante.gouv.fr/actualites/referentiel-hds-v21-les-evolutions-anticiper-des-maintenant
   - titre: "ANS – Certification HDS, page d'accueil (référentiels v2.0 et v2.1 post concertation)"
     url: https://esante.gouv.fr/produits-services/cybersecurite/hds
+  - titre: "DPO Partage – HDS 2.1 : accès depuis un pays tiers (1er novembre 2026, source secondaire)"
+    url: https://www.dpo-partage.fr/fiche-10-referentiel-cnil-ce-qui-change-hds-2-1-acces-pays-tiers/
+  - titre: "Phinasoft – Guide du référentiel HDS (mis à jour le 4 novembre 2026, source secondaire)"
+    url: https://phinasoft.com/fr/guides/hds/referentiel-hds/
   - titre: "HAS / CNIL – Guide sur le bon usage des systèmes d'IA en contexte de soins (2026)"
     url: https://www.cnil.fr/sites/default/files/2026-03/guide_has_cnil_recommandations_ia.pdf
   - titre: "CJUE, 4 octobre 2024, Lindenapotheke, C-21/23"
@@ -122,6 +126,11 @@ Tri rapide d'un export de workflow ou d'un brief. La liste complète est dans «
   - **pas d'audit supplémentaire** : la conformité v2.1 est vérifiée au prochain audit de surveillance ou de renouvellement ;
   - contrats, **y compris déjà signés** : indiquer que l'hébergeur n'est soumis à aucune loi d'un pays tiers lui imposant un transfert, ou décrire le transfert vers un pays adéquat (motif, types de données, pays) ; un **accès distant est un transfert** ;
   - les **tiers archiveurs** agréés pour l'archivage numérique de données de santé doivent aussi être certifiés HDS.
+
+  Compléments connus **par des sources secondaires** seulement (documents de l'ANS non lus, **à vérifier** sur le PDF « V2.1 post concertation ») :
+  - l'ANS a publié la **procédure de certification des hébergeurs le 26 octobre 2026**, après deux webinaires (13 et 28 octobre 2026) ([DPO Partage](https://www.dpo-partage.fr/fiche-10-referentiel-cnil-ce-qui-change-hds-2-1-acces-pays-tiers/)) ;
+  - numérotation des exigences dans le projet issu de la concertation : accès à distance depuis un pays tiers qualifié de transfert, soumis au chapitre V du RGPD (**exigence 29**) ; liste des lois extra-européennes pouvant contraindre un accès, avec mesures et risques résiduels, ou déclaration qu'il n'y en a pas (**exigences 23-2 et 23-3**) ; cartographie publiée des transferts et accès distants (**exigence 31**) ([Phinasoft, guide mis à jour le 4 novembre 2026](https://phinasoft.com/fr/guides/hds/referentiel-hds/) ; [DPO Partage](https://www.dpo-partage.fr/fiche-10-referentiel-cnil-ce-qui-change-hds-2-1-acces-pays-tiers/)) ;
+  - la v2.1 exige la **transparence** sur les lois extra-européennes, pas l'**immunité** à la manière de SecNumCloud.
 
   État au 5 décembre 2026 : **aucun arrêté d'approbation de la v2.1 au JO** (recherche Légifrance par titre). Le calendrier a glissé ; l'échéance réelle sera la publication de l'arrêté + 3 mois. Les nouveautés recoupent les clauses de R.1111-11 déjà applicables depuis le 26 septembre 2026 : exigez-les dès maintenant dans les contrats.
 - `DOCTRINE` **CNIL – référentiels santé** ([page CNIL](https://www.cnil.fr/fr/les-decisions-de-la-cnil/les-referentiels-et-methodologies-de-reference-sante)) :
@@ -240,6 +249,7 @@ Tri rapide d'un export de workflow ou d'un brief. La liste complète est dans «
 - ANS, HDS : https://esante.gouv.fr/produits-services/hds ; liste des hébergeurs certifiés : https://esante.gouv.fr/offres-services/hds/liste-des-herbergeurs-certifies
 - ANS, FAQ transition référentiel : https://esante.gouv.fr/faq/comment-sorganise-la-transition-avec-la-nouvelle-version-du-referentiel
 - ANS, référentiel HDS v2.1 (actualité du 15 juillet 2026) : https://esante.gouv.fr/actualites/referentiel-hds-v21-les-evolutions-anticiper-des-maintenant ; page HDS : https://esante.gouv.fr/produits-services/cybersecurite/hds
+- HDS v2.1, procédure du 26 octobre 2026 et numéros d'exigences (sources secondaires) : DPO Partage, https://www.dpo-partage.fr/fiche-10-referentiel-cnil-ce-qui-change-hds-2-1-acces-pays-tiers/ ; Phinasoft, https://phinasoft.com/fr/guides/hds/referentiel-hds/
 - Guide HAS-CNIL IA en contexte de soins (2026) : https://www.cnil.fr/sites/default/files/2026-03/guide_has_cnil_recommandations_ia.pdf
 - CJUE C-21/23 Lindenapotheke : https://curia.europa.eu/juris/liste.jsf?num=C-21/23
 - CJUE C-184/20 OT : https://curia.europa.eu/juris/liste.jsf?num=C-184/20

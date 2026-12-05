@@ -555,7 +555,7 @@ entrainement_sur_donnees_client:
   details: "Les pages consultées (aide 'AI providers and data zones', sécurité, confidentialité) ne précisent pas si les données des scénarios servent à entraîner des modèles."
 certifications: ["SOC 2 Type II", "SOC 3", "ISO/IEC 27001 (programme de sécurité, selon la page sécurité Make)"]
 sous_traitants_url: https://www.celonis.com/legal/terms-and-conditions/make-services
-conservation: "Historique des exécutions (scenario history, avec les bundles d'entrée/sortie de chaque module) : la page sécurité de Make indique 30 jours par défaut et une durée étendue possible en Enterprise ; l'aide Make renvoie à la page tarifs, qui ne publie plus de chiffre par plan (consultée le 2026-12-05). Chiffres par plan relevés seulement dans des sources secondaires (forum communautaire Make, mars 2026, citant l'ancien tableau tarifaire) : Free 7 jours, Core 30, Pro 30, Teams 30, Enterprise 60 (non vérifié sur une page officielle). Logs de webhooks : 3 jours, 30 jours en Enterprise (documentation API Make). Exécutions incomplètes : conservées jusqu'à résolution, dans la limite du quota de stockage (10 Mo par tranche de 10 000 crédits, 2 Go maximum). Suppression des données personnelles possible sur demande, y compris après résiliation."
+conservation: "Historique des exécutions (scenario history, avec les bundles d'entrée/sortie de chaque module) : la page sécurité de Make indique 30 jours par défaut et une durée étendue possible en Enterprise ; l'aide Make renvoie à la page tarifs, qui ne publie plus de chiffre par plan (consultée le 2026-12-05). Chiffres par plan relevés seulement dans des sources secondaires (forum communautaire Make, mars 2026, citant l'ancien tableau tarifaire) : Free 7 jours, Core 30, Pro 30, Teams 30, Enterprise 60 (non vérifié sur une page officielle). Une page de documentation Celonis « data retention » indiquerait 60 jours pour l'historique des scénarios Make, d'après un résumé de moteur de recherche : accès authentifié, non vérifiée. Logs de webhooks : 3 jours, 30 jours en Enterprise (documentation API Make). Exécutions incomplètes : conservées jusqu'à résolution, dans la limite du quota de stockage (10 Mo par tranche de 10 000 crédits, 2 Go maximum). Suppression des données personnelles possible sur demande, y compris après résiliation."
 points_attention:
   - "Celonis Inc. (New York) est certifiée DPF (EU-U.S., Swiss-U.S., UK Extension, statut actif au 2026-12-05) ; les transferts vers des sous-traitants hors pays adéquats reposent sur des CCT."
   - "Même en zone UE, de nombreux sous-traitants sont hébergés aux États-Unis (outils d'engagement client Chameleon, Peaberry, Candu, Rudderstack ; OpenAI, Anthropic, Google, Groq pour l'IA ; E2B pour l'exécution de code) et le support est assuré par des affiliés Celonis dans le monde entier (dont Inde, Japon, Kosovo, Canada)."
@@ -586,6 +586,8 @@ sources:
     url: https://developers.make.com/api-documentation/api-reference/hooks/logs
   - titre: "Forum communautaire Make (source secondaire) – durées d'historique par plan citées en mars 2026"
     url: https://community.make.com/t/need-to-recover-logs-from-an-execution-dating-back-31-days/104931/5
+  - titre: "Celonis Docs – Data retention (accès authentifié, non vérifiée : 60 jours d'historique des scénarios selon un résumé de recherche)"
+    url: https://docs.celonis.com/en/data-retention.html
   - titre: "Make – Privacy and GDPR (DPF Celonis Inc., CCT)"
     url: https://www.make.com/en/privacy-and-gdpr
   - titre: "Celonis – Make Services (DPA, liste des sous-traitants novembre 2025, TOM)"
@@ -770,7 +772,7 @@ entrainement_sur_donnees_client:
   details: "Non documenté pour les données des workflows sur les pages consultées. Les fonctions IA de n8n Cloud (AI Assistant, etc.) font appel à des sous-traitants IA situés aux États-Unis (OpenAI, Anthropic, LangChain, Daytona, Modal Labs) ; les conditions 'AI Terms' de n8n n'ont pas été analysées."
 certifications: ["SOC 2 (audit annuel indépendant, rapport réservé aux clients Enterprise)", "SOC 3 (rapport public)"]
 sous_traitants_url: https://n8n.io/legal/sub-processors/
-conservation: "n8n Cloud : données d'exécution supprimées automatiquement selon la durée de rétention du plan ; journaux d'audit conservés au moins 12 mois. Auto-hébergé : à configurer par le client (EXECUTIONS_DATA_MAX_AGE / élagage des exécutions recommandé tous les quelques jours)."
+conservation: "n8n Cloud, exécutions (documentation et page tarifs n8n, consultées le 2026-12-05) : Starter 7 jours et 2 500 exécutions sauvegardées au maximum ; Pro 30 jours et 25 000 ; Enterprise rétention illimitée et 50 000. La suppression intervient à la première limite atteinte, en commençant par les exécutions les plus anciennes, et supprime l'enregistrement entier ; si la limite de taille de la base (100 Go par instance) est atteinte, n8n efface seulement les données d'exécution et garde l'enregistrement. Plan Business et essai : aucun chiffre publié (à demander à n8n). Ne pas confondre avec l'historique des versions de workflow (1, 5 et 365 jours et plus selon le plan), qui ne concerne pas les exécutions. Durée de conservation des sauvegardes après suppression : non trouvée. Journaux d'audit conservés au moins 12 mois. Auto-hébergé : à configurer par le client (EXECUTIONS_DATA_MAX_AGE / élagage des exécutions recommandé tous les quelques jours)."
 points_attention:
   - "Distinguer les deux modes : en auto-hébergé, n8n GmbH n'est pas sous-traitant des données des workflows (c'est l'exploitant de l'instance qui porte la responsabilité, et son hébergeur qui est sous-traitant) ; sur n8n Cloud, n8n est sous-traitant."
   - "Hébergement UE (Azure Allemagne) pour n8n Cloud, mais plusieurs sous-traitants sont situés aux États-Unis (OpenAI, Anthropic, LangChain, Modal Labs, Daytona, n8n US Inc. pour le support) : transferts hors UE possibles, notamment via les fonctions IA et n8n Gateway."
@@ -792,8 +794,10 @@ sources:
     url: https://n8n.io/legal/sub-processors/
   - titre: "n8n – Data Processing Agreement"
     url: https://n8n.io/legal/data-processing-agreement/
-  - titre: "n8n – Pricing (stockage des données des offres hébergées à Francfort)"
+  - titre: "n8n – Pricing (stockage des données des offres hébergées à Francfort ; rétention et nombre maximal d'exécutions par plan)"
     url: https://n8n.io/pricing/
+  - titre: "n8n Docs – Manage your data (n8n Cloud : rétention des exécutions par plan, suppression à la première limite atteinte)"
+    url: https://docs.n8n.io/deploy/use-n8n-cloud/configure-cloud/manage-your-data
   - titre: "n8n Docs – Privacy (DPA, rôle en auto-hébergé, télémétrie)"
     url: https://docs.n8n.io/privacy-and-security/privacy.md
   - titre: "n8n Docs – Control telemetry"
@@ -1306,7 +1310,7 @@ hds:
   details: "Absent de la liste HDS de l'ANS (consultée le 2026-12-05). Typeform indique être audité HIPAA, ce qui ne vaut pas HDS."
 entrainement_sur_donnees_client:
   par_defaut: inconnu
-  details: "Fournisseurs tiers : la FAQ IA (consultée le 2026-12-05) indique que Typeform n'utilise pas les Customer Data ni les Respondent Data pour entraîner les modèles généralistes des fournisseurs IA tiers ; Typeform peut traiter des données pour surveiller les hallucinations, et ces données ne sont pas partagées avec des tiers pour entraîner ou améliorer leurs modèles. Modèles propres à Typeform : ni la FAQ, ni les AI Services Terms (fournisseurs : Anthropic via Amazon Bedrock, OpenAI, Google Gemini), ni la politique de confidentialité (version du 14 mars 2024) ne disent si Typeform entraîne ses propres modèles : d'où « inconnu ». Les fonctions IA (Typeform AI, FAQ with AI, Clarify with AI, Qualitative Insights, Research Flow) sont des « Optional Features ». Pour trancher : demander une confirmation écrite à gdpr@typeform.com ou la faire inscrire au DPA Enterprise."
+  details: "Fournisseurs tiers : la FAQ IA (consultée le 2026-12-05) indique que Typeform n'utilise pas les Customer Data ni les Respondent Data pour entraîner les modèles généralistes des fournisseurs IA tiers ; Typeform peut traiter des données pour surveiller les hallucinations, et ces données ne sont pas partagées avec des tiers pour entraîner ou améliorer leurs modèles. Une version antérieure de la même FAQ (ancienne URL typeform.com/help/a/, connue par extrait de moteur de recherche) était plus large : aucune donnée client n'était utilisée pour entraîner « any model regardless of the model powering the feature ». La formulation actuelle ne vise plus que les modèles généralistes des fournisseurs tiers : ce resserrement est un signal à noter. Smart Insights : Typeform déclare travailler sur une copie privée du modèle, sans entraînement sur les données collectées (affirmation de l'éditeur, connue par extrait). Modèles propres à Typeform : ni la FAQ, ni les AI Services Terms (fournisseurs : Anthropic via Amazon Bedrock, OpenAI, Google Gemini), ni la politique de confidentialité (version du 14 mars 2024) ne disent si Typeform entraîne ses propres modèles : d'où « inconnu ». Les fonctions IA (Typeform AI, FAQ with AI, Clarify with AI, Qualitative Insights, Research Flow) sont des « Optional Features ». Pour trancher : demander une confirmation écrite à gdpr@typeform.com ou la faire inscrire au DPA Enterprise."
 certifications: ["SOC 2 Type II", "ISO/IEC 27001:2022", "ISO/IEC 27017:2015", "ISO/IEC 27018:2019", "ISO/IEC 42001", "HIPAA (audit)"]
 sous_traitants_url: https://help.typeform.com/hc/en-us/articles/360029617191-What-other-companies-do-we-share-data-with
 conservation: "DPA Enterprise : à l'échéance, le client choisit suppression ou restitution ; supprimer le compte entraîne la suppression des données personnelles (§ 8)."
@@ -1335,6 +1339,10 @@ sources:
     url: https://help.typeform.com/hc/en-us/articles/360029259552-Security-at-Typeform
   - titre: "Typeform – AI with Typeform FAQ"
     url: https://help.typeform.com/hc/en-us/articles/33777155298708-AI-with-Typeform-FAQ
+  - titre: "Typeform – AI with Typeform FAQ, ancienne URL (version antérieure : « any model », connue par extrait de recherche)"
+    url: https://typeform.com/help/a/ai-with-typeform-faq-33777155298708
+  - titre: "Typeform – Smart Insights (copie privée du modèle, pas d'entraînement ; connue par extrait de recherche)"
+    url: https://help.typeform.com/hc/en-us/articles/23542072977172
   - titre: "Typeform – AI Services (conditions des fonctions IA optionnelles, fournisseurs)"
     url: https://www.typeform.com/legal/ai-services
   - titre: "Typeform – Privacy Policy (mise à jour le 14 mars 2024)"

@@ -19,8 +19,18 @@ sources:
     url: https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10120565
   - titre: "Garante privacy – Provvedimento n. 542 del 14 luglio 2026 (Lusha, retiré temporairement du site)"
     url: https://www.garanteprivacy.it/web/guest/home/docweb/-/docweb-display/docweb/10275035
+  - titre: "Privacy.it – Communiqué du Garante du 27 juillet 2026 sur Lusha (source secondaire)"
+    url: https://privacy.it/2026/07/21/garante-sanziona-lusha/
+  - titre: "ANSA – Il Garante privacy sanziona Lusha per 2 milioni di euro (27 juillet 2026, source secondaire)"
+    url: https://www.ansa.it/sito/notizie/topnews/2026/07/27/il-garante-privacy-sanziona-lusha-per-2-milioni-di-euro_439be31a-5cbf-4cc4-ba71-99410f3ff814.html
+  - titre: "Bancomail – Lusha, Apollo e il Garante (29/09/2026, source secondaire : suspension de la décision 542, décision n° 351)"
+    url: https://www.bancomail.it/blog/lusha-apollo-e-il-garante-chi-compra-dati-risponde-della-filiera/
   - titre: "UODO (Pologne) – Bisnode : la Cour suprême administrative confirme la décision"
     url: https://uodo.gov.pl/en/553/1572
+  - titre: "prawo.pl – Bisnode : arrêt du NSA III OSK 2538/21 et jugement du WSA II SA/Wa 1030/19 (19/10/2023, source secondaire)"
+    url: https://www.prawo.pl/biznes/final-w-sprawie-pierwszej-kary-nalozonej-przez-uodo-nsa-przyznal-racje-urzedowi,523600.html
+  - titre: "Cognism – Comparaison Cognism-Kaspr (déclaration de la société mère)"
+    url: https://www.cognism.com/fr/comparaison-cognism-kaspr
   - titre: "EDPB – Lignes directrices 1/2024 sur l'art. 6.1.f"
     url: https://www.edpb.europa.eu/documents/guideline/guidelines-12024-on-processing-of-personal-data-based-on-article-61f-gdpr_en
   - titre: "EUR-Lex – Décision 2011/61/UE (adéquation Israël)"
@@ -31,13 +41,21 @@ sources:
     url: https://www.dropcontact.com/help/gdpr-compliance
   - titre: "Dropcontact – Does Dropcontact store or exploit my data? (page éditeur)"
     url: https://www.dropcontact.com/help/do-we-store-your-data
+  - titre: "Dropcontact – Data privacy & security overview (page éditeur : sous-traitant unique)"
+    url: https://www.dropcontact.com/help/data-privacy-and-security-overview
+  - titre: "Euro-SaaS – Dropcontact (source secondaire : quatre sous-traitants selon le DPA)"
+    url: https://euro-saas.com/saas/dropcontact/
   - titre: "Lusha – Data Processing Agreement"
     url: https://www.lusha.com/legal/dpa/
   - titre: "Apollo – GDPR processing notice"
     url: https://www.apollo.io/privacy-policy/processing-notice
+  - titre: "Apollo – Privacy Policy (entités couvertes par la certification DPF revendiquée)"
+    url: https://www.apollo.io/privacy-policy
+  - titre: "Attorney General de Californie – Registre des data brokers (ZenLeads Inc.)"
+    url: https://oag.ca.gov/data-broker/registration/186881
   - titre: "Hunter – Privacy policy"
     url: https://hunter.io/privacy-policy
-  - titre: "HubSpot – Data Processing Agreement"
+  - titre: "HubSpot – Data Processing Agreement (Last Modified: September 16, 2026)"
     url: https://legal.hubspot.com/dpa
   - titre: "n8n – Nœuds Dropcontact, Hunter, Clearbit"
     url: https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.dropcontact
@@ -55,7 +73,7 @@ sources:
 - **Base légale** : en pratique l'**intérêt légitime** (art. 6.1.f), avec un test en 3 étapes documenté. Le point faible est la **mise en balance** : la personne pouvait-elle raisonnablement s'attendre à ce que ses coordonnées soient collectées et revendues ?
 - **Information art. 14** : la personne n'a rien fourni elle-même. Il faut l'informer **au plus tard au premier contact**, et au plus tard **un mois** après l'obtention des données, avec la **source**. L'exception « effort disproportionné » (art. 14.5.b) est très difficile à invoquer pour un usage commercial.
 - **Prospection qui suit** : e-mail B2B possible sans consentement si le message concerne la profession (CNIL). E-mail ou SMS B2C : consentement. Téléphone vers un consommateur : **opt-in obligatoire depuis le 11 août 2026** (loi n° 2025-594 du 30 juin 2025), Bloctel ne suffit plus. Voir [prospection-commerciale](prospection-commerciale.md).
-- **Sanctions** : KASPR, **240 000 €** (CNIL, SAN-2024-020, 5 décembre 2024). Lusha, **2 M€** et interdiction de traiter les données des personnes situées en Italie (Garante, 14 juillet 2026, contestée en justice).
+- **Sanctions** : KASPR, **240 000 €** (CNIL, SAN-2024-020, 5 décembre 2024). Lusha, **2 M€** et interdiction de traiter les données des personnes situées en Italie (Garante, 14 juillet 2026, contestée en justice et retirée du site du Garante). Les **acheteurs** aussi : 1 500 € contre une entreprise qui avait acheté des contacts Apollo (Garante, 14 mai 2026, selon une source secondaire).
 - **Transferts** : Apollo héberge aux **États-Unis** (DPF revendiqué). Lusha traite en **Israël** pour son offre Europe (pays adéquat). HubSpot est **responsable distinct** pour ses produits d'enrichissement.
 - **Scraping LinkedIn** (Phantombuster, extensions, scrapers maison) : risque élevé. Une donnée publique n'est pas libre de droits, et les paramètres de visibilité choisis par la personne comptent.
 
@@ -88,7 +106,7 @@ sources:
   - **art. 12 et 14** : information des personnes seulement à partir de 2022, quatre ans après le lancement, par un e-mail **en anglais** ;
   - **art. 15** : réponses aux demandes d'accès limitées à « sources publiquement accessibles », alors que la société connaissait ses sources ;
   - injonction sous 6 mois, avec astreinte de 10 000 € par jour de retard.
-- `DOCTRINE` **Clôture de l'injonction** (SAN-2026-004 du 4 mars 2026, [CNIL](https://www.cnil.fr/fr/cloture-de-linjonction-prononcee-lencontre-de-la-societe-kaspr)) : KASPR a **supprimé sa base**, cessé toute collecte sur LinkedIn, supprimé le renouvellement automatique de la conservation et traduit son information dans toutes les langues officielles de l'UE. L'astreinte n'a pas été liquidée.
+- `DOCTRINE` **Clôture de l'injonction** (SAN-2026-004 du 4 mars 2026, [CNIL](https://www.cnil.fr/fr/cloture-de-linjonction-prononcee-lencontre-de-la-societe-kaspr)) : KASPR a **supprimé sa base**, cessé toute collecte sur LinkedIn, supprimé le renouvellement automatique de la conservation et traduit son information dans toutes les langues officielles de l'UE. L'astreinte n'a pas été liquidée. La CNIL ne décrit pas le nouveau modèle de KASPR (voir le tableau ci-dessous).
 
 **Réutilisation de données publiques (CNIL)**
 
@@ -100,9 +118,15 @@ sources:
   - instruction ouverte le **8 avril 2025** après des plaintes pour appels commerciaux non sollicités passés avec des numéros issus de la plateforme ([communiqué](https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10120565)) ;
   - le même communiqué indique que le Garante sanctionne depuis janvier 2025 des **agences immobilières** qui utilisaient des numéros fournis par un service analogue. Les **clients** de ces outils sont donc aussi exposés ;
   - **décision n° 542 du 14 juillet 2026** : 2 M€, interdiction de traiter les données des personnes situées en Italie et effacement ;
-  - la page de la décision indique qu'elle a été **retirée temporairement** du site à la suite d'une ordonnance de référé du **Tribunal de Rome du 8 septembre 2026**, la procédure d'opposition étant pendante ([page Garante](https://www.garanteprivacy.it/web/guest/home/docweb/-/docweb-display/docweb/10275035), consultée le 05/12/2026) ;
-  - selon la presse (non vérifié sur le texte, indisponible), le Garante a retenu l'application du RGPD au titre du **suivi du comportement** (art. 3.2.b), car Lusha met à jour les profils dans le temps.
-- `DOCTRINE` **UODO (Pologne), Bisnode** (2019) : amende d'environ 943 000 PLN (environ 220 000 €) pour ne pas avoir informé, au titre de l'art. 14, des millions de personnes dont les données venaient de registres publics. La société n'avait pas d'adresse e-mail pour la plupart et invoquait le coût d'un envoi postal. Selon l'[UODO](https://uodo.gov.pl/en/553/1572), la Cour suprême administrative a confirmé le 20 septembre 2023 que l'effort disproportionné s'interprète strictement et ne se réduit pas à un coût financier. **À vérifier** : référence exacte de l'arrêt, et partie de l'amende annulée en première instance.
+  - la page de la décision indique qu'elle a été **retirée temporairement** du site à la suite d'une ordonnance conservatoire du **Tribunal de Rome du 8 septembre 2026**, la procédure d'opposition au fond étant pendante ([page Garante](https://www.garanteprivacy.it/web/guest/home/docweb/-/docweb-display/docweb/10275035), consultée le 05/12/2026) ;
+  - **suspension** : une seule source secondaire affirme que la décision est « sospeso » ([Bancomail, 29/09/2026](https://www.bancomail.it/blog/lusha-apollo-e-il-garante-chi-compra-dati-risponde-della-filiera/)). Le Garante confirme seulement l'ordonnance et le retrait. Ce que suspend l'ordonnance (amende, interdiction, effacement ou tout) est **à vérifier**. Formulation prudente : « sanction prononcée, retirée du site du Garante, suspendue à titre conservatoire selon une source secondaire, recours au fond pendant » ;
+  - selon la presse, qui reproduit le communiqué du 27 juillet 2026 (non vérifié sur le texte, indisponible), le Garante a retenu l'application du RGPD au titre du **suivi du comportement** (art. 3.2.b), car Lusha met à jour les profils dans le temps. Il a aussi écarté l'**intérêt légitime** comme base légale et jugé l'information des personnes peu claire et peu accessible ([Privacy.it](https://privacy.it/2026/07/21/garante-sanziona-lusha/) ; [ANSA](https://www.ansa.it/sito/notizie/topnews/2026/07/27/il-garante-privacy-sanziona-lusha-per-2-milioni-di-euro_439be31a-5cbf-4cc4-ba71-99410f3ff814.html)).
+- `DOCTRINE` **Garante (Italie), acheteur de données Apollo** (source secondaire, **à vérifier** sur le site du Garante, doc. web 10263918) : **décision n° 351 du 14 mai 2026**, 1 500 € d'amende, interdiction et effacement contre une entreprise individuelle qui avait acheté 2 500 contacts Apollo pour 224 $. Le Garante y précise ne pas pouvoir établir si Apollo avait collecté les données licitement ([Bancomail, 29/09/2026](https://www.bancomail.it/blog/lusha-apollo-e-il-garante-chi-compra-dati-risponde-della-filiera/)). Enseignement : **l'acheteur répond de la licéité de la base qu'il utilise**, quelle que soit la conformité affichée par le fournisseur.
+- `DOCTRINE` **UODO (Pologne), Bisnode** : décision de mars 2019 ([UODO](https://uodo.gov.pl/en/553/1572)), amende de **943 470 PLN** (environ 220 000 €) pour manquement à l'art. 14 (1 à 3). La société n'avait pas informé des millions de personnes dont les données venaient de registres publics d'entrepreneurs. Elle n'avait pas d'adresse e-mail pour la plupart et invoquait le coût d'un envoi postal. Suites contentieuses, selon la presse juridique polonaise ([prawo.pl, 19/10/2023](https://www.prawo.pl/biznes/final-w-sprawie-pierwszej-kary-nalozonej-przez-uodo-nsa-przyznal-racje-urzedowi,523600.html), source secondaire) :
+  - le tribunal administratif de Varsovie (**WSA, II SA/Wa 1030/19**) a **partiellement annulé** la décision. Il l'a confirmée pour les entrepreneurs en activité ou en suspension d'activité, et annulée pour ceux qui avaient exercé dans le passé. Il a **annulé l'amende** par voie de conséquence, car son montant dépend du nombre de personnes : l'UODO doit la recalculer. Date du jugement : **à vérifier** ;
+  - la Cour suprême administrative (**NSA, III OSK 2538/21**) a **rejeté le pourvoi de la société**. L'exception d'« effort disproportionné » (art. 14.5.b) s'interprète strictement ; selon l'UODO, elle ne se réduit pas à un coût financier ;
+  - **le principe est définitif, l'amende ne l'est pas** : ne pas écrire « amende confirmée ». Aucune nouvelle décision de l'UODO fixant le montant n'a été trouvée au 05/12/2026 ;
+  - **date de l'arrêt du NSA divergente** : 20 septembre 2023 selon l'UODO. L'article de prawo.pl, publié le jeudi 19 octobre 2023, dit l'arrêt rendu « mercredi », soit vraisemblablement le 18 octobre 2023 (déduction, pas une citation). **À vérifier** sur orzeczenia.nsa.gov.pl.
 
 **Intérêt légitime**
 
@@ -114,12 +138,12 @@ sources:
 
 | Outil | Rôle déclaré par l'éditeur | Hébergement / transferts | Niveau |
 |---|---|---|---|
-| **Kaspr** | Responsable de sa base (qualification retenue par la CNIL en 2024). Base supprimée et collecte LinkedIn arrêtée en 2026. | Modèle actuel **à vérifier** | `DOCTRINE` |
-| **Dropcontact** | Se dit **sous-traitant**, sans base de contacts, résultats générés « en temps réel ». Évoque aussi une sauvegarde temporaire « avant traitement ». Dit avoir été contrôlé par la CNIL en 2019 (procédure close le 6 novembre 2020, sans mesure). | Serveurs européens (AWS UE) selon l'éditeur | `INTERPRÉTATION` (affirmations de l'éditeur, non vérifiées auprès de la CNIL) |
+| **Kaspr** | Responsable de sa base (qualification retenue par la CNIL en 2024). Base supprimée et collecte LinkedIn arrêtée en 2026. Selon sa société mère **Cognism**, Kaspr fait partie de Cognism avec une **base indépendante**, alimentée par des registres légaux, des sites d'entreprises, ses propres méthodes et des fournisseurs tiers sous contrat ; il vend **toujours des e-mails et des numéros de téléphone** ([Cognism](https://www.cognism.com/fr/comparaison-cognism-kaspr)). La question n'est donc plus LinkedIn, mais la licéité des nouvelles sources et l'information art. 14. | Groupe britannique : flux vers le **Royaume-Uni** (pays adéquat) probables, **à vérifier** dans le DPA de Kaspr. Date et forme du rachat : non trouvées | `DOCTRINE` (CNIL) ; modèle actuel : déclaration de la société mère, non vérifiée |
+| **Dropcontact** | Se dit **sous-traitant**, sans base de contacts, résultats générés « en temps réel ». Publie un DPA (dropcontact.com/data-protection-agreement, non lu). Évoque une **sauvegarde chiffrée « avant traitement »**, **sans durée publiée** (la même page affiche « No data retention »). Données détruites **au plus tard un mois** après la fin du service. Dit avoir été contrôlé par la CNIL en 2019 (procédure close le 6 novembre 2020, sans mesure). | Serveurs européens selon l'éditeur. Sous-traitants ultérieurs divergents : un seul (AWS UE) selon l'[éditeur](https://www.dropcontact.com/help/data-privacy-and-security-overview), quatre (OVH, Scaleway, IONOS, AWS Irlande) selon un [comparateur](https://euro-saas.com/saas/dropcontact/) : **à vérifier** dans le DPA | `INTERPRÉTATION` (affirmations de l'éditeur, non vérifiées auprès de la CNIL) |
 | **Lusha** | DPA : **responsable indépendant** pour les données de sa base fournies au client, sous-traitant pour les données du client. Entité : Lusha Systems, Inc. | « Europe Service » traité en **Israël** ; CCT modules 1 et 2 ; le DPA ne mentionne pas le DPF | `INTERPRÉTATION` |
-| **Apollo** | ZenLeads, Inc. (Apollo.io). Sources : réseau de contributeurs de données, scan du web à grande échelle, fournisseurs tiers. Intérêt légitime invoqué. | Hébergement **États-Unis** ; DPF revendiqué, **à vérifier** sur la liste officielle | `INTERPRÉTATION` |
+| **Apollo** | ZenLeads, Inc. (Apollo.io). Sources : réseau de contributeurs de données, scan du web à grande échelle, fournisseurs tiers. Intérêt légitime invoqué. ZenLeads Inc. est inscrite comme **data broker** au [registre de l'Attorney General de Californie](https://oag.ca.gov/data-broker/registration/186881). | Hébergement **États-Unis** ; DPF revendiqué pour **ZenLeads, Inc., ZenLeads Holdings LLC et Varsovia Holdings LLC** ([politique de confidentialité](https://www.apollo.io/privacy-policy)), **à vérifier** sur la liste officielle | `INTERPRÉTATION` |
 | **Hunter** | Hunter Web Services, Inc. : **responsable** des profils collectés sur le web ; génère des adresses probables à partir des motifs d'un domaine. Retrait via hunter.io/claim. | Serveurs en **Belgique** ; CCT pour les transferts | `INTERPRÉTATION` |
-| **HubSpot Breeze Intelligence** (ex-Clearbit) | DPA HubSpot : pour les **produits d'enrichissement**, les parties sont **responsables distincts** (section 10). Le DPA ne nomme pas « Breeze Intelligence » : rattachement **à vérifier**. | DPF + CCT module 1 | `INTERPRÉTATION` |
+| **HubSpot Breeze Intelligence** (ex-Clearbit) | DPA HubSpot (« Last Modified: September 16, 2026 ») : pour les **produits d'enrichissement**, et pour le **HubSpot Tracking Code** quand le partage des données d'intention est activé, les parties sont **responsables distincts** (section 10). Pour le reste du service, HubSpot est sous-traitant. Le DPA ne nomme ni « Breeze Intelligence », ni Clearbit ; il renvoie aux « Enrichment Outputs » des Product Specific Terms : rattachement **à vérifier**. Pour ces données, pas de contrat art. 28 sur lequel s'appuyer. | DPF + CCT module 1 | `INTERPRÉTATION` |
 | **Phantombuster, scrapers, extensions** | L'outil exécute ; c'est l'utilisateur qui décide de la collecte. | Selon l'outil, à vérifier | `INTERPRÉTATION` : l'utilisateur est en principe **responsable** de la collecte |
 
 - `INTERPRÉTATION` **Le client reste responsable de son traitement**, même avec un éditeur conforme. Il doit : avoir son propre intérêt légitime documenté, informer au premier contact (art. 14.3.b), gérer l'opposition et la durée de conservation dans son CRM. Lorsque l'éditeur est responsable de sa base, il n'y a pas de DPA « classique » pour ces données : c'est une communication entre responsables. Vérifier qu'aucun des deux n'est **responsable conjoint** (art. 26) au sens où ils détermineraient ensemble les finalités.
@@ -196,15 +220,21 @@ sources:
 - CNIL, prospection par courrier électronique : https://www.cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique
 - Garante, instruction Lusha (8 avril 2025) : https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10120565
 - Garante, provvedimento n. 542 du 14 juillet 2026 (retiré temporairement) : https://www.garanteprivacy.it/web/guest/home/docweb/-/docweb-display/docweb/10275035
+- Communiqué du Garante du 27 juillet 2026 sur Lusha, reproduit par la presse (sources secondaires) : https://privacy.it/2026/07/21/garante-sanziona-lusha/ ; https://www.ansa.it/sito/notizie/topnews/2026/07/27/il-garante-privacy-sanziona-lusha-per-2-milioni-di-euro_439be31a-5cbf-4cc4-ba71-99410f3ff814.html
+- Bancomail, suspension de la décision Lusha et décision n° 351 du 14 mai 2026 (source secondaire) : https://www.bancomail.it/blog/lusha-apollo-e-il-garante-chi-compra-dati-risponde-della-filiera/
 - UODO, Bisnode : https://uodo.gov.pl/en/553/1572
+- prawo.pl, Bisnode : NSA III OSK 2538/21 et WSA II SA/Wa 1030/19 (source secondaire) : https://www.prawo.pl/biznes/final-w-sprawie-pierwszej-kary-nalozonej-przez-uodo-nsa-przyznal-racje-urzedowi,523600.html
+- Cognism, comparaison Cognism-Kaspr (déclaration de la société mère) : https://www.cognism.com/fr/comparaison-cognism-kaspr
 - EDPB, lignes directrices 1/2024 : https://www.edpb.europa.eu/documents/guideline/guidelines-12024-on-processing-of-personal-data-based-on-article-61f-gdpr_en
 - Décision 2011/61/UE (Israël) : https://eur-lex.europa.eu/eli/dec/2011/61(1)/oj
 - Commission, réexamen des décisions d'adéquation, COM(2024) 7 : https://commission.europa.eu/system/files/2024-01/JUST_template_comingsoon_Report%20on%20the%20first%20review%20of%20the%20functioning.pdf
 - Liste DPF : https://www.dataprivacyframework.gov/list
-- Dropcontact : https://www.dropcontact.com/help/gdpr-compliance ; https://www.dropcontact.com/help/do-we-store-your-data
+- Dropcontact : https://www.dropcontact.com/help/gdpr-compliance ; https://www.dropcontact.com/help/do-we-store-your-data ; https://www.dropcontact.com/help/data-privacy-and-security-overview
+- Euro-SaaS, Dropcontact (source secondaire) : https://euro-saas.com/saas/dropcontact/
 - Lusha, DPA : https://www.lusha.com/legal/dpa/
-- Apollo, processing notice : https://www.apollo.io/privacy-policy/processing-notice
+- Apollo, processing notice : https://www.apollo.io/privacy-policy/processing-notice ; politique de confidentialité (entités DPF) : https://www.apollo.io/privacy-policy
+- Attorney General de Californie, registre des data brokers (ZenLeads Inc.) : https://oag.ca.gov/data-broker/registration/186881
 - Hunter, politique de confidentialité : https://hunter.io/privacy-policy
-- HubSpot, DPA : https://legal.hubspot.com/dpa
+- HubSpot, DPA (dernière modification le 16 septembre 2026) : https://legal.hubspot.com/dpa
 - n8n, nœuds Dropcontact, Hunter, Clearbit : https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.dropcontact ; https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.hunter ; https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.clearbit
 - Fiches liées : [prospection-commerciale](prospection-commerciale.md), [information-transparence](information-transparence.md), [bases-legales](bases-legales.md), [transferts-hors-ue](transferts-hors-ue.md)
