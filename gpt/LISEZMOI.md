@@ -7,4 +7,4 @@
 
 Alternative : un Projet ChatGPT avec les mêmes fichiers et `instructions.md` comme instructions du projet.
 
-Base générée le 2026-12-05.
+Base à jour au 2026-12-05.

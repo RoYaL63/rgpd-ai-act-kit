@@ -160,7 +160,7 @@ function buildGpt() {
   write(path.join(kn, '10-ai-act-considerants.md'), read(path.join(K, 'ai-act', 'considerants', 'considerants.md')));
   write(
     path.join(GPT, 'LISEZMOI.md'),
-    `# Pack ChatGPT\n\n1. ChatGPT → Explorer les GPT → Créer → Configurer.\n2. Coller le contenu de \`instructions.md\` dans « Instructions ».\n3. Importer les 10 fichiers de \`connaissances/\` dans « Connaissances ».\n4. Activer « Recherche web » (pour la vérification de fraîcheur).\n\nAlternative : un Projet ChatGPT avec les mêmes fichiers et \`instructions.md\` comme instructions du projet.\n\nBase générée le ${today}.\n`,
+    `# Pack ChatGPT\n\n1. ChatGPT → Explorer les GPT → Créer → Configurer.\n2. Coller le contenu de \`instructions.md\` dans « Instructions ».\n3. Importer les 10 fichiers de \`connaissances/\` dans « Connaissances ».\n4. Activer « Recherche web » (pour la vérification de fraîcheur).\n\nAlternative : un Projet ChatGPT avec les mêmes fichiers et \`instructions.md\` comme instructions du projet.\n\nBase à jour au ${baseDate}.\n`,
   );
   // Prompt système autonome (agents n8n/Make, autres LLM) : instructions + fiches essentielles
   const essentials = ['consentement', 'bases-legales', 'donnees-sensibles', 'donnees-sante-hds', 'llm-et-donnees-personnelles', 'ai-act-transparence', 'ai-act-calendrier'];
