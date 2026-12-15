@@ -2,8 +2,21 @@
   "projet": "rgpd-ai-act-kit",
   "url": "https://royal63.github.io/rgpd-ai-act-kit",
   "base_du": "2026-12-05",
-  "derniere_verification": "2026-12-07",
-  "alertes": [],
+  "derniere_verification": "2026-12-15",
+  "alertes": [
+    {
+      "date": "2026-12-15",
+      "type": "publication",
+      "message": "Algorithmes et décisions : comment savoir si les règles relatives aux décisions automatisées s’appliquent ?",
+      "url": "https://www.cnil.fr/fr/decisions-automatisees-quelles-regles"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "publication",
+      "message": "La CNIL, Inria, le PEReN et l’ANSSI publient PANAME, la librairie en source ouverte pour évaluer la confidentialité des modèles d’IA",
+      "url": "https://www.cnil.fr/fr/paname"
+    }
+  ],
   "textes": {
     "rgpd": {
       "celex": "32016R0679",
