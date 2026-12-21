@@ -2,8 +2,68 @@
   "projet": "rgpd-ai-act-kit",
   "url": "https://royal63.github.io/rgpd-ai-act-kit",
   "base_du": "2026-12-05",
-  "derniere_verification": "2026-12-15",
+  "derniere_verification": "2026-12-21",
   "alertes": [
+    {
+      "date": "2026-12-21",
+      "type": "publication",
+      "message": "Approbation de la certification européenne « Sous-traitant RGPD », le futur label de confiance fondé sur un référentiel commun",
+      "url": "https://www.cnil.fr/fr/approbation-certification-sous-traitant-rgpd"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "publication",
+      "message": "Revoir le webinaire - La procédure de sanction simplifiée",
+      "url": "https://www.cnil.fr/fr/webinaire-sanction-simplifiee"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "publication",
+      "message": "Actualité du CEPD : avis sur les données d’infractions pénales et approbation des critères de certification « sous-traitant » de la CNIL",
+      "url": "https://www.cnil.fr/fr/cepd-avis-donnees-infractions-penales"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "publication",
+      "message": "Polish DPA fines courier company EUR 2 728 232 for GDPR breach",
+      "url": "https://www.edpb.europa.eu/news/polish-dpa-fines-courier-company-eur-2-728-232-for-gdpr-breach_en"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "publication",
+      "message": "Polish DPA fines housing community EUR 1 155 for failing to notify data breach",
+      "url": "https://www.edpb.europa.eu/news/polish-dpa-fines-housing-community-eur-1-155-for-failing-to-notify-data-breach_en"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "publication",
+      "message": "Polish DPA fines food delivery platform Glovo EUR 1 404 000",
+      "url": "https://www.edpb.europa.eu/news/polish-dpa-fines-food-delivery-platform-glovo-eur-1-404-000_en"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "publication",
+      "message": "Polish DPA fines Lumus Foundation EUR 5 220 for breach notification and DPO failures",
+      "url": "https://www.edpb.europa.eu/news/polish-dpa-fines-lumus-foundation-eur-5-220-for-breach-notification-and-dpo-failures_en"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "publication",
+      "message": "EDPB adopts opinion on processing of personal data about criminal offences and approves French DPA “GDPR processor” certification criteria as European data protection seal",
+      "url": "https://www.edpb.europa.eu/news/edpb-adopts-opinion-on-processing-of-personal-data-about-criminal-offences-and-approves-french_en"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "publication",
+      "message": "Medical student fined EUR 20 000 for unlawful processing of health data and failure to respond to an access request",
+      "url": "https://www.edpb.europa.eu/news/medical-student-fined-eur-20-000-for-unlawful-processing-of-health-data-and-failure-to-respond_en"
+    },
+    {
+      "date": "2026-12-21",
+      "type": "publication",
+      "message": "Guidelines on trusted flaggers under the Digital Services Act",
+      "url": "https://digital-strategy.ec.europa.eu/en/library/guidelines-trusted-flaggers-under-digital-services-act"
+    },
     {
       "date": "2026-12-15",
       "type": "publication",

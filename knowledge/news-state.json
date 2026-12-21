@@ -1,5 +1,6 @@
 {
  "CNIL": [
+  "167034fr",
   "168996fr",
   "169182fr",
   "169188fr",
@@ -14,19 +15,31 @@
   "169278fr",
   "169281fr",
   "169284fr",
+  "169290fr",
+  "169299fr",
+  "169302fr",
+  "169305fr",
+  "169311fr",
   "615fr"
  ],
  "EDPB": [
   "4b591fcb-16bc-4ce9-be0e-317acc78e210",
+  "4b788e6a-1f08-4a82-ac9f-9a290b05ef09",
   "582e8fe0-77da-4aff-9412-ae4f9d150a97",
   "5e29a28b-b517-43be-b617-0c78c64ab0c5",
+  "6e28c63d-5b59-4780-9503-7b1460564aad",
   "797674bc-f0cc-4ed1-8bd1-0c16baa42bc8",
   "79981e4e-8718-49d5-bb6a-ffc509e1c317",
   "84c1af1e-ead3-47e6-bf74-f5a004a68b8d",
   "b122b314-4a5a-4d48-aa45-085b84f43efa",
+  "bd0ad699-aa60-4ee7-9f70-1db729f553d7",
+  "c5d4e808-76ba-426f-9582-aa217f979666",
   "cbaa893d-5594-4fdc-9ba0-84bc73d39a4c",
+  "d070083a-d931-4cc0-badc-69c6ee70e8a0",
   "dd0bc6ba-200c-4428-b218-86fb61a6eaba",
-  "e97be5f3-4af4-4e76-bc32-13b256627c55"
+  "dd456e10-84bb-4aa6-b9ab-0aa62fda6a63",
+  "e97be5f3-4af4-4e76-bc32-13b256627c55",
+  "f382646d-ac7c-41f5-907d-e1233e8cdcac"
  ],
  "Commission (numérique, AI Office)": [
   "17666 at https://digital-strategy.ec.europa.eu",
@@ -39,6 +52,8 @@
   "17809 at https://digital-strategy.ec.europa.eu",
   "17829 at https://digital-strategy.ec.europa.eu",
   "17830 at https://digital-strategy.ec.europa.eu",
-  "17848 at https://digital-strategy.ec.europa.eu"
+  "17845 at https://digital-strategy.ec.europa.eu",
+  "17848 at https://digital-strategy.ec.europa.eu",
+  "17877 at https://digital-strategy.ec.europa.eu"
  ]
 }
